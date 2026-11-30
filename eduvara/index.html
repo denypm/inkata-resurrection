@@ -413,7 +413,7 @@ textarea.input{min-height:90px;resize:vertical;font-family:var(--f-body)}
 <nav class="bottomnav" id="bnav"></nav>
 <div id="layer"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
 <script src="config.js"></script>
 <script src="adapter.js"></script>
 <script src="fitur.js"></script>
@@ -616,7 +616,7 @@ function render(){
   $("#layer").querySelectorAll(".exam").forEach(e=>e.remove());
   const app=$("#app");
   let html="";
-  if(S.offline) html+=`<div class="banner">Database belum tersambung. Pemilik situs perlu mengisi <code>config.js</code> dengan alamat dan anon key Supabase (lihat README).</div>`;
+  if(S.offline) html+=`<div class="banner">Database belum tersambung: ${esc((window.SiapAuth&&window.SiapAuth.reason)||"penyebab tidak diketahui")}</div>`;
   else if(S.slow) html+=`<div class="banner">Data belum bisa dimuat. Periksa koneksi internetmu; halaman akan memperbarui sendiri saat tersambung.</div>`;
   if(S.readonly && !S.offline) html+=`<div class="banner info spread"><span>Kamu bisa langsung mengerjakan soal. <b>Masuk dengan Google</b> supaya nilai dan riwayatmu tersimpan dan ikut ranking.</span><button class="btn sm primary" data-act="login">Masuk dengan Google</button></div>`;
   if(S.result){ html+=viewResult(); app.innerHTML=html; afterRender(); return; }

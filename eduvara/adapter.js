@@ -12,7 +12,9 @@
   window.SiapAuth = { configured: !!configured, user: null,
     signIn(){ alert("Website belum tersambung ke database. Isi config.js terlebih dahulu."); },
     signOut(){} };
-  if(!configured || !window.supabase || !window.supabase.createClient){ return; }
+  if(!window.SIAPTKA_CONFIG){ window.SiapAuth.reason="file config.js tidak termuat (pastikan config.js ikut diunggah dan situs tidak dikunci/private)."; return; }
+  if(!configured){ window.SiapAuth.reason="config.js belum berisi alamat dan key Supabase."; return; }
+  if(!window.supabase || !window.supabase.createClient){ window.SiapAuth.reason="file supabase.js tidak termuat (pastikan supabase.js ikut diunggah)."; return; }
 
   const sb = window.supabase.createClient(C.supabaseUrl, C.supabaseAnonKey, {
     auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:"pkce" }
