@@ -137,7 +137,7 @@ const FX = (() => {
   const starHTML = n => `<span class="stars" aria-label="${n} dari 3 bintang">${[0,1,2].map(i=>`<i class="${i<n?"on":""}">★</i>`).join("")}</span>`;
   function babCard(m,b,d){ return `
       <button class="babcard" data-act="fx-bab" data-m="${m}" data-k="${b.k}">
-        <span class="babic" style="--t:${m==="mat"?"#1767c2":"#14968b"}">${m==="mat"?"∑":"Aa"}</span>
+        <span class="babic" style="--t:${m==="mat"?"#12A06B":"#14968b"}">${m==="mat"?"∑":"Aa"}</span>
         <span class="stack" style="gap:2px;text-align:left;flex:1"><b>${esc(b.nama)}</b><span class="small muted">${b.soal.length} soal · ${RANGKUMAN[m+"-"+b.k]||st.rangkuman[m+"-"+b.k]?"ada rangkuman":"rangkuman segera"}</span></span>
         ${starHTML(stars(d))}
       </button>`; }
@@ -162,7 +162,7 @@ const FX = (() => {
     const mine=Object.fromEntries(belajarDocs().map(d=>[d.mapel+"-"+d.bab,d]));
     const babs=babList(m);
     return `
-    <div class="stack" style="gap:4px"><h1>Belajar per Bab</h1><p class="muted">Bab disusun mengikuti kisi-kisi resmi TKA SD. Baca rangkuman, latihan bertingkat dari mudah ke sulit, dan raih 3 bintang di setiap bab.</p></div>
+    <div class="stack" style="gap:4px"><h1>Belajar per Bab</h1><p class="muted">Bab disusun mengikuti kisi-kisi resmi TKA SD. Baca rangkuman, latihan bertingkat dari mudah ke sulit, dan raih 3 bintang di setiap bab. Ingin melihat semua soal? Buka <a href="#bank">Bank Soal</a>.</p></div>
     <div class="seg" role="tablist">${Object.keys(MAPEL).map(k=>`<button class="${k===m?"on":""}" data-act="fx-belm" data-m="${k}">${esc(MAPEL[k].nama)}</button>`).join("")}</div>
     ${drillCard(m)}
     ${(ELEMEN[m]||[]).map(([ek,en])=>{ const bs=babs.filter(b=>b.el===ek); if(!bs.length) return ""; const tot=bs.reduce((s,b)=>s+stars(mine[m+"-"+b.k]),0);
