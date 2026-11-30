@@ -342,6 +342,12 @@ main{max-width:1120px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-dir
 @keyframes sgGraze{0%,60%,100%{transform:rotate(0)}75%{transform:rotate(10deg)}88%{transform:rotate(-4deg)}}
 .sg-graze{transform-box:fill-box;transform-origin:20% 0;animation:sgGraze 6s ease-in-out infinite}.sg-graze.g2{animation-duration:7.5s;animation-delay:-3s}.sg-graze.g3{animation-duration:9s;animation-delay:-5s}
 @keyframes sgCloak{50%{transform:skewX(-1.6deg)}}
+@keyframes sgIdle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-.8px) rotate(.6deg)}}
+@keyframes sgBagSw{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+@keyframes sgRays{0%,100%{opacity:.75}50%{opacity:1}}
+.sg-kidbody{transform-box:fill-box;transform-origin:50% 100%;animation:sgIdle 6s ease-in-out infinite}
+.sg-bag{transform-box:fill-box;transform-origin:90% 0;animation:sgBagSw 6s ease-in-out infinite}
+.sg-rays{animation:sgRays 9s ease-in-out infinite}
 .sg-cloak{transform-box:fill-box;transform-origin:50% 0;animation:sgCloak 7s ease-in-out infinite}
 @keyframes sgLeg1{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
 @keyframes sgLeg2{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
@@ -375,7 +381,7 @@ body.immersive main{padding-top:24px}
   .scene-cta{flex-direction:column;align-items:stretch;width:min(320px,100%)}
   .scene-down{display:none}
 }
-@media (prefers-reduced-motion:reduce){.sg-c1,.sg-c2,.sg-c3,.sg-mist1,.sg-mist2,.sg-birds,.sg-grass,.sg-flag,.sgk-leg1,.sgk-leg2,.sgk-body,.sg-graze,.sg-cloak,.scene-down{animation:none}}
+@media (prefers-reduced-motion:reduce){.sg-c1,.sg-c2,.sg-c3,.sg-mist1,.sg-mist2,.sg-birds,.sg-grass,.sg-flag,.sgk-leg1,.sgk-leg2,.sgk-body,.sg-graze,.sg-cloak,.sg-kidbody,.sg-bag,.sg-rays,.scene-down{animation:none}}
 /* format table */
 table.t{width:100%;border-collapse:collapse;font-size:14px}
 table.t th,table.t td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
@@ -866,7 +872,17 @@ const SCENE=`<svg class="scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="
  <g id="sgHeadDown"><ellipse cx="22" cy="-10" rx="6.5" ry="5.5" fill="#3f3b35" transform="rotate(35 22 -10)"/><ellipse cx="16" cy="-17" rx="3.2" ry="1.7" fill="#3f3b35"/></g>
 </defs>
 <rect width="1600" height="900" fill="url(#sgSky)"/>
-<g class="sg-l0"><circle cx="1480" cy="70" r="520" fill="url(#sgSun)"/></g>
+<g class="sg-l0"><circle cx="1480" cy="70" r="520" fill="url(#sgSun)"/>
+ <circle cx="960" cy="470" r="230" fill="url(#sgSun)"/>
+ <circle cx="960" cy="470" r="58" fill="#fff4d8" opacity=".5"/><circle cx="960" cy="470" r="36" fill="#fffaeb"/>
+ <g class="sg-rays" filter="url(#sgHl)" fill="#fff6dc">
+  <path d="M954 482 L600 900 L720 900Z" opacity=".22"/>
+  <path d="M958 486 L780 900 L860 900Z" opacity=".26"/>
+  <path d="M966 486 L960 900 L1030 900Z" opacity=".16"/>
+  <path d="M950 478 L260 900 L420 900Z" opacity=".14"/>
+  <path d="M972 482 L1260 900 L1380 900Z" opacity=".12"/>
+ </g>
+</g>
 <g class="sg-clouds">
  <!-- awan besar kiri -->
  <g class="sg-c1">
@@ -914,21 +930,57 @@ const SCENE=`<svg class="scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="
   <g transform="translate(420 788) scale(.8) scale(-1 1)"><use href="#sgSheep"/><use href="#sgHeadUp"/></g>
  </g>
  <!-- gembala -->
- <g class="sg-shepherd" transform="translate(800 744)">
-  <path d="M30 4 L22 -118" stroke="#3a2c1f" stroke-width="3.6" stroke-linecap="round"/>
-  <path d="M22 -118 Q20 -134 30 -136 Q40 -136 38 -124" fill="none" stroke="#3a2c1f" stroke-width="3.4" stroke-linecap="round"/>
-  <path d="M23 -112 L30 4" stroke="#e8c779" stroke-width="1.2" opacity=".6"/>
-  <g class="sg-cloak">
-   <path d="M-8 -78 Q-16 -60 -22 -30 Q-28 -8 -30 4 L28 4 Q22 -14 18 -38 Q14 -62 10 -78 Q1 -84 -8 -78Z" fill="#323d27"/>
-   <path d="M2 -80 Q12 -62 16 -38 Q20 -14 28 4 L14 4 Q10 -22 6 -46 Q4 -66 2 -80Z" fill="#41502f"/>
-   <path d="M10 -76 Q16 -56 20 -30 Q24 -10 28 3" fill="none" stroke="#e9c97a" stroke-width="2" stroke-linecap="round" opacity=".85"/>
+ <g class="sg-kid" transform="translate(800 744)">
+  <ellipse cx="2" cy="1" rx="26" ry="4" fill="#0f1511" opacity=".55"/>
+  <g class="sg-kidbody">
+   <!-- kaki -->
+   <path d="M-9 -34 L-9.5 -5" stroke="#c99470" stroke-width="7" stroke-linecap="round"/>
+   <path d="M7 -34 L7.5 -5" stroke="#d9a67e" stroke-width="7" stroke-linecap="round"/>
+   <path d="M-13 -7 h8 M3.5 -7 h8" stroke="#f1efe8" stroke-width="3.2" stroke-linecap="round"/>
+   <ellipse cx="-9.5" cy="-1.5" rx="6.5" ry="3.2" fill="#1b1b1a"/><ellipse cx="7.8" cy="-1.5" rx="6.5" ry="3.2" fill="#1b1b1a"/>
+   <path d="M10 -32 L10.6 -6" stroke="#f2c58e" stroke-width="1.4" opacity=".7"/>
+   <!-- celana merah -->
+   <path d="M-16 -60 Q-1 -63 15 -60 L17 -33 Q8 -31 1 -33 L-0.5 -40 L-2 -33 Q-9 -31 -18 -33Z" fill="#c23f36"/>
+   <path d="M-16 -60 Q-9 -61.5 -3 -61.6 L-4 -33 Q-10 -31.5 -18 -33Z" fill="#a8352e"/>
+   <path d="M14.6 -59 L16.6 -34" stroke="#f3b07c" stroke-width="1.6" opacity=".8"/>
+   <path d="M-16 -60 Q-1 -63 15 -60" stroke="#2a2522" stroke-width="2.2" fill="none"/>
+   <!-- seragam putih -->
+   <path d="M-17 -98 Q-1 -104 16 -98 Q19 -80 16 -60 Q-1 -63.5 -16 -60 Q-20 -80 -17 -98Z" fill="#f1efe7"/>
+   <path d="M-17 -98 Q-8 -101 -2 -101.5 Q-4 -80 -3 -62 Q-10 -61.5 -16 -60 Q-20 -80 -17 -98Z" fill="#cfd3cb"/>
+   <path d="M-1 -100 v38" stroke="#d8dad2" stroke-width="1"/>
+   <path d="M15.5 -97 Q18.6 -80 15.8 -61" stroke="#ffe2a8" stroke-width="1.8" fill="none" opacity=".9"/>
+   <!-- lengan: tangan masuk saku -->
+   <path d="M-17 -96 Q-24 -84 -22 -74 Q-20 -64 -12 -57" fill="none" stroke="#c99470" stroke-width="6.2" stroke-linecap="round"/>
+   <path d="M16 -96 Q23 -84 21 -74 Q19 -64 11 -57" fill="none" stroke="#d9a67e" stroke-width="6.2" stroke-linecap="round"/>
+   <path d="M-17.5 -97 Q-23 -90 -23 -84" stroke="#e6e4dc" stroke-width="8" stroke-linecap="round" fill="none"/>
+   <path d="M16.5 -97 Q22 -90 22 -84" stroke="#f3f1ea" stroke-width="8" stroke-linecap="round" fill="none"/>
+   <path d="M22.5 -82 Q22.5 -70 17 -62" stroke="#f6cd96" stroke-width="1.4" fill="none" opacity=".8"/>
+   <path d="M-14 -58.5 q2.5 -2 5 0 M8 -58.5 q2.5 -2 5 0" stroke="#7d2621" stroke-width="1.6" fill="none"/>
+   <!-- tali tas selempang -->
+   <path d="M13 -99 L-15 -66" stroke="#6b4426" stroke-width="3.4" stroke-linecap="round"/>
+   <path d="M14 -99 L-13 -67" stroke="#c48a52" stroke-width="1" opacity=".7"/>
+   <!-- leher & kepala dari belakang -->
+   <rect x="-4.8" y="-108" width="9.6" height="9" rx="3.5" fill="#c3906a"/>
+   <path d="M4.8 -107 v7" stroke="#e7b98a" stroke-width="1.4" opacity=".8"/>
+   <ellipse cx="-10.8" cy="-114" rx="2.6" ry="3.6" fill="#c3906a"/><ellipse cx="10.8" cy="-114" rx="2.6" ry="3.6" fill="#ddab82"/>
+   <path d="M-10.6 -118 Q-11 -107 -3 -104.5 Q0 -103.8 3 -104.5 Q11 -107 10.6 -118Z" fill="#4a3427"/>
+   <path d="M-6 -112 q2 4 0 7 M-1 -111 q1.5 4 0 7 M4 -112 q-1 4 0.5 7" stroke="#5e4433" stroke-width="1.3" fill="none"/>
+   <path d="M8.6 -117 Q10 -110 6 -105.5" stroke="#c89a6b" stroke-width="1.4" fill="none" opacity=".8"/>
+   <!-- topi merah-putih -->
+   <path d="M-13.2 -116 Q-13.6 -133 0 -134.5 Q13.6 -133 13.2 -116 Q0 -119.5 -13.2 -116Z" fill="#c63c33"/>
+   <path d="M-13.2 -116 Q-13.6 -133 0 -134.5 L-1 -118.4 Q-7 -117.8 -13.2 -116Z" fill="#a9322b"/>
+   <path d="M-13.2 -116 Q0 -119.5 13.2 -116 L13 -113.4 Q0 -116.9 -13 -113.4Z" fill="#f4f2ec"/>
+   <path d="M-3.6 -118 Q0 -121 3.6 -118" stroke="#8f2a24" stroke-width="1.5" fill="none"/>
+   <circle cx="0" cy="-134" r="1.7" fill="#a8322b"/>
+   <path d="M7 -132 Q13.4 -127 13.2 -117" stroke="#ffd79a" stroke-width="1.8" fill="none" opacity=".95"/>
   </g>
-  <path d="M10 -64 Q20 -58 25 -66" fill="none" stroke="#323d27" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="0" cy="-86" r="7" fill="#2a2a22"/>
-  <ellipse cx="0" cy="-90" rx="22" ry="4.2" fill="#3b4428"/>
-  <path d="M-9 -92 Q-4 -108 6 -124 Q8 -108 10 -92Z" fill="#46512d"/>
-  <path d="M6 -124 Q8 -108 10 -92" fill="none" stroke="#eccb7c" stroke-width="1.6" opacity=".85"/>
-  <path d="M8 -90 Q16 -90 21 -89" stroke="#eccb7c" stroke-width="1.4" opacity=".7" fill="none"/>
+  <!-- tas selempang di pinggul kiri -->
+  <g class="sg-bag">
+   <path d="M-31 -74 Q-32 -77 -28 -77 L-12 -77 Q-9 -77 -9 -74 L-9 -56 Q-9 -52 -13 -52 L-28 -52 Q-32 -52 -32 -56Z" fill="#8a5a33"/>
+   <path d="M-31 -74 Q-32 -77 -28 -77 L-12 -77 Q-9 -77 -9 -74 L-9 -66 L-32 -66Z" fill="#6f4628"/>
+   <circle cx="-20.5" cy="-66" r="1.6" fill="#e0b46a"/>
+   <path d="M-9.4 -75 L-9.4 -55" stroke="#f0c48a" stroke-width="1.4" opacity=".75"/>
+  </g>
  </g>
  <!-- domba di depan -->
  <g class="sg-sheep">
