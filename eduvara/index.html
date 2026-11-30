@@ -11,7 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312A06B'/%3E%3Cpath d='M16 7 4 12.6 16 18.2l12-5.6z' fill='white'/%3E%3Cpath d='M9 15.4v4.6c0 1.8 3.1 3.4 7 3.4s7-1.6 7-3.4v-4.6l-7 3.2z' fill='%23d8f3e6'/%3E%3Ccircle cx='26' cy='20' r='2' fill='%23FF7A1A'/%3E%3Cpath d='M26 13.6V18' stroke='%23FF7A1A' stroke-width='1.6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Jost:wght@200;300;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Layout: app shell with top bar + content column; exam mode takes over the screen like a CBT room. */
 :root{
@@ -312,6 +312,56 @@ main{max-width:1120px;margin:0 auto;padding:24px 16px 48px;display:flex;flex-dir
   .pc-body{gap:8px}
   main{gap:16px}
 }
+/* ===== landing ilustrasi ===== */
+.scene{position:relative;width:100vw;margin-left:calc(50% - 50vw);height:min(100svh,860px);min-height:560px;overflow:hidden;color:#1e3a2c;background:#dcefe2}
+.scene:first-child{margin-top:-24px}
+.scene-art,.scene-svg{position:absolute;inset:0;width:100%;height:100%}
+.scene-svg g{will-change:transform}
+.scene-txt{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(110px,17vh,170px) 20px 0;gap:10px}
+.scene-kick{font-family:"Jost",var(--f-body);font-weight:300;letter-spacing:.32em;text-transform:uppercase;font-size:13px;opacity:.75}
+.scene-title{font-family:"Jost",var(--f-body);font-weight:200;font-size:clamp(56px,11vw,132px);letter-spacing:.14em;line-height:1;color:#173326;margin-left:.14em}
+.scene-tag{display:flex;align-items:center;gap:14px;font-family:"Jost",var(--f-body);font-weight:500;font-size:clamp(11px,1.4vw,14px);letter-spacing:.55em;margin-left:.55em}
+.scene-tag i{display:block;width:clamp(24px,5vw,60px);height:1px;background:currentColor;opacity:.6}
+.scene-sub{font-size:clamp(14px,1.6vw,17px);opacity:.85;max-width:34ch;margin-top:6px}
+.scene-cta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.scene-cta .cta{padding:13px 24px;font-size:16px;box-shadow:0 8px 22px rgba(255,122,26,.3)}
+.scene-j{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(30,58,44,.25);background:rgba(255,255,255,.55);backdrop-filter:blur(6px);border-radius:99px;padding:12px 18px;font-weight:600;color:#1e3a2c}
+.scene-down{position:absolute;z-index:2;left:50%;bottom:76px;transform:translateX(-50%);border:0;background:rgba(255,255,255,.35);backdrop-filter:blur(4px);color:#fff;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;animation:sgBob 2.4s ease-in-out infinite}
+.scene + #layanan + .svc{margin-top:-64px}
+@keyframes sgBob{50%{transform:translate(-50%,6px)}}
+@keyframes sgDrift{from{transform:translateX(-40px)}to{transform:translateX(40px)}}
+@keyframes sgSway{50%{transform:skewX(-4deg)}}
+@keyframes sgWave{50%{transform:scaleX(.82)}}
+@keyframes sgWalk{50%{transform:translateY(-1.5px)}}
+.sg-c1{animation:sgDrift 38s ease-in-out infinite alternate}.sg-c2{animation:sgDrift 52s ease-in-out infinite alternate-reverse}.sg-c3{animation:sgDrift 30s ease-in-out infinite alternate}
+.sg-birds{animation:sgDrift 24s ease-in-out infinite alternate}
+.sg-grass{transform-box:fill-box;transform-origin:bottom;animation:sgSway 5s ease-in-out infinite}.sg-g2{animation-duration:6.5s;animation-delay:-2s}
+.sg-flag{transform-box:fill-box;transform-origin:left;animation:sgWave 1.6s ease-in-out infinite}
+.sgk-bag{fill:var(--bag)}
+@keyframes sgLeg1{0%,100%{transform:rotate(14deg)}50%{transform:rotate(-14deg)}}
+@keyframes sgLeg2{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(14deg)}}
+@keyframes sgBody{0%,50%,100%{transform:translateY(0)}25%,75%{transform:translateY(-1.2px)}}
+.sgk-leg1,.sgk-leg2{transform-box:fill-box;transform-origin:50% 0}
+.sgk-leg1{animation:sgLeg1 .8s ease-in-out infinite}.sgk-leg2{animation:sgLeg2 .8s ease-in-out infinite}
+.sgk-body{animation:sgBody .8s ease-in-out infinite}
+/* header transparan di atas ilustrasi */
+body.immersive #promo{display:none}
+body.immersive:not(.solid) .topbar{position:fixed;left:0;right:0;background:transparent;box-shadow:none;color:#1e3a2c}
+body.immersive:not(.solid) .topbar .logo{color:#173326}
+body.immersive:not(.solid) .nav a{color:rgba(23,51,38,.8)}
+body.immersive:not(.solid) .nav a[aria-current="page"]{background:rgba(255,255,255,.5);color:#173326}
+body.immersive:not(.solid) .hdr-out{color:#173326;border-color:rgba(23,51,38,.35)}
+body.immersive:not(.solid) #stk{display:none}
+body.immersive.solid .topbar{position:fixed;left:0;right:0}
+body.immersive main{padding-top:24px}
+@media (max-width:760px){
+  .scene{height:100svh;min-height:600px}
+  .scene-txt{padding-top:96px;gap:8px}
+  .scene-kick{font-size:11px}
+  .scene-cta{flex-direction:column;align-items:stretch;width:min(320px,100%)}
+  .scene-down{display:none}
+}
+@media (prefers-reduced-motion:reduce){.sg-c1,.sg-c2,.sg-c3,.sg-birds,.sg-grass,.sg-flag,.sgk-leg1,.sgk-leg2,.sgk-body,.scene-down{animation:none}}
 /* format table */
 table.t{width:100%;border-collapse:collapse;font-size:14px}
 table.t th,table.t td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
@@ -620,7 +670,6 @@ async function init(){
   window.addEventListener("hashchange",()=>{ S.view=(location.hash||"#beranda").slice(1)||"beranda"; S.practice=null; S.result=null; render(); window.scrollTo(0,0); });
   S.view=(location.hash||"#beranda").slice(1)||"beranda";
   render();
-  if(!S.ui.jenjang && S.view==="beranda") setTimeout(openJenjang,400);
   if(!window.claude||typeof window.claude.use!=="function"){ S.offline=true; S.ready=true; render(); return; }
   const [db,user]=await Promise.all([window.claude.use("db"),window.claude.use("user")]);
   S.db=db; S.user=user;
@@ -661,6 +710,7 @@ function render(){
   if(S.offline) html+=`<div class="banner">Database belum tersambung: ${esc((window.SiapAuth&&window.SiapAuth.reason)||"penyebab tidak diketahui")}</div>`;
   else if(S.slow) html+=`<div class="banner">Data belum bisa dimuat. Periksa koneksi internetmu; halaman akan memperbarui sendiri saat tersambung.</div>`;
   if(S.readonly && !S.offline) html+=`<div class="banner info spread"><span>Kamu bisa langsung mengerjakan soal. <b>Masuk dengan Google</b> supaya nilai dan riwayatmu tersimpan dan ikut ranking.</span><button class="btn sm primary" data-act="login">Masuk dengan Google</button></div>`;
+  if(!S.result && !S.practice && !["tryout","harian","bank","ranking","rapor","admin"].includes(S.view) && !(window.FX && FX.view(S.view)!=null)){ const pre=html; html=""; const vb=viewBeranda(); app.innerHTML=vb.includes("<!--banners-->")?vb.replace("<!--banners-->",pre):pre+vb; afterRender(); return; }
   if(S.result){ html+=viewResult(); app.innerHTML=html; afterRender(); return; }
   if(S.practice){ html+=viewPractice(); app.innerHTML=html; afterRender(); return; }
   const v=S.view;
@@ -675,7 +725,18 @@ function render(){
   app.innerHTML=html;
   afterRender();
 }
+function immersive(){
+  const on=S.view==="beranda" && !S.exam && !S.result && !S.practice && !!$("#app .scene");
+  document.body.classList.toggle("immersive",on);
+  document.body.classList.toggle("solid",!on || window.scrollY>40);
+}
+let sceneRaf=0;
+window.addEventListener("scroll",()=>{ if(sceneRaf) return; sceneRaf=requestAnimationFrame(()=>{ sceneRaf=0; document.body.classList.toggle("solid",!document.body.classList.contains("immersive")||window.scrollY>40);
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return; const y=window.scrollY; const sc=$("#app .scene"); if(!sc||y>sc.offsetHeight) return;
+  [["sg-l0",.35],["sg-clouds",.28],["sg-l1",.18],["sg-l2",.1],["sg-l3",.05]].forEach(([c,k])=>{ const g=sc.querySelector("."+c); if(g) g.style.transform=`translateY(${y*k}px)`; });
+  const t=sc.querySelector(".scene-txt"); if(t){ t.style.transform=`translateY(${y*.3}px)`; t.style.opacity=String(Math.max(0,1-y/420)); } }); },{passive:true});
 function afterRender(){
+  immersive();
   const ti=$("#bankQ"); if(ti && S._focusBankQ){ ti.focus(); ti.setSelectionRange(ti.value.length,ti.value.length); S._focusBankQ=false; }
 }
 function renderNav(){
@@ -758,6 +819,82 @@ const ART={
   rank:`<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="114" rx="66" ry="6" fill="rgba(0,0,0,.08)"/><rect x="58" y="58" width="44" height="52" rx="6" fill="#ffb02e"/><rect x="16" y="76" width="42" height="34" rx="6" fill="#9fdcbf"/><rect x="102" y="86" width="42" height="24" rx="6" fill="#f2a36b"/><g font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="#fff" text-anchor="middle"><text x="80" y="90">1</text><text x="37" y="100">2</text><text x="123" y="104">3</text></g><path d="M64 14h32v14a16 16 0 0 1-32 0z" fill="#f6c02b"/><path d="M64 18H54a10 10 0 0 0 12 12M96 18h10a10 10 0 0 1-12 12" fill="none" stroke="#f6c02b" stroke-width="4"/><rect x="76" y="42" width="8" height="8" fill="#e0a21a"/><rect x="68" y="49" width="24" height="6" rx="3" fill="#e0a21a"/><path d="M80 18l2 4.4 4.8.6-3.5 3.3.9 4.7L80 28.6 75.8 31l.9-4.7-3.5-3.3 4.8-.6z" fill="#fff"/><path d="M134 30l2.4 5.6L142 38l-5.6 2.4L134 46l-2.4-5.6L126 38l5.6-2.4z" fill="#4a4ee6"/></svg>`,
   sticker:`<svg viewBox="0 0 130 150" aria-hidden="true"><path d="M10 8h110l-6 60 8 74H6l6-70z" fill="#fff4d6" stroke="#1d2a3a" stroke-width="3"/><text x="65" y="32" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#e2352b" stroke="#1d2a3a" stroke-width=".8">GRATIS</text><text x="65" y="72" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="#1d2a3a">AYO</text><text x="65" y="108" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="27" fill="#1d2a3a">JUARA</text><rect x="22" y="118" width="86" height="18" rx="9" fill="#12A06B"/><text x="65" y="131" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#fff">TRYOUT 2027</text><circle cx="114" cy="54" r="11" fill="#12A06B"/><text x="114" y="59" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="13" fill="#fff">%</text></svg>`
 };
+const SCENE=`<svg class="scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs>
+ <linearGradient id="sgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b3ddd3"/><stop offset=".42" stop-color="#d8eee2"/><stop offset=".64" stop-color="#f4ecd5"/><stop offset=".78" stop-color="#fbe0bd"/></linearGradient>
+ <radialGradient id="sgSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff4da"/><stop offset=".3" stop-color="#ffdba6" stop-opacity=".85"/><stop offset="1" stop-color="#ffc480" stop-opacity="0"/></radialGradient>
+ <linearGradient id="sgHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5ead3" stop-opacity="0"/><stop offset="1" stop-color="#f5ead3" stop-opacity=".8"/></linearGradient>
+ <linearGradient id="sgH1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4d0bf"/><stop offset="1" stop-color="#c9dcc6"/></linearGradient>
+ <linearGradient id="sgH2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b7d68f"/><stop offset="1" stop-color="#8fbd72"/></linearGradient>
+ <linearGradient id="sgH3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8cbd6c"/><stop offset="1" stop-color="#64a05a"/></linearGradient>
+ <linearGradient id="sgH4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f9056"/><stop offset="1" stop-color="#2d6943"/></linearGradient>
+ <filter id="sgCloud" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="3"/><feDisplacementMap in="SourceGraphic" scale="26"/><feGaussianBlur stdDeviation="2.6"/></filter>
+ <filter id="sgBrush" x="-5%" y="-10%" width="110%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".008 .04" numOctaves="3" seed="11"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+ <filter id="sgLeaf" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter>
+ <filter id="sgGrain"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .32  0 0 0 0 .28  0 0 0 0 .2  0 0 0 .6 0"/></filter>
+ <g id="sgTree"><circle cx="0" cy="-22" r="16"/><circle cx="-11" cy="-12" r="12"/><circle cx="12" cy="-11" r="13"/><circle cx="2" cy="-34" r="11"/></g>
+ <g id="sgKid">
+  <g class="sgk-leg1"><path d="M-1 -9 L-4 0" stroke="#dcb38c" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="-4.5" cy="0.6" rx="3" ry="1.6" fill="#2b2b2b"/></g>
+  <g class="sgk-leg2"><path d="M4 -9 L7 0" stroke="#d1a780" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="7.5" cy="0.6" rx="3" ry="1.6" fill="#2b2b2b"/></g>
+  <g class="sgk-body">
+   <path d="M-7 -17 Q1.5 -14 11 -17 L12.5 -8.5 Q2 -5.5 -8.5 -8.5Z" fill="#c8443a"/>
+   <path d="M-6 -31 Q2 -35 9 -31 Q11 -24 10.5 -16 Q2 -13 -6.5 -16 Q-7.5 -24 -6 -31Z" fill="#f8f4ea"/>
+   <path d="M8 -29 Q14 -22 10 -15" fill="none" stroke="#dcb38c" stroke-width="2.6" stroke-linecap="round"/>
+   <circle cx="2.5" cy="-39" r="7.2" fill="#e3bc95"/>
+   <path d="M-4.5 -39 Q-4 -47.5 3 -47 Q9.5 -46.5 9.6 -40 Q6 -43 2 -42.5 Q-1 -42 -4.5 -39Z" fill="#2f241d"/>
+   <path class="sgk-bag" d="M-7 -31 Q-15 -31 -15 -24 L-15 -15 Q-15 -11 -10 -11 L-6 -11 Z"/>
+  </g>
+ </g>
+</defs>
+<rect width="1600" height="900" fill="url(#sgSky)"/>
+<g class="sg-l0"><circle cx="860" cy="505" r="280" fill="url(#sgSun)"/><circle cx="860" cy="505" r="44" fill="#fff2d4"/></g>
+<g class="sg-clouds">
+ <g class="sg-c1" filter="url(#sgCloud)"><g fill="#fffdf8"><circle cx="250" cy="170" r="42"/><circle cx="305" cy="150" r="56"/><circle cx="370" cy="168" r="40"/><ellipse cx="310" cy="190" rx="140" ry="24"/></g><ellipse cx="315" cy="204" rx="120" ry="10" fill="#efdcc6" opacity=".7"/></g>
+ <g class="sg-c2" filter="url(#sgCloud)"><g fill="#fffdf8"><circle cx="1230" cy="128" r="48"/><circle cx="1295" cy="104" r="62"/><circle cx="1370" cy="128" r="44"/><ellipse cx="1300" cy="152" rx="160" ry="26"/></g><ellipse cx="1305" cy="168" rx="140" ry="11" fill="#efdcc6" opacity=".7"/></g>
+ <g class="sg-c3" filter="url(#sgCloud)" opacity=".8"><g fill="#fffdf8"><circle cx="560" cy="300" r="24"/><circle cx="600" cy="288" r="32"/><ellipse cx="600" cy="312" rx="80" ry="14"/></g></g>
+ <g class="sg-c1" filter="url(#sgCloud)" opacity=".75"><g fill="#fffdf8"><circle cx="1080" cy="318" r="22"/><circle cx="1115" cy="306" r="30"/><ellipse cx="1110" cy="328" rx="76" ry="12"/></g></g>
+</g>
+<g class="sg-birds" fill="none" stroke="#5e6c60" stroke-width="2" stroke-linecap="round" opacity=".65"><path d="M1010 404q8-7 15 0q7-7 15 0"/><path d="M1052 384q6-5 11 0q5-5 11 0"/><path d="M990 428q5-4 9 0q4-4 9 0"/></g>
+<g class="sg-l1">
+ <path d="M0 610 Q70 560 140 575 Q230 520 320 545 Q400 470 470 540 Q560 590 640 560 Q720 520 800 565 Q900 600 980 548 Q1080 480 1160 540 Q1250 590 1340 552 Q1440 515 1520 560 Q1570 580 1600 572 V900 H0Z" fill="url(#sgH1)" filter="url(#sgBrush)"/>
+ <rect y="480" width="1600" height="230" fill="url(#sgHaze)"/>
+</g>
+<g class="sg-l2">
+ <path d="M0 690 C 180 640, 380 655, 560 668 S 760 628, 840 626 S 1060 640, 1200 655 S 1460 650, 1600 640 V900 H0Z" fill="url(#sgH2)" filter="url(#sgBrush)"/>
+ <g fill="#8fb36a" filter="url(#sgLeaf)"><use href="#sgTree" x="220" y="668"/><use href="#sgTree" x="262" y="662" transform="scale(1)"/><use href="#sgTree" x="1330" y="660"/><use href="#sgTree" x="1372" y="664"/></g>
+ <g transform="translate(796 630)">
+  <path d="M-38 0 Q-39 -18 -37 -30 L4 -32 Q6 -15 5 0Z" fill="#f3ecdc"/>
+  <path d="M-44 -28 Q-18 -46 9 -30 Q-17 -36 -44 -28Z" fill="#d9683a"/>
+  <path d="M0 1 Q-1 -22 1 -38 Q24 -52 48 -38 Q50 -20 49 1Z" fill="#faf4e6"/>
+  <path d="M-6 -36 Q24 -62 55 -36 Q25 -48 -6 -36Z" fill="#e8743d"/>
+  <rect x="9" y="-26" width="9" height="9" rx="2.5" fill="#7b9aa4"/><rect x="31" y="-26" width="9" height="9" rx="2.5" fill="#7b9aa4"/>
+  <path d="M19 1 V-12 Q24.5 -16 30 -12 V1Z" fill="#9c6140"/>
+  <rect x="-30" y="-20" width="7" height="7" rx="2" fill="#7b9aa4"/><rect x="-16" y="-20" width="7" height="7" rx="2" fill="#7b9aa4"/>
+  <path d="M74 2 Q73 -40 75 -78" stroke="#5b5b5b" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+  <g class="sg-flag"><path d="M75.5 -78 Q88 -81 100 -77 L100 -70 Q88 -73 75.5 -70Z" fill="#e2352b"/><path d="M75.5 -70 Q88 -73 100 -70 L100 -63 Q88 -66 75.5 -63Z" fill="#fdfbf4"/></g>
+  <g fill="#6fa55e" filter="url(#sgLeaf)"><use href="#sgTree" x="-52" y="6" transform="scale(.9)"/><use href="#sgTree" x="60" y="8" transform="scale(.75)"/></g>
+  <g fill="#5c9450" filter="url(#sgLeaf)"><use href="#sgTree" x="104" y="6" transform="scale(.8)"/></g>
+ </g>
+</g>
+<g class="sg-l3">
+ <path d="M0 765 C 220 712, 420 726, 600 738 S 860 700, 1040 708 S 1440 748, 1600 728 V900 H0Z" fill="url(#sgH3)" filter="url(#sgBrush)"/>
+ <path d="M600 900 C 640 850, 690 812, 730 790 C 772 766, 790 730, 806 690 C 812 672, 818 652, 822 632 L 832 632 C 830 655, 826 680, 822 700 C 812 744, 800 780, 776 806 C 748 838, 735 868, 742 900Z" fill="#f1dfb6" filter="url(#sgBrush)"/>
+ <g fill="#5f9a50" filter="url(#sgLeaf)"><use href="#sgTree" x="470" y="748" transform="scale(1)"/><use href="#sgTree" x="1090" y="722"/><use href="#sgTree" x="1130" y="726" transform="scale(1)"/></g>
+ <g class="sg-kids">
+  <use href="#sgKid" class="sgk sgk-a" transform="translate(744 786) scale(1.25)" style="--bag:#2F80ED"/>
+  <use href="#sgKid" class="sgk sgk-b" transform="translate(772 760) scale(1.12)" style="--bag:#FF7A1A"/>
+  <use href="#sgKid" class="sgk sgk-c" transform="translate(796 734) scale(1)" style="--bag:#12A06B"/>
+ </g>
+</g>
+<g class="sg-l4"><path d="M0 830 C 160 790, 360 805, 520 822 S 700 860, 820 856 S 1120 800, 1320 808 S 1520 834, 1600 822 V900 H0Z" fill="url(#sgH4)" filter="url(#sgBrush)"/></g>
+<g class="sg-l5" fill="#1c4431">
+ <path class="sg-grass" d="M-10 900 V836 q16 -70 24 -4 q10 -88 22 0 q6 -56 16 6 q12 -78 20 -4 q8 -44 18 8 q10 -70 22 -2 q6 -34 14 10 V900Z"/>
+ <path class="sg-grass sg-g2" d="M1450 900 V842 q12 -78 22 -2 q8 -50 18 6 q12 -84 24 -4 q6 -44 16 8 q10 -66 20 -2 q8 -40 16 10 q6 -56 18 2 V900Z"/>
+ <path class="sg-grass" d="M230 900 v-28 q6 -34 10 0 q6 -46 12 2 q4 -30 10 4 v22Z"/>
+ <path class="sg-grass sg-g2" d="M1250 900 v-26 q6 -38 12 0 q6 -28 10 4 q6 -40 12 0 v22Z"/>
+</g>
+<rect width="1600" height="900" filter="url(#sgGrain)" opacity=".18" style="mix-blend-mode:multiply"/>
+</svg>`;
 const SVC_IC={
   mega:'<svg viewBox="0 0 24 24" fill="none" stroke="#e2352b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.4 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffe1dc"/></svg>',
   belajar:'<svg viewBox="0 0 24 24" fill="none" stroke="#14968b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z" fill="#d4f3ee"/></svg>',
@@ -788,16 +925,18 @@ function homeTop(sc,tgl,hs,doneN,first){
     </div></article>`;
   };
   return `
-  <section class="home-hero">
-    <div class="hh-in">
-      <div>
-        <h1>${first?`Halo, ${esc(first)}! `:""}Tryout TKA SD Online Gratis, Lengkap, dan Sesuai Format 2026</h1>
-        <p>Latihan soal baru setiap pagi, simulasi CBT dengan timer, dan pembahasan yang mudah dipahami.</p>
-        <div class="hh-pill"><button class="jb" data-act="jenjang" aria-label="Ganti jenjang dan kelas"><span>${esc(jenjangLabel())}</span>${IC.down}</button><a class="cta" href="#tryout">Mulai Tryout ${IC.chev}</a></div>
-      </div>
-      <div class="hh-art">${ART.hero}</div>
+  <section class="scene" aria-label="Selamat datang di Eduvara">
+    <div class="scene-art">${SCENE}</div>
+    <div class="scene-txt">
+      <p class="scene-kick">${first?`Halo, ${esc(first)}`:"Selamat datang"}</p>
+      <h1 class="scene-title">eduvara</h1>
+      <p class="scene-tag"><i></i>PERSIAPAN TKA SD<i></i></p>
+      <p class="scene-sub">Selangkah demi selangkah menuju SMP impianmu.</p>
+      <div class="scene-cta"><button class="scene-j" data-act="jenjang" aria-label="Ganti jenjang dan kelas">${esc(jenjangLabel())} ${IC.down}</button><button class="cta" data-act="scenego">Mulai Belajar ${IC.chev}</button></div>
     </div>
+    <button class="scene-down" data-act="scenedown" aria-label="Gulir ke bawah"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
   </section>
+  <span id="layanan"></span>
   <section class="svc">
     <h2>Semua kebutuhan latihan TKA ada di Eduvara</h2>
     <div class="svc-row svc8">
@@ -811,6 +950,7 @@ function homeTop(sc,tgl,hs,doneN,first){
       <a href="#paket"><span class="svc-ic" style="--t:#ee6a12">${SVC_IC.premium}</span>Premium</a>
     </div>
   </section>
+  <!--banners-->
   ${window.FX?FX.homeBlock():""}
   <div class="pop-h"><h2>${IC.star}Paket populer untuk</h2><button class="jsel" data-act="jenjang">${esc(jenjangLabel())} ${IC.down}</button></div>
   <section class="pgrid">
@@ -859,7 +999,8 @@ function openJenjang(){
   const b=$("#jmdl .chip.on")||$("#jmdl .chip"); if(b) b.focus();
 }
 function closeJenjang(){ const m=document.getElementById("jmdl"); if(m) m.remove(); }
-function setJenjang(k){ S.ui.jenjang={j:"sd",k:k}; store("siaptka-jenjang",S.ui.jenjang); closeJenjang(); render(); }
+function setJenjang(k){ const first=!S.ui.jenjang; S.ui.jenjang={j:"sd",k:k}; store("siaptka-jenjang",S.ui.jenjang); closeJenjang(); render(); if(first&&S._sceneGo){ S._sceneGo=false; scrollToLayanan(); } }
+function scrollToLayanan(){ const t=document.getElementById("layanan"); if(t) window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-70,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); }
 function fmtRow(k){ const m=MAPEL[k]; return `<tr><td>${esc(m.nama)}</td><td><span class="pill brand">${esc(m.sub)}</span></td><td class="n">${m.soal}</td><td class="n">${m.menit} menit</td><td class="n">${S.soal.filter(q=>q.mapel===k).length}</td></tr>`; }
 
 /* ---------- TRYOUT LIST ---------- */
@@ -1309,6 +1450,8 @@ document.addEventListener("click",e=>{
       break; }
     case "mclose": closeModal(); break;
     case "jenjang": openJenjang(); break;
+    case "scenego": if(!S.ui.jenjang){ S._sceneGo=true; openJenjang(); } else scrollToLayanan(); break;
+    case "scenedown": scrollToLayanan(); break;
     case "jclose": setJenjang((S.ui.jenjang&&S.ui.jenjang.k)||6); break;
     case "jbg": if(e.target===b) setJenjang((S.ui.jenjang&&S.ui.jenjang.k)||6); break;
     case "jpick": break;
