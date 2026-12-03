@@ -181,16 +181,19 @@ File: `feed/karakter-*-feed.png` (1080×1350) dan `feed/karakter-*-story.png` (1
 | Sepatu | sepatu kanvas krem, tali merah | bot pendek bertali merah bata |
 | Ekspresi utama | senang · ide · bingung | tenang · terkesan · mengedip |
 
-## Karakter ketiga: Pam (si pemasar)
-Pam adalah pemasar dan admin media sosial Penerbit Benang Merah. Ia rapi, tenang, dan berperawakan Korea.
-- **Rambut:** *comma hair* gaya Korea, hitam (#1E1B1A), bervolume di atas, dengan poni menyapu dahi yang ujungnya melengkung seperti koma di dekat kacamata.
+## Karakter ketiga: Pam (mentor kelas menulis)
+Pam adalah mentor kelas menulis di Penerbit Benang Merah. Ia berperawakan Korea, santai tapi tegas, dan selalu membawa rotan penunjuk untuk papan tulis.
+- **Rambut:** hitam (#1E1B1A), **belah tengah** dan sedikit berantakan ala *badboy* Korea. Ada jumputan acak di atas, dan poni tirai jatuh ke kedua sisi dahi.
 - **Wajah:** oval dengan dagu ramping, mata almond, **kacamata bulat** berbingkai tipis, dan pipi merona tipis.
 - **Pakaian:**
-  - **turtleneck hitam** (#1E1E22) menutup leher, dengan manset hitam yang menyembul di pergelangan;
-  - **blazer merah** terbuka (#B8352A), kerah lebih gelap (#8E2A22), dengan pin benang krem;
-  - celana krem lurus (#D8CFC0) yang proporsional, sampai ke sepatu;
-  - **sepatu pantofel hitam**.
-- **Tas:** tas kurir **besar menyamping**, cokelat (#9C5A34). Talinya terpasang di kedua sisi tas dan diselempangkan dari bahu kiri.
-- **Ciri benang merah:** ponsel bertali benang merah di tangan kiri.
+  - **turtleneck hitam** (#1E1E22) menutup leher, dengan manset hitam;
+  - **blazer merah pastel** (#E39A90), kerah #C27268, dengan pin benang merah di dada;
+  - celana krem lurus (#D8CFC0);
+  - **kets cokelat** (#8A5A3A) bersol dan bertali krem.
+- **Barang bawaan:**
+  - **rotan penunjuk** di tangan kanan, dililit benang merah di dekat genggaman (ciri benang merahnya);
+  - **jam tangan** bertali cokelat di pergelangan kanan;
+  - **laptop perak** dijepit di bawah lengan kiri.
+  - Pam **tidak** membawa ponsel maupun tas.
 - **Ekspresi:** tenang, senang, bosan, semangat, gugup, kaget.
 - **File:** `feed/pam.js` (`pam()` untuk kepala, `pamFull()` untuk badan penuh), lembar karakter di `feed/karakter-pam-feed.png` dan `feed/karakter-pam-story.png`.
