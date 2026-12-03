@@ -182,18 +182,18 @@ File: `feed/karakter-*-feed.png` (1080×1350) dan `feed/karakter-*-story.png` (1
 | Ekspresi utama | senang · ide · bingung | tenang · terkesan · mengedip |
 
 ## Karakter ketiga: Pam (mentor kelas menulis)
-Pam adalah mentor kelas menulis di Penerbit Benang Merah. Ia berperawakan Korea, santai tapi tegas, dan selalu membawa rotan penunjuk pendek untuk papan tulis.
-- **Rambut:** hitam (#1E1B1A), **belah tengah** yang rapi, dengan poni tirai jatuh ke kedua sisi dahi. Tidak ada jumputan atau helai mencuat.
+Pam adalah mentor kelas menulis di Penerbit Benang Merah. Ia berperawakan Korea, tenang, rapi, dan selalu siap menjelaskan di depan papan tulis.
+- **Rambut:** hitam (#1E1B1A), **belah tengah** yang rapi, dengan poni tirai ke kedua sisi dahi. Tidak ada helai mencuat.
 - **Wajah:** oval dengan dagu ramping, mata almond, **kacamata bulat** berbingkai tipis, dan pipi merona tipis.
 - **Pakaian:**
+  - **blazer biru navy** (#2E3F5C) terbuka, kerah #1E2A40, kancing emas, dengan pin benang merah di dada;
   - **turtleneck hitam** (#1E1E22) menutup leher, dengan manset hitam;
-  - **blazer merah pastel** (#E39A90), kerah #C27268, dengan pin benang merah di dada;
   - celana krem lurus (#D8CFC0);
   - **kets cokelat** (#8A5A3A) bersol dan bertali krem.
 - **Barang bawaan:**
-  - **rotan penunjuk pendek** (seukuran penunjuk papan tulis) di tangan kanan, dililit benang merah di dekat genggaman (ciri benang merahnya);
-  - **jam tangan** bertali cokelat di pergelangan kanan;
-  - **tas jinjing kanvas krem** berisi laptop di tangan kiri, bertali cokelat dengan jahitan benang merah.
-  - Pam **tidak** membawa ponsel.
+  - **buku tebal** bersampul merah tua dengan hiasan emas, digenggam di tangan kiri. Pita pembatas **benang merah** menjuntai dari bawah buku (ciri benang merahnya).
+  - **spidol** bertutup merah di tangan kanan;
+  - **jam tangan** bertali cokelat di pergelangan kanan.
+  - Pam **tidak** membawa ponsel, tas, maupun rotan.
 - **Ekspresi:** tenang, senang, bosan, semangat, gugup, kaget.
 - **File:** `feed/pam.js` (`pam()` untuk kepala, `pamFull()` untuk badan penuh), lembar karakter di `feed/karakter-pam-feed.png` dan `feed/karakter-pam-story.png`.

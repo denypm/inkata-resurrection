@@ -1,6 +1,6 @@
 /* ---- Pam: mentor kelas menulis. Kanvas kepala sama dengan utas2/sulam (lebar 340) ---- */
-const PR=['#E39A90','#D98C82','#EBAAA0','#CF8278'],PH=['#1E1B1A','#2C2725','#141211'],PC=['#1E1E22','#26262B','#16161A'],PSK=['#F5E0CC','#EDD3BC','#F8E6D4'];
-const PCOL={red:'#E39A90',red2:'#C27268',black:'#1E1E22',hair:'#1E1B1A',beige:'#D8CFC0',shoe:'#8A5A3A',bag:'#9C5A34',skin:'#F3DCC6'};
+const PR=['#2E3F5C','#26354E','#384B6C','#22304A'],PH=['#1E1B1A','#2C2725','#141211'],PC=['#1E1E22','#26262B','#16161A'],PSK=['#F5E0CC','#EDD3BC','#F8E6D4'];
+const PCOL={red:'#2E3F5C',red2:'#1E2A40',black:'#1E1E22',hair:'#1E1B1A',beige:'#D8CFC0',shoe:'#8A5A3A',bag:'#9C5A34',skin:'#F3DCC6'};
 function pam(g,e,body=false){const keep=P;P=g;
   if(!body){ // bust: blazer merah + turtleneck hitam
     paint('M54 432C52 352 100 310 170 310C240 310 288 352 286 432Z',PCOL.red,PR,90,[6,14],[30,90],0);
@@ -58,29 +58,30 @@ function pamFull(root,expr='tenang'){const keep=P;const G=el('g',{},root);const 
  paint('M-90 418C-62 402 -32 400 -24 408L-34 560L-28 808H-132L-120 560Z',PCOL.red,PR,110,[5,12],[30,90],1.57);
  paint('M90 418C62 402 32 400 24 408L34 560L28 808H132L120 560Z',PCOL.red,PR,110,[5,12],[30,90],1.57);
  paint('M-24 408L-60 474L-40 520L-30 600Z',PCOL.red2,[],0);paint('M24 408L60 474L40 520L30 600Z',PCOL.red2,[],0);
- el('path',{d:'M-120 704H-62M62 704H120',stroke:'#B0645C','stroke-width':3,opacity:.7});for(const y of [640,700])el('circle',{cx:-38,cy:y,r:5,fill:'#8E4A42'});
+ el('path',{d:'M-120 704H-62M62 704H120',stroke:'#1E2A40','stroke-width':3,opacity:.8});for(const y of [640,700])el('circle',{cx:-38,cy:y,r:5,fill:'#C9A46A'});
  el('circle',{cx:-56,cy:494,r:7,fill:C.red});el('path',{d:'M-56 500c-6 14 4 22 -4 34',stroke:C.red,'stroke-width':2.6,fill:'none','stroke-linecap':'round'});
  // lengan + manset hitam
  paint('M-90 422C-146 450 -170 560 -160 724L-98 732C-94 630 -88 540 -72 470Z',PCOL.red,PR,60,[4,9],[30,80],1.4);
  paint('M90 422C146 450 170 560 160 724L98 732C94 630 88 540 72 470Z',PCOL.red,PR,60,[4,9],[30,80],1.4);
  paint('M-160 720L-98 728L-100 750L-160 742Z',PCOL.black,PC,6,[2,4],[6,14],0);paint('M160 720L98 728L100 750L160 742Z',PCOL.black,PC,6,[2,4],[6,14],0);
- // tas jinjing berisi laptop
- el('path',{d:'M-170 810C-170 760 -150 750 -138 764M-86 810C-86 760 -108 750 -120 764',stroke:'#6E4130','stroke-width':7,fill:'none','stroke-linecap':'round'});
- paint('M-212 804H-160V790H-150V804H-44V812H-212Z','#C9CCD0',[],0,0,false);
- paint('M-222 810H-34L-38 930C-38 940 -218 940 -218 930Z','#E8DCC4',['#DCCDB0','#F1E6D2'],30,[3,7],[20,60],0);
- el('path',{d:'M-206 824H-50',stroke:C.red,'stroke-width':2.6,'stroke-dasharray':'9 7'});
- for(const x of [-170,-86])el('rect',{x:x-8,y:808,width:16,height:12,rx:2,fill:'#6E4130'});
+ // buku tebal di tangan kiri, pita pembatas benang merah
+ const bk=el('g',{transform:'translate(-26 0) rotate(-6 -150 780)'});const kp=P;P=bk;
+ paint('M-206 690H-96V860H-206Z','#7A2A22',['#8E3228','#6A221C'],24,[3,7],[20,60],1.57);
+ paint('M-96 694H-84V856H-96Z','#F4EAD6',[],0,0,false);for(let y=700;y<852;y+=8)el('path',{d:`M-95 ${y}h10`,stroke:'#D9CDB6','stroke-width':1.2});
+ for(const y of [720,830])el('path',{d:`M-200 ${y}H-102`,stroke:'#C9A46A','stroke-width':3});
+ el('rect',{x:-182,y:750,width:62,height:40,fill:'none',stroke:'#C9A46A','stroke-width':2.4});
+ el('path',{d:'M-120 860c4 22 -8 36 4 58',stroke:C.red,'stroke-width':3.4,fill:'none','stroke-linecap':'round'});P=kp;
  paint('M-142 744C-146 764 -138 782 -128 782C-118 782 -112 764 -116 744Z',PCOL.skin,PSK,6,[2,4],[6,14]);
- // rotan penunjuk di tangan kanan, dililit benang merah
- el('path',{d:'M110 690L196 1010',stroke:'#C9A46A','stroke-width':8,'stroke-linecap':'round'});
- for(const t of [.12,.45,.78]){const x=110+86*t,y=690+320*t;el('path',{d:`M${x-6} ${y+2}l12 -3`,stroke:'#8A6A3A','stroke-width':3})}
- for(const t of [.26,.29,.32,.35])el('path',{d:`M${110+86*t-7} ${690+320*t+2}l14 -4`,stroke:C.red,'stroke-width':3});
- el('path',{d:'M138 800c10 20 -6 34 8 56',stroke:C.red,'stroke-width':2.6,fill:'none','stroke-linecap':'round'});
+ // spidol di tangan kanan
+ const sp=el('g',{transform:'rotate(-18 130 760)'});const kq=P;P=sp;
+ el('rect',{x:122,y:700,width:16,height:96,rx:5,fill:'#F7F2EA',stroke:'#2A1A14','stroke-width':2});
+ el('rect',{x:121,y:700,width:18,height:30,rx:5,fill:C.red,stroke:'#2A1A14','stroke-width':2});el('rect',{x:120,y:724,width:20,height:5,fill:'#8E2A22'});
+ el('path',{d:'M124 796L130 812L136 796Z',fill:'#2A1A14'});P=kq;
  paint('M116 744C112 764 120 782 130 782C140 782 146 764 142 744Z',PCOL.skin,PSK,6,[2,4],[6,14]);
  // jam tangan di pergelangan kanan
  P=G;el('rect',{x:110,y:744,width:36,height:11,rx:3,fill:'#4E2C20'});el('circle',{cx:128,cy:749,r:8,fill:'#E4C77A',stroke:'#8A6A3A','stroke-width':2});el('path',{d:'M128 749v-5M128 749h4',stroke:'#2A1A14','stroke-width':1.6});
  const k=.78;const HG=el('g',{transform:`translate(${-170*k} ${200-58*k}) scale(${k})`,filter:'url(#wob)'});seed=9;pam(HG,expr,true);
  G.appendChild(INK);
  ink('M-24 408L-34 560L-28 808H-132M24 408L34 560L28 808H132');ink('M-90 422C-146 450 -170 560 -160 724M90 422C146 450 170 560 160 724',2.4,.6);
- ink('M-90 808L-70 1140M-4 808L-12 1140M4 808L12 1140M90 808L70 1140',2,.6);ink('M-222 810H-34L-38 930C-38 940 -218 940 -218 930Z',2.2,.6);
+ ink('M-90 808L-70 1140M-4 808L-12 1140M4 808L12 1140M90 808L70 1140',2,.6);
  P=keep;return G}
