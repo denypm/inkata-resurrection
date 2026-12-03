@@ -180,3 +180,18 @@ File: `feed/karakter-*-feed.png` (1080×1350) dan `feed/karakter-*-story.png` (1
 | Bawahan | celana lebar biru muda, ujung digulung | stoking gelap, kaus kaki krem bergaris merah melorot |
 | Sepatu | sepatu kanvas krem, tali merah | bot pendek bertali merah bata |
 | Ekspresi utama | senang · ide · bingung | tenang · terkesan · mengedip |
+
+## Karakter ketiga: Pam (si pemasar)
+Pam adalah pemasar dan admin media sosial Penerbit Benang Merah. Ia ceria dan cepat, dan ponselnya tidak pernah lepas dari tangan.
+- **Rambut:** ikal bergelombang, abu arang (#4A4844), bervolume di atas, dengan beberapa ikal jatuh di dahi.
+- **Wajah:** mata bulat bersklera putih (pembeda dari Utas dan Sulam yang bermata titik), pipi merona, hidung kecil.
+- **Pakaian:**
+  - blazer toska kebesaran (#5BA8A6) dengan manset oranye (#E0803E) yang menyembul;
+  - turtleneck abu gelap (#2E2E33) yang menutupi leher;
+  - ikat pinggang cokelat;
+  - celana krem (#D8CFC0) dengan ujung digulung;
+  - sneakers oranye bertali krem.
+- **Ciri benang merah:** pin benang merah di kerah, dan **ponsel bertali benang merah** di tangan kiri.
+- **Tas:** tas kurir cokelat karat (#B5603A) dengan gesper kuning.
+- **Ekspresi:** senang, tenang, bosan, semangat, gugup, kaget.
+- **File:** `feed/pam.js` (`pam()` untuk kepala, `pamFull()` untuk badan penuh), lembar karakter di `feed/karakter-pam-feed.png` dan `feed/karakter-pam-story.png`.
