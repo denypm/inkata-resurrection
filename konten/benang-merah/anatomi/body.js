@@ -1,7 +1,8 @@
+const VN=th=>th==0?'front':th==45?'tq':th==90?'side':'back';
 const D2R=Math.PI/180;
 // 3D-ish Sulam: joints [x(lateral, + = her left), y(down), z(+ = front)], rotate around Y.
 const J3={head:[0,85,6],neck:[0,182,0],chest:[0,290,10],waist:[0,392,0],pelvis:[0,455,-4],
- shL:[74,212,0],shR:[-74,212,0],elL:[90,358,-10],elR:[-90,358,-10],wrL:[92,486,8],wrR:[-92,486,8],
+ shL:[66,222,0],shR:[-66,222,0],elL:[90,358,-10],elR:[-90,358,-10],wrL:[92,486,8],wrR:[-92,486,8],
  hipL:[38,478,0],hipR:[-38,478,0],knL:[36,688,10],knR:[-36,688,10],anL:[34,882,-4],anR:[-34,882,-4]};
 function rotP(p,th){const c=Math.cos(th*D2R),s=Math.sin(th*D2R);return {x:p[0]*c+p[2]*s,y:p[1],d:-p[0]*s+p[2]*c}}
 function ellW(a,b,th){const c=Math.cos(th*D2R),s=Math.sin(th*D2R);return Math.sqrt((a*c)**2+(b*s)**2)}
@@ -28,9 +29,10 @@ function mannequin(th){const R=k=>rotP(J3[k],th);const items=[];const M={fill:'#
  if(th==180)items.find(i=>i.d==5).d=-5;
  items.sort((a,b)=>a.d-b.d).forEach(i=>i.f());}
 // ---------- clothed ----------
-const COAT=[[205,80,48],[260,86,58],[330,92,62],[400,100,64],[480,114,78],[560,124,88],[636,134,96]];
+const COAT=[[204,40,34],[214,70,44],[240,84,52],[290,80,56],[350,66,50],[392,70,52],[450,92,66],[530,110,80],[600,124,90],[646,130,94]];
 function coatPath(th){const L=[],Rr=[];for(const [y,a,b] of COAT){const w=ellW(a,b,th),cx=rotP([0,y,(b-62)*.4],th).x;L.push([cx-w,y]);Rr.push([cx+w,y])}
- const pts=[...L,...Rr.reverse()];return 'M'+pts.map(p=>p[0].toFixed(1)+' '+p[1]).join('L')+'Z'}
+ const sm=a=>{const o=[];for(let k=0;k<=60;k++)o.push(cr(a,k/60));return o};const l=sm(L),r=sm(Rr);const last=r[r.length-1],fl=l[l.length-1];
+ return 'M'+l.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+`Q${((fl[0]+last[0])/2).toFixed(1)} ${(fl[1]+14).toFixed(1)} ${last[0].toFixed(1)} ${last[1].toFixed(1)}L`+r.reverse().map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L')+'Z'}
 function clothed(th){const R=k=>rotP(J3[k],th);const items=[];const vis=Math.cos(th*D2R);
  const pnt=(d,c,t,n=14,a=1.4)=>paint(d,c,t,n,[3,7],[20,60],a);
  for(const s of ['L','R']){const near=R('sh'+s).d;
@@ -42,9 +44,9 @@ function clothed(th){const R=k=>rotP(J3[k],th);const items=[];const vis=Math.cos
    el('path',{d:`M${Math.min(h.x,t.x)-18} ${Math.max(h.y,t.y)+16}H${Math.max(h.x,t.x)+18}`,stroke:'#4A2016','stroke-width':7});
    if(vis>-.3)for(const y of [890,904])el('path',{d:`M${a.x-8} ${y}l16 4M${a.x-8} ${y+4}l16 -4`,stroke:'#F1E6D2','stroke-width':2.2})}});
   // arms (sleeves)
-  items.push({d:Math.abs(near)<20?2:near,f:()=>{pnt(taper(R('sh'+s),R('el'+s),56,50),'#183B37',TE);pnt(taper(R('el'+s),R('wr'+s),50,46),'#183B37',TE);
-   const w=R('wr'+s);el('path',{d:taper(rotP([J3['wr'+s][0],J3['wr'+s][1]-16,J3['wr'+s][2]],th),w,52,52),fill:'#0F2826'});
-   pnt(`M${w.x-15} ${w.y+6}a15 22 0 1 0 30 0a15 22 0 1 0 -30 0Z`,C.skin,SK,6,0)}});}
+  items.push({d:Math.abs(near)<20?2:near,f:()=>{pnt(taper(R('sh'+s),R('el'+s),46,40),'#183B37',TE);pnt(taper(R('el'+s),R('wr'+s),40,36),'#183B37',TE);
+   const w=R('wr'+s);el('path',{d:taper(rotP([J3['wr'+s][0],J3['wr'+s][1]-16,J3['wr'+s][2]],th),w,42,42),fill:'#0F2826'});
+   pnt(`M${w.x} ${w.y-6}a12 20 0 1 0 .1 0Z`,C.skin,SK,6,0)}});}
  // coat body
  items.push({d:0,f:()=>{pnt(coatPath(th),C.teal,TE,140,1.57);
   if(vis>.2){const s=Math.sin(th*D2R);for(const [y,b] of [[300,60],[380,64],[460,76],[540,86]]){const x=rotP([0,y,b],th).x;el('rect',{x:x-12*vis-2,y:y-5,width:24*vis+4,height:10,rx:5,fill:'#E7D8BD'})}
@@ -60,10 +62,12 @@ function clothed(th){const R=k=>rotP(J3[k],th);const items=[];const vis=Math.cos
   const bw=ellW(54,20,th);pnt(`M${bag.x-bw} ${bag.y-40}H${bag.x+bw}V${bag.y+40}C${bag.x+bw} ${bag.y+50} ${bag.x-bw} ${bag.y+50} ${bag.x-bw} ${bag.y+40}Z`,'#B5462A',['#A23E24','#C8572F'],12,0);
   pnt(`M${bag.x-bw-2} ${bag.y-42}H${bag.x+bw+2}V${bag.y-4}C${bag.x+bw/2} ${bag.y+4} ${bag.x-bw/2} ${bag.y+4} ${bag.x-bw-2} ${bag.y-4}Z`,'#9E3A22',[],0)}});
  // head + scarf
- items.push({d:8,f:()=>{const n=rotP([0,196,10],th);const w=ellW(62,52,th);
-  pnt(`M${n.x-w} ${n.y-14}Q${n.x} ${n.y-30} ${n.x+w} ${n.y-14}L${n.x+w+4} ${n.y+22}Q${n.x} ${n.y+36} ${n.x-w-4} ${n.y+22}Z`,'#D9A441',['#C9922F','#E4B356'],14,0);
-  for(const dy of [-2,12])el('path',{d:`M${n.x-w} ${n.y+dy}Q${n.x} ${n.y+dy+10} ${n.x+w} ${n.y+dy}`,stroke:C.red,'stroke-width':4,fill:'none'});
-  if(vis>-.2)for(const [x,l] of [[-16,140],[16,118]]){const a=rotP([x,214,62],th),b=rotP([x+4,214+l,66],th);el('path',{d:taper(a,b,26,24),fill:'#D9A441'});for(const k of [.45,.8]){const y=a.y+(b.y-a.y)*k;el('path',{d:`M${a.x-12} ${y}h24`,stroke:C.red,'stroke-width':4})}}
-  const h=R('head');const g=el('g',{transform:`translate(${h.x} ${h.y}) ${th==270?'scale(-1 1)':''}`});const kp=P;P=g;seed=9;VIEWS[th==0?'front':th==45?'tq':th==90?'side':'back']();P=kp}});
+ items.push({d:8,f:()=>{const n=rotP([0,222,10],th);const w=ellW(56,46,th);
+  pnt(`M${n.x-w} ${n.y-10}Q${n.x} ${n.y-20} ${n.x+w} ${n.y-10}L${n.x+w+4} ${n.y+16}Q${n.x} ${n.y+28} ${n.x-w-4} ${n.y+16}Z`,'#D9A441',['#C9922F','#E4B356'],14,0);
+  for(const dy of [0,10])el('path',{d:`M${n.x-w} ${n.y+dy}Q${n.x} ${n.y+dy+8} ${n.x+w} ${n.y+dy}`,stroke:C.red,'stroke-width':4,fill:'none'});
+  if(vis>-.2)for(const [x,l] of [[-14,130],[14,110]]){const a=rotP([x,236,58],th),b=rotP([x+4,214+l,66],th);el('path',{d:taper(a,b,22,20),fill:'#D9A441'});for(const k of [.45,.8]){const y=a.y+(b.y-a.y)*k;el('path',{d:`M${a.x-12} ${y}h24`,stroke:C.red,'stroke-width':4})}}
+  const h=R('head');const g=el('g',{transform:`translate(${h.x} ${h.y})`});const kp=P;P=g;seed=9;window.SKIPBACK=true;VIEWS[VN(th)]();window.SKIPBACK=false;P=kp}});
+ items.push({d:-150,f:()=>{const h=R('head');const g=el('g',{transform:`translate(${h.x} ${h.y})`});const kp=P;P=g;seed=9;HAIR[VN(th)].back();P=kp}});
+ items.push({d:-1,f:()=>{const h=R('head');pnt(`M${h.x-17} ${h.y+60}L${h.x-19} ${h.y+130}H${h.x+19}L${h.x+17} ${h.y+60}Z`,C.skin,SK,6,1.57);el('path',{d:`M${h.x-10} ${h.y+88}q10 8 20 0`,stroke:'#D9A788','stroke-width':3,fill:'none',opacity:.6})}});
  if(th==180)items[items.length-1].d=-200,items.find(i=>i.d==0).d=1;
  items.sort((a,b)=>a.d-b.d).forEach(i=>i.f());}
