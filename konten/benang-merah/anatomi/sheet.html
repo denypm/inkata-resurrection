@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif:ital@0;1&family=Inter:wght@700;800&display=block" rel="stylesheet">
+<script src="lib.js"></script><script src="head.js"></script>
+<style>html,body{margin:0}#post{width:2160px;height:2700px;position:relative;overflow:hidden;background:#F3EEE4;color:#2A1A14}svg{position:absolute;inset:0}
+.t{position:absolute;left:100px;top:80px;font:400 170px/.9 'Instrument Serif';letter-spacing:-6px}.t i{color:#C8321E}.st{position:absolute;left:108px;top:250px;font:700 28px Inter;letter-spacing:6px}
+.lb{position:absolute;width:480px;text-align:center;font:400 50px 'Gochi Hand'}.sec{position:absolute;left:108px;font:700 26px Inter;letter-spacing:5px;color:#C8321E}</style></head><body>
+<div id="post"><svg id="s" viewBox="0 0 2160 2700" width="2160" height="2700"></svg><div id="ov"></div></div>
+<script>
+const s=document.getElementById('s');s.innerHTML=DEFS+`<g id="bg" filter="url(#rough)"></g><g id="art"></g><rect width="2160" height="2700" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".3"/>`;
+seed=4;P=document.getElementById('bg');paint('M-30 -30H2190V2730H-30Z','#F3EEE4',['#EAE2D3','#F7F2EA'],260,[12,34],[80,200],0.05);
+const ART=document.getElementById('art'),ov=document.getElementById('ov'),add2=h=>ov.insertAdjacentHTML('beforeend',h);
+add2(`<div class="t">Sulam<i>.</i> <span style="font-size:100px">putaran kepala</span></div><div class="st">ANATOMI KEPALA · DEPAN · ¾ · SAMPING · BELAKANG</div>`);
+const V=[['front','depan'],['tq','tiga perempat'],['side','samping'],['back','belakang']];
+add2(`<div class="sec" style="top:400px">01 · KONSTRUKSI</div><div class="sec" style="top:1480px">02 · HASIL AKHIR</div>`);
+V.forEach(([v,n],i)=>{const x=300+i*520;
+ // construction: faded head + guides
+ let g=el('g',{transform:`translate(${x} 900) scale(2.3)`,opacity:.35,filter:'url(#wob)'},ART);P=g;seed=9;VIEWS[v]();
+ g=el('g',{transform:`translate(${x} 900) scale(2.3)`},ART);P=g;headGuide(v);
+ add2(`<div class="lb" style="left:${x-240}px;top:1220px">${n}</div>`);
+ g=el('g',{transform:`translate(${x} 1980) scale(2.3)`,filter:'url(#wob)'},ART);P=g;seed=9;VIEWS[v]();
+ add2(`<div class="lb" style="left:${x-240}px;top:2300px">${n}</div>`);});
+add2(`<div class="sec" style="top:2560px;color:#2A1A14">GARIS MERAH PUTUS-PUTUS: BENTUK TENGKORAK · GARIS MATA · GARIS TENGAH WAJAH</div>`);
+</script></body></html>
