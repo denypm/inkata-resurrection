@@ -182,16 +182,15 @@ File: `feed/karakter-*-feed.png` (1080×1350) dan `feed/karakter-*-story.png` (1
 | Ekspresi utama | senang · ide · bingung | tenang · terkesan · mengedip |
 
 ## Karakter ketiga: Pam (si pemasar)
-Pam adalah pemasar dan admin media sosial Penerbit Benang Merah. Ia ceria dan cepat, dan ponselnya tidak pernah lepas dari tangan.
-- **Rambut:** ikal bergelombang, abu arang (#4A4844), bervolume di atas, dengan beberapa ikal jatuh di dahi.
-- **Wajah:** mata bulat bersklera putih (pembeda dari Utas dan Sulam yang bermata titik), pipi merona, hidung kecil.
+Pam adalah pemasar dan admin media sosial Penerbit Benang Merah. Ia rapi, tenang, dan berperawakan Korea.
+- **Rambut:** *comma hair* gaya Korea, hitam (#1E1B1A), bervolume di atas, dengan poni menyapu dahi yang ujungnya melengkung seperti koma di dekat kacamata.
+- **Wajah:** oval dengan dagu ramping, mata almond, **kacamata bulat** berbingkai tipis, dan pipi merona tipis.
 - **Pakaian:**
-  - blazer toska kebesaran (#5BA8A6) dengan manset oranye (#E0803E) yang menyembul;
-  - turtleneck abu gelap (#2E2E33) yang menutupi leher;
-  - ikat pinggang cokelat;
-  - celana krem (#D8CFC0) dengan ujung digulung;
-  - sneakers oranye bertali krem.
-- **Ciri benang merah:** pin benang merah di kerah, dan **ponsel bertali benang merah** di tangan kiri.
-- **Tas:** tas kurir cokelat karat (#B5603A) dengan gesper kuning.
-- **Ekspresi:** senang, tenang, bosan, semangat, gugup, kaget.
+  - **turtleneck hitam** (#1E1E22) menutup leher, dengan manset hitam yang menyembul di pergelangan;
+  - **blazer merah** terbuka (#B8352A), kerah lebih gelap (#8E2A22), dengan pin benang krem;
+  - celana krem lurus (#D8CFC0) yang proporsional, sampai ke sepatu;
+  - **sepatu pantofel hitam**.
+- **Tas:** tas kurir **besar menyamping**, cokelat (#9C5A34). Talinya terpasang di kedua sisi tas dan diselempangkan dari bahu kiri.
+- **Ciri benang merah:** ponsel bertali benang merah di tangan kiri.
+- **Ekspresi:** tenang, senang, bosan, semangat, gugup, kaget.
 - **File:** `feed/pam.js` (`pam()` untuk kepala, `pamFull()` untuk badan penuh), lembar karakter di `feed/karakter-pam-feed.png` dan `feed/karakter-pam-story.png`.
