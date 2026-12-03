@@ -182,8 +182,8 @@ File: `feed/karakter-*-feed.png` (1080×1350) dan `feed/karakter-*-story.png` (1
 | Ekspresi utama | senang · ide · bingung | tenang · terkesan · mengedip |
 
 ## Karakter ketiga: Pam (mentor kelas menulis)
-Pam adalah mentor kelas menulis di Penerbit Benang Merah. Ia berperawakan Korea, santai tapi tegas, dan selalu membawa rotan penunjuk untuk papan tulis.
-- **Rambut:** hitam (#1E1B1A), **belah tengah** dan sedikit berantakan ala *badboy* Korea. Ada jumputan acak di atas, dan poni tirai jatuh ke kedua sisi dahi.
+Pam adalah mentor kelas menulis di Penerbit Benang Merah. Ia berperawakan Korea, santai tapi tegas, dan selalu membawa rotan penunjuk pendek untuk papan tulis.
+- **Rambut:** hitam (#1E1B1A), **belah tengah** yang rapi, dengan poni tirai jatuh ke kedua sisi dahi. Tidak ada jumputan atau helai mencuat.
 - **Wajah:** oval dengan dagu ramping, mata almond, **kacamata bulat** berbingkai tipis, dan pipi merona tipis.
 - **Pakaian:**
   - **turtleneck hitam** (#1E1E22) menutup leher, dengan manset hitam;
@@ -191,9 +191,9 @@ Pam adalah mentor kelas menulis di Penerbit Benang Merah. Ia berperawakan Korea,
   - celana krem lurus (#D8CFC0);
   - **kets cokelat** (#8A5A3A) bersol dan bertali krem.
 - **Barang bawaan:**
-  - **rotan penunjuk** di tangan kanan, dililit benang merah di dekat genggaman (ciri benang merahnya);
+  - **rotan penunjuk pendek** (seukuran penunjuk papan tulis) di tangan kanan, dililit benang merah di dekat genggaman (ciri benang merahnya);
   - **jam tangan** bertali cokelat di pergelangan kanan;
-  - **laptop perak** dijepit di bawah lengan kiri.
-  - Pam **tidak** membawa ponsel maupun tas.
+  - **tas jinjing kanvas krem** berisi laptop di tangan kiri, bertali cokelat dengan jahitan benang merah.
+  - Pam **tidak** membawa ponsel.
 - **Ekspresi:** tenang, senang, bosan, semangat, gugup, kaget.
 - **File:** `feed/pam.js` (`pam()` untuk kepala, `pamFull()` untuk badan penuh), lembar karakter di `feed/karakter-pam-feed.png` dan `feed/karakter-pam-story.png`.

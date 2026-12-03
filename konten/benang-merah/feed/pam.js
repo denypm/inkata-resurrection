@@ -15,16 +15,12 @@ function pam(g,e,body=false){const keep=P;P=g;
   paint('M86 176C84 104 122 76 170 76C218 76 256 104 254 180C252 244 216 290 170 294C124 290 88 244 86 176Z','#F3DCC6',PSK,90,[6,14],[30,80],1.3);
   for(const x of [112,228])el('circle',{cx:x,cy:236,r:22,fill:'#EE9A80',opacity:.4,filter:'url(#blur)'});
   // rambut berantakan belah tengah ala badboy Korea (curtain hair)
-  paint('M72 216C52 118 100 34 172 34C246 36 292 118 268 216L260 198L254 214L248 184L240 152C222 126 198 114 170 112C142 114 118 126 100 152L92 184L86 212L80 196Z',PCOL.hair,PH,130,[3,8],[20,60],1.2);
-  for(const d of ['M112 52C100 46 96 36 100 28C108 36 118 40 130 42Z','M156 38C152 28 156 20 166 16C166 26 172 32 182 36Z','M214 40C224 32 236 32 242 38C232 40 228 46 226 52Z','M252 84C262 80 272 84 276 92C268 90 262 94 258 98Z','M88 98C78 96 72 100 70 108C78 104 86 106 92 110Z'])
-    paint(d,PCOL.hair,[],0,0,false);
+  paint('M74 210C56 118 102 36 172 36C244 38 288 118 266 210C262 186 254 166 242 150C222 126 198 114 170 112C142 114 118 126 98 150C86 166 78 186 74 210Z',PCOL.hair,PH,130,[3,8],[20,60],1.2);
   paint('M168 48C128 52 96 88 90 144C88 160 92 172 100 178C106 160 116 148 132 138C150 122 162 104 170 76Z',PCOL.hair,PH,40,[3,7],[20,50],1.2);
   paint('M172 48C212 52 244 88 250 144C252 160 248 172 240 178C234 160 224 148 208 138C190 122 178 104 170 76Z',PCOL.hair,PH,40,[3,7],[20,50],1.9);
   el('path',{d:'M170 40C168 58 170 76 170 92',stroke:'#0E0C0B','stroke-width':3,fill:'none'});
   for(const d of ['M150 62C126 76 108 104 102 150','M190 62C214 76 232 104 238 150','M128 46C110 56 96 74 88 96','M212 46C230 56 244 74 252 96'])
     el('path',{d,stroke:'#4A4442','stroke-width':3,fill:'none','stroke-linecap':'round',opacity:.75});
-  for(const d of ['M162 92C156 110 158 124 152 140','M180 92C186 108 184 122 190 136'])
-    el('path',{d,stroke:'#1E1B1A','stroke-width':3.4,fill:'none','stroke-linecap':'round'});
   el('path',{d:'M166 214q-4 12 4 16q6 2 8 -2',stroke:'#D98E74','stroke-width':2.6,fill:'none','stroke-linecap':'round'});
   facePam(e);
   // kacamata bulat
@@ -64,26 +60,27 @@ function pamFull(root,expr='tenang'){const keep=P;const G=el('g',{},root);const 
  paint('M-24 408L-60 474L-40 520L-30 600Z',PCOL.red2,[],0);paint('M24 408L60 474L40 520L30 600Z',PCOL.red2,[],0);
  el('path',{d:'M-120 704H-62M62 704H120',stroke:'#B0645C','stroke-width':3,opacity:.7});for(const y of [640,700])el('circle',{cx:-38,cy:y,r:5,fill:'#8E4A42'});
  el('circle',{cx:-56,cy:494,r:7,fill:C.red});el('path',{d:'M-56 500c-6 14 4 22 -4 34',stroke:C.red,'stroke-width':2.6,fill:'none','stroke-linecap':'round'});
- // laptop perak dijepit di lengan kiri
- const lp=el('g',{transform:'rotate(6 -160 684)'});const kp=P;P=lp;
- paint('M-226 590H-96C-88 590 -84 594 -84 602V766C-84 774 -88 778 -96 778H-226C-234 778 -238 774 -238 766V602C-238 594 -234 590 -226 590Z','#C9CCD0',['#BCC0C5','#D8DBDF'],20,[3,6],[20,60],1.57);
- el('path',{d:'M-234 594V774',stroke:'#E8EAEC','stroke-width':4});el('circle',{cx:-200,cy:684,r:10,fill:'none',stroke:'#AEB2B7','stroke-width':2.5});
- el('path',{d:'M-220 600c10 14 -4 24 6 40',stroke:C.red,'stroke-width':3,fill:'none','stroke-linecap':'round'});P=kp;
  // lengan + manset hitam
  paint('M-90 422C-146 450 -170 560 -160 724L-98 732C-94 630 -88 540 -72 470Z',PCOL.red,PR,60,[4,9],[30,80],1.4);
  paint('M90 422C146 450 170 560 160 724L98 732C94 630 88 540 72 470Z',PCOL.red,PR,60,[4,9],[30,80],1.4);
  paint('M-160 720L-98 728L-100 750L-160 742Z',PCOL.black,PC,6,[2,4],[6,14],0);paint('M160 720L98 728L100 750L160 742Z',PCOL.black,PC,6,[2,4],[6,14],0);
+ // tas jinjing berisi laptop
+ el('path',{d:'M-170 810C-170 760 -150 750 -138 764M-86 810C-86 760 -108 750 -120 764',stroke:'#6E4130','stroke-width':7,fill:'none','stroke-linecap':'round'});
+ paint('M-212 804H-160V790H-150V804H-44V812H-212Z','#C9CCD0',[],0,0,false);
+ paint('M-222 810H-34L-38 930C-38 940 -218 940 -218 930Z','#E8DCC4',['#DCCDB0','#F1E6D2'],30,[3,7],[20,60],0);
+ el('path',{d:'M-206 824H-50',stroke:C.red,'stroke-width':2.6,'stroke-dasharray':'9 7'});
+ for(const x of [-170,-86])el('rect',{x:x-8,y:808,width:16,height:12,rx:2,fill:'#6E4130'});
  paint('M-142 744C-146 764 -138 782 -128 782C-118 782 -112 764 -116 744Z',PCOL.skin,PSK,6,[2,4],[6,14]);
  // rotan penunjuk di tangan kanan, dililit benang merah
- el('path',{d:'M92 610L240 1150',stroke:'#C9A46A','stroke-width':9,'stroke-linecap':'round'});
- for(const t of [.08,.3,.52,.74,.92]){const x=92+148*t,y=610+540*t;el('path',{d:`M${x-6} ${y+2}l12 -3`,stroke:'#8A6A3A','stroke-width':3})}
- for(const t of [.2,.215,.23,.245])el('path',{d:`M${92+148*t-7} ${610+540*t+2}l14 -4`,stroke:C.red,'stroke-width':3});
- el('path',{d:'M128 744c10 20 -6 34 8 56',stroke:C.red,'stroke-width':2.6,fill:'none','stroke-linecap':'round'});
+ el('path',{d:'M110 690L196 1010',stroke:'#C9A46A','stroke-width':8,'stroke-linecap':'round'});
+ for(const t of [.12,.45,.78]){const x=110+86*t,y=690+320*t;el('path',{d:`M${x-6} ${y+2}l12 -3`,stroke:'#8A6A3A','stroke-width':3})}
+ for(const t of [.26,.29,.32,.35])el('path',{d:`M${110+86*t-7} ${690+320*t+2}l14 -4`,stroke:C.red,'stroke-width':3});
+ el('path',{d:'M138 800c10 20 -6 34 8 56',stroke:C.red,'stroke-width':2.6,fill:'none','stroke-linecap':'round'});
  paint('M116 744C112 764 120 782 130 782C140 782 146 764 142 744Z',PCOL.skin,PSK,6,[2,4],[6,14]);
  // jam tangan di pergelangan kanan
  P=G;el('rect',{x:110,y:744,width:36,height:11,rx:3,fill:'#4E2C20'});el('circle',{cx:128,cy:749,r:8,fill:'#E4C77A',stroke:'#8A6A3A','stroke-width':2});el('path',{d:'M128 749v-5M128 749h4',stroke:'#2A1A14','stroke-width':1.6});
  const k=.78;const HG=el('g',{transform:`translate(${-170*k} ${200-58*k}) scale(${k})`,filter:'url(#wob)'});seed=9;pam(HG,expr,true);
  G.appendChild(INK);
  ink('M-24 408L-34 560L-28 808H-132M24 408L34 560L28 808H132');ink('M-90 422C-146 450 -170 560 -160 724M90 422C146 450 170 560 160 724',2.4,.6);
- ink('M-90 808L-70 1140M-4 808L-12 1140M4 808L12 1140M90 808L70 1140',2,.6);
+ ink('M-90 808L-70 1140M-4 808L-12 1140M4 808L12 1140M90 808L70 1140',2,.6);ink('M-222 810H-34L-38 930C-38 940 -218 940 -218 930Z',2.2,.6);
  P=keep;return G}
