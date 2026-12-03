@@ -62,13 +62,20 @@ function clothed(th){const R=k=>rotP(J3[k],th);const items=[];const vis=Math.cos
   if(rotP([0,330,70],th).d>0)el('path',{d:`M${st.x} ${st.y}Q${mid.x} ${mid.y} ${bag.x} ${bag.y-36}`,stroke:'#7A3420','stroke-width':10,fill:'none','stroke-linecap':'round'});
   else {const m2=rotP([0,330,-70],th);el('path',{d:`M${st.x} ${st.y}Q${m2.x} ${m2.y} ${bag.x} ${bag.y-36}`,stroke:'#7A3420','stroke-width':10,fill:'none','stroke-linecap':'round'})}
   const bw=ellW(54,20,th);pnt(`M${bag.x-bw} ${bag.y-40}H${bag.x+bw}V${bag.y+40}C${bag.x+bw} ${bag.y+50} ${bag.x-bw} ${bag.y+50} ${bag.x-bw} ${bag.y+40}Z`,'#B5462A',['#A23E24','#C8572F'],12,0);
-  pnt(`M${bag.x-bw-2} ${bag.y-42}H${bag.x+bw+2}V${bag.y-4}C${bag.x+bw/2} ${bag.y+4} ${bag.x-bw/2} ${bag.y+4} ${bag.x-bw-2} ${bag.y-4}Z`,'#9E3A22',[],0)}});
+  pnt(`M${bag.x-bw-2} ${bag.y-42}H${bag.x+bw+2}V${bag.y-4}C${bag.x+bw/2} ${bag.y+4} ${bag.x-bw/2} ${bag.y+4} ${bag.x-bw-2} ${bag.y-4}Z`,'#9E3A22',[],0);
+  pnt(`M${bag.x-10} ${bag.y-60}H${bag.x+10}V${bag.y-38}H${bag.x-10}Z`,C.red,[],0);
+  el('path',{d:`M${bag.x} ${bag.y+20}C${bag.x-60} ${bag.y+120} ${bag.x-20} ${bag.y+260} ${bag.x-50} ${bag.y+360}S${bag.x+10} ${bag.y+452} ${bag.x+60} ${bag.y+456}`,stroke:C.red,'stroke-width':4,fill:'none','stroke-linecap':'round'})}});
  // head + scarf
- items.push({d:8,f:()=>{const n=rotP([0,222,10],th);const w=ellW(56,46,th);
-  pnt(`M${n.x-w} ${n.y-10}Q${n.x} ${n.y-20} ${n.x+w} ${n.y-10}L${n.x+w+4} ${n.y+16}Q${n.x} ${n.y+28} ${n.x-w-4} ${n.y+16}Z`,'#D9A441',['#C9922F','#E4B356'],14,0);
-  for(const dy of [0,10])el('path',{d:`M${n.x-w} ${n.y+dy}Q${n.x} ${n.y+dy+8} ${n.x+w} ${n.y+dy}`,stroke:C.red,'stroke-width':4,fill:'none'});
-  if(vis>-.2)for(const [x,l] of [[-14,130],[14,110]]){const a=rotP([x,236,58],th),b=rotP([x+4,214+l,66],th);el('path',{d:taper(a,b,22,20),fill:'#D9A441'});for(const k of [.45,.8]){const y=a.y+(b.y-a.y)*k;el('path',{d:`M${a.x-12} ${y}h24`,stroke:C.red,'stroke-width':4})}}
-  const h=R('head');const g=el('g',{transform:`translate(${h.x} ${h.y})`});const kp=P;P=g;seed=9;window.SKIPBACK=true;VIEWS[VN(th)]();window.SKIPBACK=false;P=kp}});
+ items.push({d:8,f:()=>{
+  const h=R('head');const g=el('g',{transform:`translate(${h.x} ${h.y}) scale(1.12)`});const kp=P;P=g;seed=9;window.SKIPBACK=true;VIEWS[VN(th)]();window.SKIPBACK=false;P=kp;
+  // thick scarf wrapped high around the neck (covers the neck, as in the guideline)
+  const n=rotP([0,196,8],th);const w=ellW(66,56,th);
+  pnt(`M${n.x-w+4} ${n.y-28}Q${n.x} ${n.y-14} ${n.x+w-4} ${n.y-28}L${n.x+w+2} ${n.y+22}Q${n.x} ${n.y+40} ${n.x-w-2} ${n.y+22}Z`,'#D9A441',['#C9922F','#E4B356'],18,0);
+  for(const dy of [-8,10])el('path',{d:`M${n.x-w} ${n.y+dy}Q${n.x} ${n.y+dy+14} ${n.x+w} ${n.y+dy}`,stroke:C.red,'stroke-width':6,fill:'none'});
+  el('path',{d:`M${n.x-w+4} ${n.y-28}Q${n.x} ${n.y-14} ${n.x+w-4} ${n.y-28}`,stroke:'#B8862C','stroke-width':3,fill:'none'});
+  if(vis>-.2)for(const [x,l] of [[-16,150],[16,128]]){const a=rotP([x,232,58],th),bb=rotP([x+4,232+l,64],th);el('path',{d:taper(a,bb,30,28),fill:'#D9A441'});
+   for(const k of [.3,.6,.9]){const y=a.y+(bb.y-a.y)*k;el('path',{d:`M${a.x-15} ${y}h30`,stroke:C.red,'stroke-width':5})}}}});
+
  items.push({d:-150,f:()=>{const h=R('head');const g=el('g',{transform:`translate(${h.x} ${h.y})`});const kp=P;P=g;seed=9;HAIR[VN(th)].back();P=kp}});
  items.push({d:-1,f:()=>{const h=R('head');pnt(`M${h.x-17} ${h.y+60}L${h.x-19} ${h.y+130}H${h.x+19}L${h.x+17} ${h.y+60}Z`,C.skin,SK,6,1.57);el('path',{d:`M${h.x-10} ${h.y+88}q10 8 20 0`,stroke:'#D9A788','stroke-width':3,fill:'none',opacity:.6})}});
  if(th==180)items[items.length-1].d=-200,items.find(i=>i.d==0).d=1;

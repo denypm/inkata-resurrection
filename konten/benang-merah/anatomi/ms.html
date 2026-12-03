@@ -18,7 +18,7 @@ let BN=0;function bust(x,y,sc,view,e,tilt){const g0=el('g',{transform:`translate
  const hb=el('g',{transform:`rotate(${tilt}) translate(0 -10)`},g);P=hb;seed=9;if(HAIR[view].back)HAIR[view].back();P=g;
  paint('M-17 60L-19 130H19L17 60Z',HC.skin,SK,6,[2,4],[6,14],1.57);
  const sh=view=='tq'?[-100,92]:[-96,96];paint(`M${sh[0]} 210C${sh[0]} 150 ${sh[0]+40} 120 0 118C${sh[1]-40} 120 ${sh[1]} 150 ${sh[1]} 210Z`,C.teal,TE,40,[4,9],[20,60],1.57);
- paint(`M-58 104Q0 90 58 104L62 140Q0 156 -62 140Z`,'#D9A441',['#C9922F','#E4B356'],12,[3,6],[15,40],0);for(const dy of [112,128])el('path',{d:`M-58 ${dy}Q0 ${dy+8} 58 ${dy}`,stroke:C.red,'stroke-width':4,fill:'none'});
+ paint(`M-62 74Q0 86 62 74L66 132Q0 150 -66 132Z`,'#D9A441',['#C9922F','#E4B356'],12,[3,6],[15,40],0);for(const dy of [94,114])el('path',{d:`M-62 ${dy}Q0 ${dy+12} 62 ${dy}`,stroke:C.red,'stroke-width':4,fill:'none'});
  const h=el('g',{transform:`rotate(${tilt}) translate(0 -10)`});P=h;seed=9;window.SKIPBACK=true;VIEWS[view](e);window.SKIPBACK=false;}
 [['netral','front',0],['senang','front',-7],['terkejut','tq',4],['berpikir','tq',-9],['mengedip','front',8],['sedih','front',5]].forEach(([e,v,t],i)=>{const x=190+i*255;bust(x,560,1.0,v,e,t);add2(`<div class="lb" style="left:${x-120}px;top:810px;width:240px">${e}</div>`)});
 // ---- KONSTRUKSI ----
@@ -35,8 +35,8 @@ el('text',{x:90,y:15,'font-family':'Inter','font-weight':800,'font-size':48,fill
 bust(2640,620,1.0,'front','netral',0);
 // ---- TAMPILAN ----
 add2(`<div class="h" style="left:96px;top:900px">TAMPILAN</div><div class="sub" style="left:96px;top:940px">Tampilan utama karakter</div>`);
-[[0,'depan'],[45,'3/4'],[90,'profil'],[180,'belakang']].forEach(([th,n],i)=>{const x=300+i*520;const g=el('g',{transform:`translate(${x} 1010) scale(.98)`,filter:'url(#wob)'},ART);P=g;clothed(th);
- add2(`<div class="lb" style="left:${x-200}px;top:1960px;width:400px">${n}</div>`)});
+[[0,'depan'],[45,'3/4'],[90,'profil'],[180,'belakang']].forEach(([th,n],i)=>{const x=300+i*520;const g=el('g',{transform:`translate(${x} 1050) scale(.96)`,filter:'url(#wob)'},ART);P=g;clothed(th);
+ add2(`<div class="lb" style="left:${x-200}px;top:1975px;width:400px">${n}</div>`)});
 // ---- PALET ----
 add2(`<div class="h" style="left:2300px;top:900px">PALET WARNA</div>`);
 const PAL=[['#C8321E','baret & benang'],['#1E4640','mantel'],['#0F2826','manset'],['#D9A441','syal'],['#B5462A','tas'],['#9E3A22','sepatu bot'],['#2A2A33','stoking'],['#F1E6D2','kaus kaki'],['#1C1A1A','rambut'],['#F0D2B4','kulit'],['#EE8F6A','rona pipi'],['#F3EEE4','latar']];
