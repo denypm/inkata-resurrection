@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif:ital@0;1&family=Inter:wght@700;800&display=block" rel="stylesheet">
+<script src="lib.js"></script><script src="aset.js"></script>
+<style>html,body{margin:0}#post{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F3EEE4;color:#2A1A14}svg{position:absolute;inset:0}
+.n{position:absolute;font:400 27px/1 'Gochi Hand';text-align:center;width:300px}.t{position:absolute;left:60px;top:40px;font:400 96px/0.95 'Instrument Serif';letter-spacing:-3px}.t i{color:#C8321E}
+.st{position:absolute;font:700 15px Inter;letter-spacing:4px}.sec{position:absolute;font:400 italic 46px 'Instrument Serif';color:#C8321E}</style></head><body>
+<div id="post"><svg id="s" viewBox="0 0 1080 1350" width="1080" height="1350"></svg><div id="ov"></div></div>
+<script>
+const key=location.hash.slice(1)||'alam';const SH=SHEETS[key];
+const s=document.getElementById('s');
+s.innerHTML=DEFS+`<g id="bg" filter="url(#rough)"></g><g id="art" filter="url(#wob)"></g><rect width="1080" height="1350" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".3"/><rect width="1080" height="1350" filter="url(#speck)" opacity=".2"/>`;
+seed=4;P=document.getElementById('bg');paint('M-30 -30H1110V1380H-30Z','#F3EEE4',['#EAE2D3','#F7F2EA'],160,[10,30],[60,160],0.05);
+const ART=document.getElementById('art');const ovl=document.getElementById('ov');const add=h=>ovl.insertAdjacentHTML('beforeend',h);
+add(`<div class="t">${SH.t}</div><div class="st" style="left:64px;top:150px">${SH.s}</div><div class="st" style="left:0;right:0;bottom:34px;text-align:center;letter-spacing:3px">PENERBIT BENANG MERAH · @PENERBITBENANGMERAH</div>`);
+P=ART;ln('M64 190C240 180 420 200 600 186S900 176 1016 190',K.red,2.6);
+function item(fn,label,cx,cy,sc,ly){seed=11+Math.round(cx+cy);const g=el('g',{transform:`translate(${cx} ${cy}) scale(${sc})`},ART);P=g;
+  el('ellipse',{cx:0,cy:118,rx:100,ry:9,fill:'#2A1A14',opacity:.07,filter:'url(#blur)'});fn();P=ART;add(`<div class="n" style="left:${cx-150}px;top:${ly}px">${label}</div>`)}
+if(key=='aksesoris'){
+  const row=(list,y0)=>list.forEach(([n,f],i)=>{const r=Math.floor(i/3),c=i%3;const cx=200+c*340,cy=y0+r*232;item(f,n,cx,cy,.72,cy+98)});
+  add(`<div class="sec" style="left:64px;top:206px">Sulam</div>`);row(ACC.sulam,345);
+  add(`<div class="sec" style="left:64px;top:712px">Utas</div>`);row(ACC.utas,868);
+}else{
+  const L=SH.items,cols=SH.cols,rows=Math.ceil(L.length/cols),top=230,H=1060,rh=H/rows,sc=rows>3?.7:.9;
+  L.forEach(([n,f],i)=>{const r=Math.floor(i/cols),c=i%cols;const cx=200+c*340,cy=top+rh*r+rh*.43;item(f,n,cx,cy,sc,cy+rh*.36)});
+}
+</script></body></html>
