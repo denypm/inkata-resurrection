@@ -1,3 +1,5 @@
+function cr(pts,t){const n=pts.length-1,f=t*n,i=Math.min(n-1,Math.floor(f)),u=f-i;const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(n,i+2)];
+ const q=(a,b,c,d)=>.5*((2*b)+(-a+c)*u+(2*a-5*b+4*c-d)*u*u+(-a+3*b-3*c+d)*u*u*u);return [q(p0[0],p1[0],p2[0],p3[0]),q(p0[1],p1[1],p2[1],p3[1])]}
 const VN=th=>th==0?'front':th==45?'tq':th==90?'side':'back';
 const D2R=Math.PI/180;
 // 3D-ish Sulam: joints [x(lateral, + = her left), y(down), z(+ = front)], rotate around Y.
