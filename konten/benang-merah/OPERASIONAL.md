@@ -107,7 +107,7 @@ Artinya, kalau dikerjakan sendiri, kapasitasnya **2–3 judul per bulan**. Targe
 
 Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket **tidak termasuk ISBN** selama legalitas belum siap.
 
-| | **Paket Benang** | **Paket Sulam** | **Paket Merah** |
+| | **Paket Pemula** | **Paket Penulis** | **Paket Pujangga** |
 |---|---|---|---|
 | Harga | **Rp 550.000** | **Rp 1.050.000** | **Rp 1.750.000** |
 | Editing | Proofread ringan (ejaan) | Editing aksara & bahasa | Editing aksara + saran isi (1 putaran) |
@@ -119,6 +119,8 @@ Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket
 | Promosi | 1 Story | 1 Feed + 1 Story | 1 Feed + 1 Reels + 1 Story |
 | Konsultasi naskah | – | – | 1 sesi (online) |
 | Lama pengerjaan | ±3 minggu | ±4 minggu | ±5–6 minggu |
+
+*Daftar harga final (paket, layanan satuan, layanan tambahan) ada di `pricelist/` (carousel 5 slide).*
 
 **Tambahan (add-on):**
 | Layanan | Harga |
@@ -136,7 +138,7 @@ Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket
 ### Hitungan untung per paket (perkiraan)
 Asumsi: cetak 150 halaman ±Rp 27.000 per eks, layout freelance Rp 2.500/halaman (setelah ada freelance), sampul dan editing dikerjakan sendiri.
 
-| | Benang | Sulam | Merah |
+| | Pemula | Penulis | Pujangga |
 |---|---|---|---|
 | Harga paket | 550.000 | 1.050.000 | 1.750.000 |
 | Cetak eks penulis | 54.000 | 135.000 | 270.000 |
@@ -146,8 +148,8 @@ Asumsi: cetak 150 halaman ±Rp 27.000 per eks, layout freelance Rp 2.500/halaman
 | **Sisa (sebelum waktu Kakak)** | **±96.000** (atau ±471.000 jika layout sendiri) | **±410.000** | **±915.000** |
 
 **Kesimpulan:**
-- **Paket Benang** hanya menguntungkan kalau layout dikerjakan sendiri. Paket ini berfungsi sebagai pintu masuk.
-- **Paket Sulam dan Paket Merah** adalah sumber untung utama. Dorong penawaran ke dua paket ini.
+- **Paket Pemula** hanya menguntungkan kalau layout dikerjakan sendiri. Paket ini berfungsi sebagai pintu masuk.
+- **Paket Penulis dan Paket Pujangga** adalah sumber untung utama. Dorong penawaran ke dua paket ini.
 
 **Pembayaran:** DP 50% saat kontrak ditandatangani, pelunasan 50% sebelum naik cetak. Jangan mulai cetak sebelum lunas.
 

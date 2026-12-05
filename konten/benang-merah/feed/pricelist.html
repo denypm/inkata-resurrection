@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600;700&family=Inter:wght@600;700;800&display=block" rel="stylesheet">
+<style>html,body{margin:0}#post{width:1080px;height:1350px;position:relative;overflow:hidden;background:#F6F1E7;color:#1E1E1E;font-family:Jost}svg#s{position:absolute;inset:0}
+.a{position:absolute}.is{font-family:'Instrument Serif'}.gh{font-family:'Gochi Hand'}
+.kab{left:76px;top:72px;font:400 30px/1.05 'Instrument Serif';color:#555}
+.vt{right:58px;top:84px;writing-mode:vertical-rl;font-weight:600;font-size:26px;line-height:1.5;letter-spacing:7px}.vt span{display:block;font-weight:400;color:#555}
+.ttl{left:76px;top:190px;font-weight:600;font-size:54px;letter-spacing:6px}.sub{left:80px;top:264px;font-weight:300;font-size:23px;color:#444;width:640px;line-height:1.45}
+.foot{left:80px;right:76px;bottom:56px;display:flex;justify-content:space-between;align-items:flex-end;font-weight:600;font-size:17px;letter-spacing:2px}
+.foot i{font-style:normal;font-weight:400;color:#555}
+.sq{width:26px;height:26px;display:inline-block;vertical-align:middle;margin-left:14px}
+.card{top:390px;width:272px;height:740px;border:1.5px solid #1E1E1E;padding:30px 26px;box-sizing:border-box;background:#F6F1E7}
+.card h3{margin:0;font:400 58px/1 'Instrument Serif'}.card .tg{font-weight:600;font-size:14px;letter-spacing:3px;color:#555;margin-top:10px;height:36px}
+.card .pr{font-weight:700;font-size:42px;letter-spacing:-1px;margin:18px 0 4px}.card .pr small{font-size:20px;font-weight:600;margin-right:4px}
+.card .old{font-size:17px;color:#777;font-weight:400;height:24px}
+.card ul{list-style:none;padding:0;margin:20px 0 0;font-weight:400;font-size:19px;line-height:1.35}.card li{padding:9px 0 9px 26px;border-top:1px solid #D9D0BF;position:relative}
+.card li:before{content:'';position:absolute;left:2px;top:17px;width:10px;height:10px;background:#C8321E}
+.card.hot{background:#1E1E1E;color:#F6F1E7}.card.hot .tg,.card.hot .old{color:#C9BFAE}.card.hot li{border-color:#444}
+.badge{position:absolute;top:-18px;right:20px;background:#C8321E;color:#fff;font-weight:600;font-size:13px;letter-spacing:3px;padding:8px 14px}
+.grp{font-weight:600;font-size:15px;letter-spacing:4px;color:#C8321E;margin:20px 0 2px}
+.row{display:flex;align-items:baseline;gap:12px;font-size:22px;padding:6px 0;border-bottom:1px solid #DDD3C2}.row .nm{font-weight:500}.row .ds{font-weight:300;font-size:17px;color:#555;display:block;margin-top:2px}
+.row .dot{flex:1;border-bottom:2px dotted #A9A08F;transform:translateY(-6px)}.row .pc{font-weight:700;font-size:24px;white-space:nowrap}.row .pc small{font-weight:400;font-size:16px;color:#555}
+.note{font-weight:300;font-size:17px;color:#555;line-height:1.5}
+</style><script src="lib.js"></script><script src="fullbody.js"></script><script src="pam.js"></script></head><body>
+<div id="post"><svg id="s" viewBox="0 0 1080 1350" width="1080" height="1350"></svg><div id="ov"></div></div>
+<script>
+setup(null,.22,0);const ART=P;const ov=document.getElementById('ov');const add=h=>ov.insertAdjacentHTML('beforeend',h);
+const key=location.hash.slice(1)||'cover';
+const head=(fn,e,x,y,k)=>{const g=el('g',{transform:`translate(${x} ${y}) scale(${k})`,filter:'url(#wob)'},ART);seed=9;fn(g,e);return g};
+const base=(vt,vs)=>add(`<div class="a kab">Kabar<br>Benang Merah</div><div class="a vt">${vt}<span>${vs}</span></div>
+ <div class="a foot"><span>REDAKSI<br>BENANG MERAH</span><span><i>@PENERBITBENANGMERAH</i><span class="sq" style="background:#8A9A7E"></span></span></div>`);
+const rows=list=>list.map(([n,d,p,u])=>`<div class="row"><span class="nm">${n}${d?`<span class="ds">${d}</span>`:''}</span><span class="dot"></span><span class="pc">${p}${u?` <small>${u}</small>`:''}</span></div>`).join('');
+const SL={
+cover(){base('DAFTAR HARGA','TERBIT BERSAMA KAMI · 2026');
+  el('clipPath',{id:'cut'},ART);el('rect',{x:0,y:0,width:1080,height:780},ART.lastChild);const w=el('g',{'clip-path':'url(#cut)'},ART);
+  [[utas2,'senang',90],[sulam,'tenang',350],[pam,'senang',610]].forEach(([f,e,x])=>{const g=el('g',{transform:`translate(${x} 330) scale(1.12)`,filter:'url(#wob)'},w);seed=9;f(g,e)});
+  P=ART;el('path',{d:'M60 300C240 250 420 330 560 286S820 250 900 280',stroke:'#C8321E','stroke-width':3,fill:'none'});
+  add(`<div class="a" style="right:76px;top:800px;width:44px;height:44px;background:#C8321E"></div>
+  <div class="a" style="left:0;right:0;top:850px;text-align:center;font-weight:600;font-size:64px;letter-spacing:8px">DAFTAR HARGA</div>
+  <div class="a is" style="left:0;right:0;top:940px;text-align:center;font-size:46px;color:#333">Terbitkan bukumu, <i style="color:#C8321E">seutas demi seutas.</i></div>
+  <div class="a" style="left:80px;right:80px;top:1060px;display:flex;justify-content:space-between;font-weight:600;font-size:20px;letter-spacing:4px">
+   <span>01 · PAKET TERBIT</span><span>02 · LAYANAN SATUAN</span><span>03 · TAMBAHAN</span></div>
+  <div class="a" style="left:80px;right:80px;top:1110px;text-align:center;font-weight:300;font-size:20px;color:#555">Geser untuk melihat semua harga →</div>`)},
+paket(){base('01 · PAKET TERBIT','DARI NASKAH SAMPAI BUKU');
+  add(`<div class="a ttl">PAKET TERBIT</div><div class="a sub">Tiga tingkatan, satu perjalanan: dari <b style="font-weight:600">Pemula</b>, menjadi <b style="font-weight:600">Penulis</b>, hingga <b style="font-weight:600">Pujangga</b>.</div>`);
+  const C=[['Pemula','UNTUK BUKU PERTAMAMU','550.000','',['Proofread ejaan & tanda baca','Tata letak isi','Sampul dari template Benang Merah','1× revisi','2 eksemplar buku','Dijual di toko Benang Merah','Promosi 1 Story','±3 minggu'],''],
+   ['Penulis','PALING SEIMBANG','1.050.000','',['Editing aksara & bahasa','Tata letak isi','Sampul desain khusus','2× revisi','5 eksemplar buku','Dijual di toko Benang Merah','Promosi 1 Feed + 1 Story','±4 minggu'],'hot'],
+   ['Pujangga','PENGALAMAN TERLENGKAP','1.750.000','',['Editing + saran isi','Tata letak isi','Sampul ilustrasi gaya Benang Merah','3× revisi','10 eksemplar buku','Dijual di toko Benang Merah','Promosi Feed + Reels + Story','1 sesi konsultasi naskah','±5–6 minggu'],'']];
+  C.forEach(([n,t,p,o,L,h],i)=>add(`<div class="a card ${h}" style="left:${76+i*290}px">${h?'<div class="badge">REKOMENDASI</div>':''}<h3>${n}<span style="color:#C8321E">.</span></h3><div class="tg">${t}</div>
+   <div class="pr"><small>Rp</small>${p}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`));
+  add(`<div class="a note" style="left:80px;top:1146px;width:860px">Semua paket: A5 (14,8×21 cm) · soft cover · isi hitam-putih · s.d. 150 halaman · royalti 10–12% per buku terjual.<br><b style="font-weight:600;color:#C8321E">Promo pembuka: diskon 15% untuk 10 penulis pertama.</b></div>`)},
+satuan(){base('02 · LAYANAN SATUAN','PILIH YANG KAMU BUTUHKAN');
+  add(`<div class="a ttl">LAYANAN SATUAN</div><div class="a sub">Tidak perlu paket lengkap. Ambil satu layanan saja sesuai kebutuhan naskahmu.</div>`);
+  head(utas2,'ide',770,120,.48);
+  add(`<div class="a" style="left:80px;right:140px;top:330px">
+   <div class="grp">NASKAH</div>${rows([['Proofread','Ejaan, tanda baca, salah ketik','Rp 3.000','/ hlm'],['Editing aksara & bahasa','Kalimat efektif, diksi, konsistensi','Rp 5.000','/ hlm']])}
+   <div class="grp">TATA LETAK</div>${rows([['Layout isi buku','A5, siap cetak (min. Rp 200.000)','Rp 4.000','/ hlm']])}
+   <div class="grp">SAMPUL</div>${rows([['Sampul template','Pilihan desain Benang Merah','Rp 150.000',''],['Sampul desain khusus','Dirancang dari isi bukumu','Rp 250.000',''],['Sampul ilustrasi','Lukisan gaya Benang Merah','Rp 450.000','']])}
+   <div class="grp">CETAK & DIGITAL</div>${rows([['Cetak satuan (print on demand)','A5 soft cover, harga mengikuti tebal','mulai Rp 30.000','/ eks'],['E-book PDF siap jual','Dari file layout yang sudah ada','Rp 100.000',''],['Sinopsis & blurb sampul belakang','Teks promosi yang memikat','Rp 75.000','']])}
+  </div>`)},
+tambahan(){base('03 · LAYANAN TAMBAHAN','LENGKAPI PAKETMU');
+  add(`<div class="a ttl">LAYANAN TAMBAHAN</div><div class="a sub">Tambahan khusus untuk pengguna paket Pemula, Penulis, dan Pujangga.</div>`);
+  head(pam,'semangat',770,120,.48);
+  add(`<div class="a" style="left:80px;right:140px;top:330px">
+   <div class="grp">ISI & PRODUKSI</div>${rows([['Halaman di atas 150','Untuk naskah yang lebih tebal','Rp 2.500','/ hlm'],['Tambahan eksemplar','Untuk dibagikan atau dijual sendiri','harga cetak + 15%',''],['Ilustrasi isi','Gambar gaya Benang Merah di dalam buku','Rp 75.000','/ gbr'],['Revisi tambahan','Di luar jatah revisi paket','Rp 50.000','/ putaran'],['Pengerjaan kilat','Selesai ±1 minggu lebih cepat','+25%','dari paket']])}
+   <div class="grp">PROMOSI & KELAS</div>${rows([['Video Reels animasi','Promosi bukumu bersama Utas & Sulam','Rp 150.000',''],['Feed promosi tambahan','Desain Style Benang Merah','Rp 50.000','/ post'],['Kelas menulis privat','Sesi online bersama mentor','Rp 100.000','/ sesi']])}
+  </div>`)},
+pesan(){base('CARA PESAN','MUDAH & JELAS');
+  add(`<div class="a ttl">CARA PESAN</div>`);head(sulam,'mengedip',770,120,.48);
+  const st=[['01','Kirim naskah','Lewat WhatsApp atau surel. Kami tinjau dalam 7–14 hari kerja.'],['02','Pilih paket / layanan','Kami kirim penawaran dan perjanjian penerbitan tertulis.'],['03','Bayar DP 50%','Pengerjaan dimulai. Kamu menyetujui setiap tahap.'],['04','Lunasi & cetak','Pelunasan sebelum naik cetak. Buku dikirim ke alamatmu.']];
+  add(`<div class="a" style="left:80px;top:300px;width:860px">${st.map(([n,t,d])=>`<div style="display:flex;gap:28px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #DDD3C2"><b style="font-weight:700;font-size:56px;line-height:1;letter-spacing:-2px;width:90px">${n}</b><div><div style="font-weight:600;font-size:26px">${t}</div><div style="font-weight:300;font-size:21px;color:#444;margin-top:4px">${d}</div></div></div>`).join('')}</div>
+  <div class="a" style="left:80px;top:860px;width:440px"><div class="grp" style="margin-top:0">KETENTUAN</div><div class="note" style="font-size:18px;color:#333">· Harga berlaku Desember 2026 dan dapat berubah.<br>· Hak cipta tetap milik penulis.<br>· Buku diterbitkan <b style="font-weight:600">tanpa ISBN</b> untuk saat ini.<br>· Naskah dikunci sebelum tata letak; revisi isi setelahnya dikenai biaya.<br>· Ongkos kirim ditanggung pemesan.</div></div>
+  <div class="a" style="left:560px;top:860px;width:380px"><div class="grp" style="margin-top:0">NARAHUBUNG</div><div style="font-weight:400;font-size:20px;line-height:1.7">✶ Kak Deny<br>✶ WA 0857-9573-2319<br>✶ benangmerah@gmail.com<br>✶ Senin–Sabtu, 08.00–17.00 WIB<br>✶ Gresik, Jawa Timur</div></div>
+  <div class="a" style="right:76px;top:800px;width:44px;height:44px;background:#C8321E"></div>`)}};
+SL[key]();
+</script></body></html>
