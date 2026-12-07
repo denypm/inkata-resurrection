@@ -26,7 +26,7 @@
 setup(null,.22,0);const ART=P;const ov=document.getElementById('ov');const add=h=>ov.insertAdjacentHTML('beforeend',h);
 const key=location.hash.slice(1)||'cover';
 const head=(fn,e,x,y,k)=>{const g=el('g',{transform:`translate(${x} ${y}) scale(${k})`,filter:'url(#wob)'},ART);seed=9;fn(g,e);return g};
-const base=(vt,vs)=>add(`<div class="a kab">Kabar<br>Benang Merah</div><div class="a vt">${vt}<span>${vs}</span></div>
+const base=(vt,vs)=>add(`<img class="a" src="../logo/logo-transparan.png" style="left:64px;top:44px;width:148px"><div class="a vt">${vt}<span>${vs}</span></div>
  <div class="a foot"><span>REDAKSI<br>BENANG MERAH</span><span><i>@PENERBITBENANGMERAH</i><span class="sq" style="background:#8A9A7E"></span></span></div>`);
 const rows=list=>list.map(([n,d,p,u])=>`<div class="row"><span class="nm">${n}${d?`<span class="ds">${d}</span>`:''}</span><span class="dot"></span><span class="pc">${p}${u?` <small>${u}</small>`:''}</span></div>`).join('');
 const SL={
