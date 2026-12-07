@@ -29,10 +29,10 @@ add(`<div class="a kab">Kabar<br>Benang Merah</div>
 <div class="a" style="left:80px;top:190px;font-weight:600;font-size:66px;letter-spacing:7px;line-height:1">DAFTAR<br>HARGA</div>
 <div class="a is" style="left:80px;top:345px;font-size:40px;line-height:1.1;color:#333">Terbitkan bukumu,<br><i style="color:#C8321E">seutas demi seutas.</i></div>
 <div class="a sec" style="left:80px;top:500px">01 · PAKET TERBIT</div>
-<div class="a" style="left:330px;top:500px;font-weight:300;font-size:16px;color:#555">A5 · soft cover · isi hitam-putih · s.d. 150 hlm · royalti 10–12%</div>`);
-[['Pemula','UNTUK BUKU PERTAMAMU','350.000',['Proofread ejaan','Tata letak isi','Sampul Rapi','1× revisi','1 eks buku + PDF','Promosi 1 Story'],''],
- ['Penulis','PALING SEIMBANG','750.000',['Editing aksara & bahasa','Tata letak isi','Sampul Khas','2× revisi','3 eks buku','Promosi Feed + Story'],'hot'],
- ['Pujangga','PENGALAMAN TERLENGKAP','1.250.000',['Editing + saran isi','Sampul Request','3× revisi','5 eks buku','Promosi Feed + Reels + Story','1 sesi konsultasi naskah'],'']
+<div class="a" style="left:330px;top:500px;font-weight:300;font-size:16px;color:#555">A5 · soft cover · isi hitam-putih · royalti 10–12%</div>`);
+[['Pemula','UNTUK BUKU PERTAMAMU · MAKS. 100 HLM','350.000',['Proofread ejaan','Tata letak isi','Sampul Rapi','1× revisi','1 eks buku + PDF','Promosi 1 Story'],''],
+ ['Penulis','PALING SEIMBANG · MAKS. 150 HLM','750.000',['Editing aksara & bahasa','Tata letak isi','Sampul Khas','2× revisi','3 eks buku','Promosi Feed + Story'],'hot'],
+ ['Pujangga','TERLENGKAP · MAKS. 200 HLM','1.250.000',['Editing + saran isi','Sampul Request','3× revisi','5 eks buku','Promosi Feed + Reels + Story','1 sesi konsultasi naskah'],'']
 ].forEach(([n,t,p,L,h],i)=>add(`<div class="a card ${h}" style="left:${80+i*366}px">${h?'<div class="badge">REKOMENDASI</div>':''}<h3>${n}<span style="color:#C8321E">.</span></h3><div class="tg">${t}</div>
  <div class="pr"><small>Rp</small>${p}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`));
 add(`<div class="a sec" style="left:80px;top:1018px">02 · LAYANAN SATUAN</div>
@@ -43,7 +43,7 @@ add(`<div class="a sec" style="left:80px;top:1018px">02 · LAYANAN SATUAN</div>
 </div>
 <div class="a sec" style="left:660px;top:1018px">03 · LAYANAN TAMBAHAN</div>
 <div class="a" style="left:660px;top:1036px;width:500px">
- <div class="grp">ISI & PRODUKSI</div>${rows([['Halaman di atas 150','Rp 1.000','/hlm'],['Tambahan eksemplar','cetak + 10%',''],['Ilustrasi isi','Rp 50.000','/gbr'],['Revisi tambahan','Rp 25.000','/putaran'],['Pengerjaan kilat','+25%','paket']])}
+ <div class="grp">ISI & PRODUKSI</div>${rows([['Halaman di atas batas paket','Rp 1.000','/hlm'],['Tambahan eksemplar','cetak + 10%',''],['Ilustrasi isi','Rp 50.000','/gbr'],['Revisi tambahan','Rp 25.000','/putaran'],['Pengerjaan kilat','+25%','paket']])}
  <div class="grp">PROMOSI & KELAS</div>${rows([['Video Reels animasi','Rp 100.000',''],['Feed promosi','Rp 35.000','/post'],['Kelas menulis privat','Rp 75.000','/sesi']])}
 </div>
 <div class="a band"></div>

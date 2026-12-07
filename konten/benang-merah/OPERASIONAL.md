@@ -105,11 +105,12 @@ Artinya, kalau dikerjakan sendiri, kapasitasnya **2–3 judul per bulan**. Targe
 
 ## 5. Paket & Harga (Estimasi)
 
-Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket **tidak termasuk ISBN** selama legalitas belum siap.
+Semua paket: **A5, soft cover, isi hitam-putih**. Batas halaman (hasil layout A5): **Pemula 100, Penulis 150, Pujangga 200**; kelebihannya Rp 1.000/halaman. Paket **tidak termasuk ISBN** selama legalitas belum siap.
 
 | | **Paket Pemula** | **Paket Penulis** | **Paket Pujangga** |
 |---|---|---|---|
 | Harga | **Rp 350.000** | **Rp 750.000** | **Rp 1.250.000** |
+| Maks. halaman | 100 | 150 | 200 |
 | Editing | Proofread ringan (ejaan) | Editing aksara & bahasa | Editing aksara + saran isi (1 putaran) |
 | Tata letak | ✓ | ✓ | ✓ |
 | Sampul | Sampul Rapi (template) | Sampul Khas | Sampul Request |
@@ -136,7 +137,7 @@ Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket
 **Tambahan (add-on):**
 | Layanan | Harga |
 |---|---|
-| Halaman di atas 150 | + Rp 1.000 / halaman |
+| Halaman di atas batas paket | + Rp 1.000 / halaman |
 | Tambahan eksemplar | harga cetak + 10% |
 | Ilustrasi isi (gaya Benang Merah) | Rp 50.000 / gambar |
 | Revisi tambahan | Rp 25.000 / putaran |
