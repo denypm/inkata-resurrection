@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600;700&display=block" rel="stylesheet">
+<style>html,body{margin:0}#post{width:1080px;height:1350px;position:relative;overflow:hidden;background:#F6F1E7;color:#1E1E1E;font-family:Jost}svg#s{position:absolute;inset:0}
+.a{position:absolute}.is{font-family:'Instrument Serif'}
+.kab{left:70px;top:52px;font:400 26px/1.05 'Instrument Serif';color:#555}
+.vt{right:44px;top:56px;writing-mode:vertical-rl;font-weight:600;font-size:19px;line-height:1.5;letter-spacing:6px}.vt span{display:block;font-weight:400;color:#555}
+.sec{font-weight:600;font-size:15px;letter-spacing:4px;color:#C8321E}
+.card{top:362px;width:298px;height:322px;border:1.5px solid #1E1E1E;padding:18px 20px;box-sizing:border-box;background:#F6F1E7}
+.card h3{margin:0;font:400 42px/1 'Instrument Serif'}.card .tg{font-weight:600;font-size:11px;letter-spacing:3px;color:#666;margin-top:6px}
+.card .pr{font-weight:700;font-size:32px;letter-spacing:-1px;margin:8px 0 2px}.card .pr small{font-size:15px;font-weight:600;margin-right:4px}
+.card ul{list-style:none;padding:0;margin:4px 0 0;font-size:14.5px;line-height:1.25}.card li{padding:4px 0 4px 18px;border-top:1px solid #D9D0BF;position:relative}
+.card li:before{content:'';position:absolute;left:2px;top:10px;width:8px;height:8px;background:#C8321E}
+.card.hot{background:#1E1E1E;color:#F6F1E7}.card.hot .tg{color:#C9BFAE}.card.hot li{border-color:#444}
+.badge{position:absolute;top:-13px;right:14px;background:#C8321E;color:#fff;font-weight:600;font-size:10px;letter-spacing:3px;padding:6px 10px}
+.grp{font-weight:600;font-size:11px;letter-spacing:4px;color:#8A9A7E;margin:8px 0 0}
+.row{display:flex;align-items:baseline;gap:8px;font-size:15px;padding:2px 0;border-bottom:1px solid #DDD3C2}.row .nm{font-weight:500}
+.row .dot{flex:1;border-bottom:2px dotted #B5AC9B;transform:translateY(-5px)}.row .pc{font-weight:700;font-size:15.5px;white-space:nowrap}.row .pc small{font-weight:400;font-size:12px;color:#555}
+.band{left:0;right:0;bottom:0;height:206px;background:#1E1E1E;color:#F6F1E7}
+</style><script src="lib.js"></script><script src="fullbody.js"></script><script src="pam.js"></script></head><body>
+<div id="post"><svg id="s" viewBox="0 0 1080 1350" width="1080" height="1350"></svg><div id="ovl"></div></div>
+<script>
+setup(null,.22,0);document.querySelectorAll('#s > rect').forEach(r=>{r.setAttribute('width',1080);r.setAttribute('height',1350)});const ART=P;const OVL=document.getElementById('ovl');const add=h=>OVL.insertAdjacentHTML('beforeend',h);
+const rows=list=>list.map(([n,p,u])=>`<div class="row"><span class="nm">${n}</span><span class="dot"></span><span class="pc">${p}${u?` <small>${u}</small>`:''}</span></div>`).join('');
+// benang merah + tiga kepala
+P=ART;el('path',{d:'M-20 300C160 262 300 318 470 290S760 236 880 270 1030 310 1100 286',stroke:'#C8321E','stroke-width':3,fill:'none'});
+[[utas2,'senang',600,70],[sulam,'tenang',740,84],[pam,'senang',880,70]].forEach(([f,e,x,y])=>{const g=el('g',{transform:`translate(${x-70} ${y}) scale(.42)`,filter:'url(#wob)'},ART);seed=9;f(g,e)});
+add(`<div class="a kab">Kabar<br>Benang Merah</div>
+<div class="a vt">HARGA 2026<span>BENANG MERAH</span></div>
+<div class="a" style="left:70px;top:132px;font-weight:600;font-size:50px;letter-spacing:6px;line-height:1">DAFTAR HARGA</div>
+<div class="a is" style="left:70px;top:196px;font-size:32px;line-height:1.1;color:#333">Terbitkan bukumu, <i style="color:#C8321E">seutas demi seutas.</i></div>
+<div class="a sec" style="left:70px;top:322px">01 · PAKET TERBIT</div>
+<div class="a" style="left:290px;top:323px;font-weight:300;font-size:13.5px;color:#555">A5 · soft cover · isi hitam-putih · s.d. 150 hlm · royalti 10–12%</div>`);
+[['Pemula','UNTUK BUKU PERTAMAMU','350.000',['Proofread ejaan','Tata letak isi','Sampul Rapi','1× revisi','1 eks buku + PDF','Promosi 1 Story'],''],
+ ['Penulis','PALING SEIMBANG','750.000',['Editing aksara & bahasa','Tata letak isi','Sampul Khas','2× revisi','3 eks buku','Promosi Feed + Story'],'hot'],
+ ['Pujangga','PENGALAMAN TERLENGKAP','1.250.000',['Editing + saran isi','Sampul Request','3× revisi','5 eks buku','Promosi Feed + Reels + Story','1 sesi konsultasi naskah'],'']
+].forEach(([n,t,p,L,h],i)=>add(`<div class="a card ${h}" style="left:${70+i*318}px">${h?'<div class="badge">REKOMENDASI</div>':''}<h3>${n}<span style="color:#C8321E">.</span></h3><div class="tg">${t}</div>
+ <div class="pr"><small>Rp</small>${p}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`));
+add(`<div class="a sec" style="left:70px;top:706px">02 · LAYANAN SATUAN</div>
+<div class="a" style="left:70px;top:722px;width:450px">
+ <div class="grp">NASKAH & TATA LETAK</div>${rows([['Proofread','Rp 500','/hlm'],['Editing aksara & bahasa','Rp 1.000','/hlm'],['Layout isi (min. 150rb)','Rp 1.500','/hlm'],['Sinopsis & blurb','Rp 15.000','']])}
+ <div class="grp">SAMPUL</div>${rows([['Sampul Rapi · template','Rp 50.000',''],['Sampul Khas · dari isi buku','Rp 100.000',''],['Sampul Request · konsepmu','Rp 150.000','']])}
+ <div class="grp">CETAK & DIGITAL</div>${rows([['Cetak satuan (A5)','mulai Rp 50.000','/eks'],['E-book PDF siap jual','Rp 50.000','']])}
+</div>
+<div class="a sec" style="left:564px;top:706px">03 · LAYANAN TAMBAHAN</div>
+<div class="a" style="left:564px;top:722px;width:452px">
+ <div class="grp">ISI & PRODUKSI</div>${rows([['Halaman di atas 150','Rp 1.000','/hlm'],['Tambahan eksemplar','cetak + 10%',''],['Ilustrasi isi','Rp 50.000','/gbr'],['Revisi tambahan','Rp 25.000','/putaran'],['Pengerjaan kilat','+25%','paket']])}
+ <div class="grp">PROMOSI & KELAS</div>${rows([['Video Reels animasi','Rp 100.000',''],['Feed promosi','Rp 35.000','/post'],['Kelas menulis privat','Rp 75.000','/sesi']])}
+</div>
+<div class="a band"></div>
+<div class="a" style="left:70px;top:1076px;font-weight:600;font-size:15px;letter-spacing:2px;color:#C8321E">🎁 PROMO PEMBUKA <span style="color:#1E1E1E;font-weight:400;letter-spacing:0">— bonus 1 eksemplar atau upgrade sampul untuk 10 penulis pertama.</span></div>
+<div class="a" style="left:70px;top:1172px;width:470px;color:#F6F1E7">
+ <div style="font-weight:600;font-size:12px;letter-spacing:4px;color:#C9BFAE">CARA PESAN</div>
+ <div style="font-weight:300;font-size:14.5px;line-height:1.5;margin-top:6px">1. Kirim naskah lewat WhatsApp atau surel<br>2. Pilih paket / layanan, tanda tangani perjanjian<br>3. Bayar DP 50%, pengerjaan dimulai<br>4. Lunasi sebelum cetak, buku dikirim</div>
+ <div style="font-weight:300;font-size:11.5px;color:#A9A08F;margin-top:6px">Hak cipta tetap milik penulis · Saat ini tanpa ISBN · Ongkir ditanggung pemesan</div></div>
+<div class="a" style="left:564px;top:1172px;width:460px;color:#F6F1E7">
+ <div style="font-weight:600;font-size:12px;letter-spacing:4px;color:#C9BFAE">NARAHUBUNG</div>
+ <div style="font-weight:600;font-size:25px;margin-top:4px">WA 0857-9573-2319</div>
+ <div style="font-weight:300;font-size:15px;line-height:1.5;margin-top:2px">Kak Deny · benangmerah@gmail.com<br>Senin–Sabtu, 08.00–17.00 WIB · Gresik, Jawa Timur<br>@penerbitbenangmerah</div></div>
+<div class="a" style="right:44px;top:1172px;width:26px;height:26px;background:#C8321E"></div>`);
+</script></body></html>
