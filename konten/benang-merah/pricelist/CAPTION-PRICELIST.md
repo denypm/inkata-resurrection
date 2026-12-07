@@ -7,25 +7,25 @@ Setiap buku besar dimulai dari satu naskah kecil yang berani dikirim. Penerbit B
 📌 APA ITU PAKET TERBIT?
 Paket terbit adalah layanan lengkap dari naskah sampai buku jadi: editing, tata letak, sampul, cetak, dan penjualan di toko Benang Merah. Kami menyiapkan tiga tingkatan yang mudah diingat:
 
-✶ PEMULA — Rp 550.000
-Untuk buku pertamamu. Proofread, tata letak, sampul template, 2 eksemplar.
+✶ PEMULA — Rp 350.000
+Untuk buku pertamamu. Proofread, tata letak, Sampul Rapi, 1 eksemplar + PDF.
 
-✶ PENULIS — Rp 1.050.000 (rekomendasi)
-Paling seimbang. Editing aksara & bahasa, sampul desain khusus, 5 eksemplar, promosi Feed + Story.
+✶ PENULIS — Rp 750.000 (rekomendasi)
+Paling seimbang. Editing aksara & bahasa, Sampul Khas, 3 eksemplar, promosi Feed + Story.
 
-✶ PUJANGGA — Rp 1.750.000
-Pengalaman terlengkap. Editing + saran isi, sampul ilustrasi gaya Benang Merah, 10 eksemplar, promosi Feed + Reels + Story, dan konsultasi naskah.
+✶ PUJANGGA — Rp 1.250.000
+Pengalaman terlengkap. Editing + saran isi, Sampul Request, 5 eksemplar, promosi Feed + Reels + Story, dan konsultasi naskah.
 
 Semua paket: A5, soft cover, sampai 150 halaman, royalti 10–12% untuk setiap buku yang terjual.
 
 📌 TIDAK BUTUH PAKET LENGKAP?
-Ambil LAYANAN SATUAN: proofread, editing, layout, desain sampul, cetak satuan, e-book, sampai sinopsis. Detail harganya ada di slide 3.
+Ambil LAYANAN SATUAN mulai Rp 200/halaman: proofread, editing, layout, sampul mulai Rp 50.000, cetak satuan, e-book, sampai sinopsis. Detail harganya ada di slide 3.
 
 📌 MAU LEBIH?
 Lengkapi paketmu dengan LAYANAN TAMBAHAN: halaman ekstra, eksemplar tambahan, ilustrasi isi, video Reels animasi, sampai kelas menulis privat (slide 4).
 
 🎁 PROMO PEMBUKA
-Diskon 15% untuk 10 penulis pertama.
+Bonus 1 eksemplar atau upgrade sampul untuk 10 penulis pertama.
 
 📝 CARA PESAN
 1. Kirim naskah lewat WhatsApp atau surel (ditinjau 7–14 hari kerja).

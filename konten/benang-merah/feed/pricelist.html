@@ -42,27 +42,27 @@ cover(){base('DAFTAR HARGA','TERBIT BERSAMA KAMI · 2026');
   <div class="a" style="left:80px;right:80px;top:1110px;text-align:center;font-weight:300;font-size:20px;color:#555">Geser untuk melihat semua harga →</div>`)},
 paket(){base('01 · PAKET TERBIT','DARI NASKAH SAMPAI BUKU');
   add(`<div class="a ttl">PAKET TERBIT</div><div class="a sub">Tiga tingkatan, satu perjalanan: dari <b style="font-weight:600">Pemula</b>, menjadi <b style="font-weight:600">Penulis</b>, hingga <b style="font-weight:600">Pujangga</b>.</div>`);
-  const C=[['Pemula','UNTUK BUKU PERTAMAMU','550.000','',['Proofread ejaan & tanda baca','Tata letak isi','Sampul dari template Benang Merah','1× revisi','2 eksemplar buku','Dijual di toko Benang Merah','Promosi 1 Story','±3 minggu'],''],
-   ['Penulis','PALING SEIMBANG','1.050.000','',['Editing aksara & bahasa','Tata letak isi','Sampul desain khusus','2× revisi','5 eksemplar buku','Dijual di toko Benang Merah','Promosi 1 Feed + 1 Story','±4 minggu'],'hot'],
-   ['Pujangga','PENGALAMAN TERLENGKAP','1.750.000','',['Editing + saran isi','Tata letak isi','Sampul ilustrasi gaya Benang Merah','3× revisi','10 eksemplar buku','Dijual di toko Benang Merah','Promosi Feed + Reels + Story','1 sesi konsultasi naskah','±5–6 minggu'],'']];
+  const C=[['Pemula','UNTUK BUKU PERTAMAMU','350.000','',['Proofread ejaan & tanda baca','Tata letak isi','Sampul Rapi (template)','1× revisi','1 eksemplar buku + PDF','Dijual di toko Benang Merah','Promosi 1 Story','±3 minggu'],''],
+   ['Penulis','PALING SEIMBANG','750.000','',['Editing aksara & bahasa','Tata letak isi','Sampul Khas','2× revisi','3 eksemplar buku','Dijual di toko Benang Merah','Promosi 1 Feed + 1 Story','±4 minggu'],'hot'],
+   ['Pujangga','PENGALAMAN TERLENGKAP','1.250.000','',['Editing + saran isi','Tata letak isi','Sampul Request','3× revisi','5 eksemplar buku','Dijual di toko Benang Merah','Promosi Feed + Reels + Story','1 sesi konsultasi naskah','±5–6 minggu'],'']];
   C.forEach(([n,t,p,o,L,h],i)=>add(`<div class="a card ${h}" style="left:${76+i*290}px">${h?'<div class="badge">REKOMENDASI</div>':''}<h3>${n}<span style="color:#C8321E">.</span></h3><div class="tg">${t}</div>
    <div class="pr"><small>Rp</small>${p}</div><ul>${L.map(x=>`<li>${x}</li>`).join('')}</ul></div>`));
-  add(`<div class="a note" style="left:80px;top:1146px;width:860px">Semua paket: A5 (14,8×21 cm) · soft cover · isi hitam-putih · s.d. 150 halaman · royalti 10–12% per buku terjual.<br><b style="font-weight:600;color:#C8321E">Promo pembuka: diskon 15% untuk 10 penulis pertama.</b></div>`)},
+  add(`<div class="a note" style="left:80px;top:1146px;width:860px">Semua paket: A5 (14,8×21 cm) · soft cover · isi hitam-putih · s.d. 150 halaman · royalti 10–12% per buku terjual.<br><b style="font-weight:600;color:#C8321E">Promo pembuka: bonus 1 eksemplar atau upgrade sampul untuk 10 penulis pertama.</b></div>`)},
 satuan(){base('02 · LAYANAN SATUAN','PILIH YANG KAMU BUTUHKAN');
   add(`<div class="a ttl">LAYANAN SATUAN</div><div class="a sub">Tidak perlu paket lengkap. Ambil satu layanan saja sesuai kebutuhan naskahmu.</div>`);
   head(utas2,'ide',770,120,.48);
   add(`<div class="a" style="left:80px;right:140px;top:330px">
-   <div class="grp">NASKAH</div>${rows([['Proofread','Ejaan, tanda baca, salah ketik','Rp 3.000','/ hlm'],['Editing aksara & bahasa','Kalimat efektif, diksi, konsistensi','Rp 5.000','/ hlm']])}
-   <div class="grp">TATA LETAK</div>${rows([['Layout isi buku','A5, siap cetak (min. Rp 200.000)','Rp 4.000','/ hlm']])}
-   <div class="grp">SAMPUL</div>${rows([['Sampul template','Pilihan desain Benang Merah','Rp 150.000',''],['Sampul desain khusus','Dirancang dari isi bukumu','Rp 250.000',''],['Sampul ilustrasi','Lukisan gaya Benang Merah','Rp 450.000','']])}
-   <div class="grp">CETAK & DIGITAL</div>${rows([['Cetak satuan (print on demand)','A5 soft cover, harga mengikuti tebal','mulai Rp 30.000','/ eks'],['E-book PDF siap jual','Dari file layout yang sudah ada','Rp 100.000',''],['Sinopsis & blurb sampul belakang','Teks promosi yang memikat','Rp 75.000','']])}
+   <div class="grp">NASKAH</div>${rows([['Proofread','Ejaan, tanda baca, salah ketik','Rp 200','/ hlm'],['Editing aksara & bahasa','Kalimat efektif, diksi, konsistensi','Rp 350','/ hlm']])}
+   <div class="grp">TATA LETAK</div>${rows([['Layout isi buku','A5, siap cetak (min. Rp 150.000)','Rp 800','/ hlm']])}
+   <div class="grp">SAMPUL</div>${rows([['Sampul Rapi','Template Benang Merah, disesuaikan','Rp 50.000',''],['Sampul Khas','Dirancang dari isi bukumu','Rp 100.000',''],['Sampul Request','Konsepmu, digambar gaya Benang Merah','Rp 150.000','']])}
+   <div class="grp">CETAK & DIGITAL</div>${rows([['Cetak satuan (print on demand)','A5 soft cover, harga mengikuti tebal','mulai Rp 50.000','/ eks'],['E-book PDF siap jual','Dari file layout yang sudah ada','Rp 50.000',''],['Sinopsis & blurb sampul belakang','Teks promosi yang memikat','Rp 15.000','']])}
   </div>`)},
 tambahan(){base('03 · LAYANAN TAMBAHAN','LENGKAPI PAKETMU');
   add(`<div class="a ttl">LAYANAN TAMBAHAN</div><div class="a sub">Tambahan khusus untuk pengguna paket Pemula, Penulis, dan Pujangga.</div>`);
   head(pam,'semangat',770,120,.48);
   add(`<div class="a" style="left:80px;right:140px;top:330px">
-   <div class="grp">ISI & PRODUKSI</div>${rows([['Halaman di atas 150','Untuk naskah yang lebih tebal','Rp 2.500','/ hlm'],['Tambahan eksemplar','Untuk dibagikan atau dijual sendiri','harga cetak + 15%',''],['Ilustrasi isi','Gambar gaya Benang Merah di dalam buku','Rp 75.000','/ gbr'],['Revisi tambahan','Di luar jatah revisi paket','Rp 50.000','/ putaran'],['Pengerjaan kilat','Selesai ±1 minggu lebih cepat','+25%','dari paket']])}
-   <div class="grp">PROMOSI & KELAS</div>${rows([['Video Reels animasi','Promosi bukumu bersama Utas & Sulam','Rp 150.000',''],['Feed promosi tambahan','Desain Style Benang Merah','Rp 50.000','/ post'],['Kelas menulis privat','Sesi online bersama mentor','Rp 100.000','/ sesi']])}
+   <div class="grp">ISI & PRODUKSI</div>${rows([['Halaman di atas 150','Untuk naskah yang lebih tebal','Rp 1.000','/ hlm'],['Tambahan eksemplar','Untuk dibagikan atau dijual sendiri','harga cetak + 15%',''],['Ilustrasi isi','Gambar gaya Benang Merah di dalam buku','Rp 50.000','/ gbr'],['Revisi tambahan','Di luar jatah revisi paket','Rp 25.000','/ putaran'],['Pengerjaan kilat','Selesai ±1 minggu lebih cepat','+25%','dari paket']])}
+   <div class="grp">PROMOSI & KELAS</div>${rows([['Video Reels animasi','Promosi bukumu bersama Utas & Sulam','Rp 100.000',''],['Feed promosi tambahan','Desain Style Benang Merah','Rp 35.000','/ post'],['Kelas menulis privat','Sesi online bersama mentor','Rp 75.000','/ sesi']])}
   </div>`)},
 pesan(){base('CARA PESAN','MUDAH & JELAS');
   add(`<div class="a ttl">CARA PESAN</div>`);head(sulam,'mengedip',770,120,.48);

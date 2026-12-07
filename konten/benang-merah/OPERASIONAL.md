@@ -47,7 +47,7 @@ Penulis membayar paket di depan. Benang Merah mengerjakan editing, tata letak, s
 
 | Situasi | Cara cetak | Jumlah |
 |---|---|---|
-| Eksemplar paket penulis | POD | 2–10 eks per judul |
+| Eksemplar paket penulis | POD | 1–5 eks per judul |
 | Pre-order pembaca | POD per gelombang | kumpulkan 10–50 PO, lalu cetak sekali |
 | Pesanan sekolah atau komunitas besar | Cetak partai (offset) | baru masuk akal di atas ±300 eks |
 
@@ -109,47 +109,58 @@ Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket
 
 | | **Paket Pemula** | **Paket Penulis** | **Paket Pujangga** |
 |---|---|---|---|
-| Harga | **Rp 550.000** | **Rp 1.050.000** | **Rp 1.750.000** |
+| Harga | **Rp 350.000** | **Rp 750.000** | **Rp 1.250.000** |
 | Editing | Proofread ringan (ejaan) | Editing aksara & bahasa | Editing aksara + saran isi (1 putaran) |
 | Tata letak | ✓ | ✓ | ✓ |
-| Sampul | Template Benang Merah | Desain khusus | Desain khusus + ilustrasi gaya Benang Merah |
+| Sampul | Sampul Rapi (template) | Sampul Khas | Sampul Request |
 | Revisi | 1× | 2× | 3× |
-| Buku untuk penulis | 2 eks | 5 eks | 10 eks |
+| Buku untuk penulis | 1 eks + PDF | 3 eks | 5 eks |
 | Dijual di toko Benang Merah | ✓ | ✓ | ✓ |
 | Promosi | 1 Story | 1 Feed + 1 Story | 1 Feed + 1 Reels + 1 Story |
 | Konsultasi naskah | – | – | 1 sesi (online) |
 | Lama pengerjaan | ±3 minggu | ±4 minggu | ±5–6 minggu |
 
-*Daftar harga final (paket, layanan satuan, layanan tambahan) ada di `pricelist/` (carousel 5 slide).*
+*Daftar harga final (paket, layanan satuan, layanan tambahan) ada di `pricelist/` (carousel 5 slide). Harga diputuskan Kak Deny, Desember 2026.*
+
+**Layanan satuan:**
+| Layanan | Harga |
+|---|---|
+| Proofread | Rp 200 / halaman |
+| Editing aksara & bahasa | Rp 350 / halaman |
+| Layout isi | Rp 800 / halaman (min. Rp 150.000) |
+| Sampul Rapi / Khas / Request | Rp 50.000 / 100.000 / 150.000 |
+| Cetak satuan (POD) | mulai Rp 50.000 / eks |
+| E-book PDF siap jual | Rp 50.000 |
+| Sinopsis & blurb | Rp 15.000 |
 
 **Tambahan (add-on):**
 | Layanan | Harga |
 |---|---|
-| Halaman di atas 150 | + Rp 2.500 / halaman |
+| Halaman di atas 150 | + Rp 1.000 / halaman |
 | Tambahan eksemplar | harga cetak + 15% |
-| Desain sampul saja | Rp 250.000 |
-| Layout saja | Rp 4.000 / halaman |
-| Editing saja | Rp 5.000 / halaman |
-| Ilustrasi isi (gaya Benang Merah) | mulai Rp 75.000 / gambar |
-| Kelas menulis privat (Pam 😉) | Rp 100.000 / sesi |
+| Ilustrasi isi (gaya Benang Merah) | Rp 50.000 / gambar |
+| Revisi tambahan | Rp 25.000 / putaran |
+| Pengerjaan kilat | +25% dari paket |
+| Video Reels promosi | Rp 100.000 |
+| Feed promosi tambahan | Rp 35.000 / post |
+| Kelas menulis privat (Pam 😉) | Rp 75.000 / sesi |
 
-**Promo pembuka:** potongan 15% untuk 10 penulis pertama. Ini untuk membangun portofolio dan testimoni.
+**Promo pembuka:** bonus 1 eksemplar atau upgrade sampul untuk 10 penulis pertama (bukan potongan harga, supaya uang masuk tetap utuh).
 
 ### Hitungan untung per paket (perkiraan)
-Asumsi: cetak 150 halaman ±Rp 27.000 per eks, layout freelance Rp 2.500/halaman (setelah ada freelance), sampul dan editing dikerjakan sendiri.
+Asumsi: cetak POD ±Rp 55.000 per eks (120–150 halaman), semua dikerjakan sendiri dengan bantuan AI.
 
 | | Pemula | Penulis | Pujangga |
 |---|---|---|---|
-| Harga paket | 550.000 | 1.050.000 | 1.750.000 |
-| Cetak eks penulis | 54.000 | 135.000 | 270.000 |
-| Layout freelance (150 hlm) | 375.000 → 0 jika sendiri | 375.000 | 375.000 |
-| Proofread freelance | – | 100.000 | 150.000 |
+| Harga paket | 350.000 | 750.000 | 1.250.000 |
+| Cetak eks penulis | 55.000 | 165.000 | 275.000 |
 | Ongkir & kemasan | 25.000 | 30.000 | 40.000 |
-| **Sisa (sebelum waktu Kakak)** | **±96.000** (atau ±471.000 jika layout sendiri) | **±410.000** | **±915.000** |
+| **Sisa (sebelum waktu Kakak)** | **±270.000** | **±555.000** | **±935.000** |
 
 **Kesimpulan:**
-- **Paket Pemula** hanya menguntungkan kalau layout dikerjakan sendiri. Paket ini berfungsi sebagai pintu masuk.
-- **Paket Penulis dan Paket Pujangga** adalah sumber untung utama. Dorong penawaran ke dua paket ini.
+- Semua paket untung selama layout dan sampul dikerjakan sendiri. Kalau nanti memakai freelance layout, Paket Pemula hampir tidak menyisakan untung.
+- Dorong penawaran ke **Paket Penulis**.
+- Pastikan harga cetak asli dari 2–3 percetakan, lalu cek ulang tabel ini.
 
 **Pembayaran:** DP 50% saat kontrak ditandatangani, pelunasan 50% sebelum naik cetak. Jangan mulai cetak sebelum lunas.
 
