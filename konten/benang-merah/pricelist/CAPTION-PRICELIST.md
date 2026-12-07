@@ -19,7 +19,7 @@ Pengalaman terlengkap. Editing + saran isi, Sampul Request, 5 eksemplar, promosi
 Semua paket: A5, soft cover, sampai 150 halaman, royalti 10–12% untuk setiap buku yang terjual.
 
 📌 TIDAK BUTUH PAKET LENGKAP?
-Ambil LAYANAN SATUAN mulai Rp 200/halaman: proofread, editing, layout, sampul mulai Rp 50.000, cetak satuan, e-book, sampai sinopsis. Detail harganya ada di slide 3.
+Ambil LAYANAN SATUAN mulai Rp 500/halaman: proofread, editing, layout, sampul mulai Rp 50.000, cetak satuan, e-book, sampai sinopsis. Detail harganya ada di slide 3.
 
 📌 MAU LEBIH?
 Lengkapi paketmu dengan LAYANAN TAMBAHAN: halaman ekstra, eksemplar tambahan, ilustrasi isi, video Reels animasi, sampai kelas menulis privat (slide 4).

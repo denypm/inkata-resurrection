@@ -125,9 +125,9 @@ Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket
 **Layanan satuan:**
 | Layanan | Harga |
 |---|---|
-| Proofread | Rp 200 / halaman |
-| Editing aksara & bahasa | Rp 350 / halaman |
-| Layout isi | Rp 800 / halaman (min. Rp 150.000) |
+| Proofread | Rp 500 / halaman |
+| Editing aksara & bahasa | Rp 1.000 / halaman |
+| Layout isi | Rp 1.500 / halaman (min. Rp 150.000) |
 | Sampul Rapi / Khas / Request | Rp 50.000 / 100.000 / 150.000 |
 | Cetak satuan (POD) | mulai Rp 50.000 / eks |
 | E-book PDF siap jual | Rp 50.000 |
@@ -137,7 +137,7 @@ Semua paket: **A5, soft cover, isi hitam-putih, sampai 150 halaman jadi**. Paket
 | Layanan | Harga |
 |---|---|
 | Halaman di atas 150 | + Rp 1.000 / halaman |
-| Tambahan eksemplar | harga cetak + 15% |
+| Tambahan eksemplar | harga cetak + 10% |
 | Ilustrasi isi (gaya Benang Merah) | Rp 50.000 / gambar |
 | Revisi tambahan | Rp 25.000 / putaran |
 | Pengerjaan kilat | +25% dari paket |
