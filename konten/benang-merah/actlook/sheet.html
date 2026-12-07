@@ -1,0 +1,60 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif:ital@0;1&family=Inter:wght@700;800&display=block" rel="stylesheet">
+<script src="lib.js"></script><script src="rig.js"></script><script src="fx.js"></script>
+<style>html,body{margin:0}#post{width:2160px;height:2700px;position:relative;overflow:hidden;background:#F3EEE4;color:#2A1A14}svg{position:absolute;inset:0}
+.t{position:absolute;left:100px;top:80px;font:400 190px/.9 'Instrument Serif';letter-spacing:-6px}.t i{color:#C8321E}
+.st{position:absolute;left:108px;top:270px;font:700 28px Inter;letter-spacing:6px}.lb{position:absolute;width:520px;text-align:center;font:400 52px 'Gochi Hand'}
+.ft{position:absolute;left:108px;bottom:60px;font:700 24px Inter;letter-spacing:5px}</style></head><body>
+<div id="post"><svg id="s" viewBox="0 0 2160 2700" width="2160" height="2700"></svg><div id="ov"></div></div>
+<script>
+const mode=location.hash.slice(1)||'sulam';const s=document.getElementById('s');
+s.innerHTML=DEFS+`<g id="bg" filter="url(#rough)"></g><g id="art"></g><rect width="2160" height="2700" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".3"/>`;
+seed=4;P=document.getElementById('bg');paint('M-30 -30H2190V2730H-30Z','#F3EEE4',['#EAE2D3','#F7F2EA'],260,[12,34],[80,200],0.05);
+const ART=document.getElementById('art');const ov=document.getElementById('ov');const add2=h=>ov.insertAdjacentHTML('beforeend',h);
+const POSES=[
+ {n:'berdiri',t:0,arms:[[-8,-4],[8,4]],legs:[[-5,-3],[6,4]],e:['tenang','senang']},
+ {n:'berjalan',t:5,arms:[[-28,-12],[30,50]],legs:[[26,6],[-22,-30]],e:['tenang','senang'],scarf:-15},
+ {n:'berlari',t:16,arms:[[55,150],[-55,10]],legs:[[72,8],[-42,-105]],e:['terkesan','fokus'],fx:'run',scarf:-45},
+ {n:'melompat',t:-4,arms:[[160,178],[-160,-176]],legs:[[40,-10],[-35,-60]],e:['tertawa','senang'],fx:'jump',air:190,scarf:20},
+ {n:'duduk membaca',t:-3,arms:[[15,-150],[25,150]],legs:[[90,4],[86,-6]],e:['membaca','fokus'],sit:true,book:true},
+ {n:'melambai',t:0,arms:[[150,172],[-8,-4]],legs:[[-5,-3],[8,6]],e:['mengedip','senang'],fx:'wave'},
+ {n:'berpikir',t:2,arms:[[-10,-168],[55,95]],legs:[[10,2],[-4,-2]],e:['mengernyit','bingung'],fx:'q',h:8},
+ {n:'terkejut',t:-9,arms:[[128,158],[-128,-158]],legs:[[-12,-6],[16,8]],e:['terkesan','kaget'],fx:'ex',h:-6},
+];
+function place(who,p,cx,ground,sc){const J=joints(p,who);let maxY=-1e9;for(const L of J.leg)maxY=Math.max(maxY,L.a[1]+70);
+ let ry=ground/sc-maxY-(p.air||0);const g=el('g',{transform:`translate(${cx} 0) scale(${sc})`},ART);P=g;
+ if(p.sit){const seatTop=0+30;const h=(ground/sc)-(ry+seatTop);ry=ground/sc-maxY;const hip=ry+24;const stackH=(ground/sc)-hip;
+  // recompute: put hips on books whose top is at hip
+  P=g;const k=stackH/136;FX.books(-30,ground/sc,1.05*Math.max(.6,k));}
+ FX.shadow(0,ground/sc-4,p.air?80:130);
+ const R=el('g',{transform:`translate(0 ${ry})`},g);figure(R,who,p,p.e[who=='sulam'?0:1],{book:p.book});
+ P=R;const top=J.neck[1]-200;
+ if(p.fx=='run'){P=g;FX.speed(-170,ry-330,130);FX.dust(-160,ground/sc-20,1)}
+ if(p.fx=='jump'){P=g;FX.jump(0,ground/sc-120);}
+ if(p.fx=='wave'){P=R;const w=J.arm[0].w;FX.wave(w[0],w[1]+10,1)}
+ if(p.fx=='q'){P=R;FX.qmark(170,top+20,1)}
+ if(p.fx=='ex'){P=R;FX.excl(-200,top+200,.9);FX.sweat(150,top+150,1)}
+ return J}
+if(mode=='sulam'||mode=='utas'){
+ const S=mode=='sulam';add2(`<div class="t">${S?'Sulam':'Utas'}<i>.</i> <span style="font-size:110px;color:#2A1A14">actlook</span></div><div class="st">${S?'EDITOR':'PENULIS'} · LEMBAR GERAK · PENERBIT BENANG MERAH</div>`);
+ POSES.forEach((p,i)=>{const cx=270+(i%4)*540,gy=i<4?1380:2470;place(mode,p,cx,gy,1.0);add2(`<div class="lb" style="left:${cx-260}px;top:${gy+20}px">${p.n}</div>`)});
+ add2(`<div class="ft">@PENERBITBENANGMERAH · ACTLOOK ${S?'SULAM':'UTAS'}</div>`);
+}
+if(mode=='ekspresi'){
+ add2(`<div class="t">Raut <i>wajah.</i></div><div class="st">EKSPRESI UTAS & SULAM · PENERBIT BENANG MERAH</div>`);
+ const SU=['tenang','membaca','terkesan','mengernyit','tertawa','mengedip','menangis'],UT=['senang','bingung','kaget','lelah','ide','fokus','angin'];
+ const lbl={angin:'melawan angin'};
+ [[UT,utas2,'Utas',420],[SU,sulam,'Sulam',1540]].forEach(([L,fn,nm,y0])=>{add2(`<div class="lb" style="left:60px;top:${y0-70}px;width:600px;text-align:left;font:400 80px 'Instrument Serif'">${nm}</div>`);
+  L.forEach((e,i)=>{const x=150+(i%4)*500,y=y0+60+Math.floor(i/4)*500;const g=el('g',{transform:`translate(${x} ${y}) scale(1.05)`,filter:'url(#wob)'},ART);seed=9;fn(g,e);
+   add2(`<div class="lb" style="left:${x-80}px;top:${y+475}px;width:500px">${lbl[e]||e}</div>`)})});
+}
+if(mode=='elemen'){
+ add2(`<div class="t">Elemen <i>gerak.</i></div><div class="st">EFEK GERAK & EMOSI · PENERBIT BENANG MERAH</div>`);
+ const items=[['garis kecepatan',(x,y)=>FX.speed(x+90,y-60,200)],['kepulan debu',(x,y)=>FX.dust(x,y,1.4)],['garis lompatan',(x,y)=>{FX.jump(x,y-60);FX.shadow(x,y+30,90)}],['bayangan',(x,y)=>FX.shadow(x,y,120)],
+  ['keringat',(x,y)=>{FX.sweat(x-30,y,1.6);FX.sweat(x+40,y-40,1.1)}],['kilau',(x,y)=>{FX.sparkle(x,y,1.6);FX.sparkle(x+70,y-60,.8)}],['tanda tanya',(x,y)=>FX.qmark(x,y+40,1.3)],['tanda seru',(x,y)=>FX.excl(x,y+60,1.1)],
+  ['hati',(x,y)=>{FX.heart(x,y,1.6);FX.heart(x+70,y-50,.8)}],['tidur',(x,y)=>FX.zzz(x-60,y+20,1.4)],['nada musik',(x,y)=>FX.note(x,y+40,1.4)],['lambaian',(x,y)=>FX.wave(x,y+60,1.3)],
+  ['ide',(x,y)=>FX.bulb(x,y,1.5)],['benang merah',(x,y)=>FX.thread(x,y,1.4)],['kertas terbang',(x,y)=>{FX.paper(x-40,y,1.2,-15);FX.paper(x+60,y-40,.9,20)}],['tumpukan buku',(x,y)=>FX.books(x,y+60,1)]];
+ items.forEach(([n,f],i)=>{const x=290+(i%4)*530,y=640+Math.floor(i/4)*520;P=ART;
+  paint(`M${x-220} ${y-180}h440v380h-440Z`,'#EFE8DC',['#E7DFD0'],30,[8,18],[40,120],0);P=ART;f(x,y);add2(`<div class="lb" style="left:${x-260}px;top:${y+210}px">${n}</div>`)});
+}
+</script></body></html>

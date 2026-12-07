@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600;700&display=block" rel="stylesheet">
+<script src="../feed/lib.js"></script><script src="../feed/aset.js"></script><script src="../feed/aset2.js"></script>
+<style>html,body{margin:0}#c{position:relative;width:3080px;height:2160px;overflow:hidden;background:#F3EEE4;color:#1E1E1E;font-family:Jost}svg{position:absolute;inset:0}.a{position:absolute}</style></head><body>
+<!-- A5 148x210 mm, punggung 6 mm (±120 hlm bookpaper), bleed 3 mm. Skala 10 px = 1 mm -->
+<div id="c"><svg id="s" viewBox="0 0 3080 2160" width="3080" height="2160"></svg><div id="ov"></div></div>
+<script>
+const s=document.getElementById('s');
+s.innerHTML=DEFS+`<g id="bg" filter="url(#rough)"></g><g id="art" filter="url(#wob)"></g><rect width="3080" height="2160" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".28"/><rect width="3080" height="2160" filter="url(#speck)" opacity=".15"/>`;
+seed=4;P=document.getElementById('bg');paint('M-30 -30H3110V2190H-30Z','#F3EEE4',['#EAE2D3','#F7F2EA'],420,[14,40],[80,220],0.05);
+const ART=document.getElementById('art');const OVL=document.getElementById('ov');const add=h=>OVL.insertAdjacentHTML('beforeend',h);
+const FX=1570; // tepi kiri sampul depan (setelah bleed + belakang + punggung)
+const put=(fn,x,y,k,r=0)=>{const g=el('g',{transform:`translate(${x} ${y}) rotate(${r}) scale(${k})`},ART);const kp=P;P=g;seed=Math.round(x+y);fn();P=kp};
+P=ART;
+/* ---------- DEPAN ---------- */
+// gedung tinggi di kanan, satu jendela terbuka
+const BX=FX+1020;pp(`M${BX} -40H3120V1640H${BX}Z`,K.teal,['#183B37','#24534B','#2A5C52'],260,1.57);
+for(let r=0;r<7;r++)for(let c=0;c<3;c++){const x=BX+60+c*140,y=60+r*220;if(r==1&&c==0)continue;pp(`M${x} ${y}h90v140h-90Z`,'#BFD5E0',['#A9C6D6'],6,0);ln(`M${x+45} ${y}v140M${x} ${y+70}h90`,'#F7F2EA',5)}
+const WX=BX+60,WY=280;pp(`M${WX-10} ${WY-10}h110v160h-110Z`,'#0F2826',[],0);
+pp(`M${WX-26} ${WY-16}C${WX-14} ${WY+40} ${WX-20} ${WY+100} ${WX-8} ${WY+160}H${WX+14}C${WX+6} ${WY+100} ${WX+10} ${WY+40} ${WX+8} ${WY-16}Z`,K.red,[K.red2],10);
+pp(`M${WX+126} ${WY-16}C${WX+114} ${WY+40} ${WX+120} ${WY+100} ${WX+108} ${WY+160}H${WX+86}C${WX+94} ${WY+100} ${WX+90} ${WY+40} ${WX+92} ${WY-16}Z`,K.red,[K.red2],10);
+pp(`M${WX-20} ${WY+150}h140v18h-140Z`,'#F7F2EA',[],0);
+// benang merah jatuh dari jendela, melengkung panjang sampai bawah
+ln(`M${WX+30} ${WY+160}C${WX-140} ${WY+360} ${FX+980} ${WY+520} ${FX+820} ${WY+700}S${FX+520} ${WY+900} ${FX+640} ${WY+1080}S${FX+940} ${WY+1300} ${FX+700} ${WY+1460}S${FX+560} ${WY+1600} ${FX+800} ${WY+1700}`,K.red,7);
+// baret merah melayang jatuh
+put(ACC.sulam[0][1],FX+600,1060,2.3,-24);
+// daun-daun berguguran
+[[FX+260,1420,.55,-30,K.orange],[FX+930,1280,.45,40,K.red],[FX+420,860,.4,10,K.tur],[FX+880,1660,.5,-60,K.orange],[FX+170,1760,.42,70,K.tur],[FX+1200,1820,.5,20,K.red],[FX+700,1880,.38,-15,K.tur]].forEach(([x,y,k,r,c])=>{
+ const g=el('g',{transform:`translate(${x} ${y}) rotate(${r}) scale(${k*2})`},ART);P=g;pp('M0 -54C40 -30 40 30 0 54C-40 30 -40 -30 0 -54Z',c,[c],10);ln('M0 -50V64',INK,2);P=ART});
+star(FX+1010,760,14,'#E4B356');star(FX+300,1180,10,'#E4B356');
+// garis tanah tipis
+ln(`M${FX+60} 1990C${FX+400} 1980 ${FX+900} 1996 ${FX+1450} 1986`,INK,2.4,{opacity:.4});
+add(`<div class="a" style="left:${FX+120}px;top:150px;font-weight:600;font-size:34px;letter-spacing:10px">ANTOLOGI PUISI</div>
+<div class="a" style="left:${FX+108}px;top:200px;font:400 400px/0.9 'Instrument Serif';letter-spacing:-12px">Jatuh<span style="color:#C8321E">.</span></div>
+<div class="a" style="left:${FX+124}px;top:580px;font:400 italic 52px/1.15 'Instrument Serif';color:#444;width:760px">puisi-puisi tentang jatuh,<br>dan cara kita bangkit lagi</div>
+<div class="a" style="left:${FX+124}px;top:1880px;font-weight:500;font-size:30px;letter-spacing:6px">#SELAMATKANSULAM</div>
+<div class="a" style="left:${FX+124}px;top:2010px;display:flex;align-items:center;gap:20px"><div style="width:40px;height:40px;background:#C8321E"></div><div style="font:400 40px/1 'Instrument Serif'">Penerbit <i>Benang Merah</i></div></div>`);
+/* ---------- PUNGGUNG (6 mm) ---------- */
+pp('M1510 -40H1570V2200H1510Z',K.red,[K.red2],30,1.57,false);
+add(`<div class="a" style="left:1510px;top:0;width:60px;height:2160px;display:flex;align-items:center;justify-content:center"><div style="transform:rotate(90deg);white-space:nowrap;color:#F7F2EA;font:500 30px Jost;letter-spacing:8px">JATUH · ANTOLOGI PUISI&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BENANG MERAH</div></div>`);
+/* ---------- BELAKANG ---------- */
+put(ACC.sulam[0][1],300,560,.9,14);
+add(`<div class="a" style="left:150px;top:200px;width:1220px;font:400 italic 66px/1.3 'Instrument Serif';color:#1E1E1E">“Jatuh adalah cara langit<br>mengajari kita menunduk,<br>lalu menengadah lagi.”</div>
+<div class="a" style="left:150px;top:720px;width:1180px;font:300 36px/1.7 Jost;color:#333">Seorang editor kehilangan pijakannya. Baretnya melayang, benang merahnya terurai dari jendela lantai tujuh. Ratusan penulis menjawab dengan satu kata yang sama: <b style="font-weight:600">jatuh</b>.<br><br>
+Buku ini menghimpun puisi-puisi pilihan dari program <b style="font-weight:600">#SelamatkanSulam</b>: tentang patah, tentang luka, tentang terpeleset di tengah hari, dan tentang tangan-tangan yang menolong kita berdiri. Setiap puisi diawali kata yang sama, tetapi tak ada dua yang jatuh dengan cara serupa.</div>
+<div class="a" style="left:150px;top:1560px;font-weight:600;font-size:26px;letter-spacing:6px;color:#C8321E">KURASI REDAKSI BENANG MERAH</div>
+<div class="a" style="left:150px;top:1610px;font:300 30px Jost;color:#444">Puisi · 14,8 × 21 cm</div>
+<div class="a" style="left:150px;top:1960px;display:flex;align-items:center;gap:18px"><div style="width:34px;height:34px;background:#C8321E"></div><div style="font:400 34px/1.2 'Instrument Serif'">Penerbit <i>Benang Merah</i><br><span style="font:400 22px Jost;letter-spacing:3px;color:#555">GRESIK · @PENERBITBENANGMERAH</span></div></div>`);
+P=ART;ln('M150 1500C500 1490 900 1506 1360 1496',K.red,4);
+// sudut kanan bawah belakang: ilustrasi kecil gulungan benang
+put(BENDA[3][1],1240,1880,1.1,0);
+</script></body></html>
