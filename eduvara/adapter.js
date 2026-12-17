@@ -43,8 +43,17 @@
 
   async function fetchCollection(r){
     if(r.kind==="bank"){
-      const { data, error } = await sb.from("bank").select("id,tanggal,jenjang,sumber,soal").order("id");
-      if(error) throw mapErr(error); return data.map(x=>docOf(x.id, rowToBank(x)));
+      // Soal harian disimpan sebagai file statis di website (soal/bank.json, diperbarui otomatis tiap pagi);
+      // soal tambahan admin tetap dibaca dari tabel bank di Supabase. Keduanya digabung.
+      const [file, db] = await Promise.all([
+        fetch("soal/bank.json", { cache:"no-cache" }).then(x=>x.ok?x.json():null).catch(()=>null),
+        sb.from("bank").select("id,tanggal,jenjang,sumber,soal").order("id").then(x=>x, e=>({ error:e }))
+      ]);
+      const map = new Map();
+      ((file && file.docs) || []).forEach(d=>{ if(d && d.id && d.data) map.set(d.id, docOf(d.id, rowToBank(d.data))); });
+      if(db && !db.error) (db.data||[]).forEach(x=>map.set(x.id, docOf(x.id, rowToBank(x))));
+      if(!map.size && db && db.error) throw mapErr(db.error);
+      return [...map.values()];
     }
     if(r.kind==="scores"){
       const { data, error } = await sb.from("scores").select("uid,data");
