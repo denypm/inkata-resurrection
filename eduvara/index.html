@@ -1351,7 +1351,7 @@ function viewAdmin(){
   <section class="card stack"><h2>Impor JSON</h2>
     <p class="small muted">Tempel isi file cadangan Eduvara, atau array soal dengan field: mapel, topik, tipe (pg/pgk/bs), teks, stimulus, opsi[], kunci, pembahasan.</p>
     <textarea id="aJ" class="input" style="min-height:120px;font-family:ui-monospace,monospace;font-size:13px" placeholder='[{"mapel":"mat","topik":"Peluang","tipe":"pg","teks":"…","opsi":["…","…"],"kunci":1,"pembahasan":"…"}]'></textarea>
-    <div><button class="btn" data-act="aimport">Impor</button></div>
+    <div class="row"><button class="btn" data-act="aimport">Impor</button><label class="btn primary" for="aF">Unggah file JSON</label><input id="aF" type="file" accept=".json,application/json" hidden data-act="aimportfile"><span class="small muted">Untuk file cadangan besar (mis. ratusan soal).</span></div>
   </section>
   ${window.FX?FX.adminBlock():""}
   <section class="card stack"><h2>Cadangan bank soal</h2>
@@ -1475,6 +1475,9 @@ document.addEventListener("change",e=>{
   if(act==="btopik"){ S.ui.bankTopik=t.value; S.ui.bankLimit=30; render(); }
   if(act==="btgl"){ S.ui.bankTanggal=t.value; S.ui.bankLimit=30; render(); }
   if(act==="rtab"){ S.ui.rankTab=t.value; render(); }
+  if(act==="aimportfile"){ const f=t.files&&t.files[0]; if(!f) return; f.text().then(async txt=>{ let o; try{ o=JSON.parse(txt); }catch(e){ toast("File bukan JSON yang valid."); return; }
+    if(o && !Array.isArray(o) && o.format==="siaptka-bank"){ toast("Memulihkan "+(o.docs||[]).length+" paket…"); await adminRestore(o); }
+    else { const ta=$("#aJ"); if(ta){ ta.value=txt; adminImport(); } } t.value=""; }); }
   if(window.FX && FX.chg[act]) FX.chg[act](t);
 });
 let bqT=null;
