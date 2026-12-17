@@ -573,7 +573,7 @@ const FX = (() => {
     ];
     const n=k=>S.soal.filter(q=>q.mapel===k).length;
     return `
-    <section class="tka-hero">
+    <section class="tka-hero"><img class="tka-doodle" src="doodles/MeditatingDoodle.svg" alt="" width="1024" height="768">
       <span class="pill" style="background:rgba(255,255,255,.2);color:#fff;border-color:transparent;align-self:flex-start">Persiapan TKA SD · Kelas 6</span>
       <h1>Persiapan TKA SD untuk masuk SMP favoritmu</h1>
       <p>Latihan sesuai kisi-kisi resmi: Matematika serta Bahasa Indonesia, simulasi CBT dengan timer, dan Mega Tryout serentak.</p>

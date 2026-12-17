@@ -382,6 +382,38 @@ body.immersive main{padding-top:24px}
   .scene-down{display:none}
 }
 @media (prefers-reduced-motion:reduce){.sg-c1,.sg-c2,.sg-c3,.sg-mist1,.sg-mist2,.sg-birds,.sg-grass,.sg-flag,.sgk-leg1,.sgk-leg2,.sgk-body,.sg-graze,.sg-cloak,.sg-kidbody,.sg-bag,.sg-rays,.scene-down{animation:none}}
+/* ===== hero doodle ===== */
+.dhero{width:100vw;margin-left:calc(50% - 50vw);background:#fbf7ee;border-bottom:1px solid #efe6d2;padding:34px 20px 84px;position:relative;overflow:hidden}
+.dhero:first-child{margin-top:-24px}
+.dhero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#e6dcc6 1.2px,transparent 1.2px);background-size:22px 22px;opacity:.6;pointer-events:none}
+.dhero>*{position:relative}
+.dhero{display:grid;grid-template-columns:1.05fr 1fr;gap:20px;align-items:center;padding-left:max(20px,calc(50vw - 544px));padding-right:max(20px,calc(50vw - 544px))}
+.dh-kick{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.04em;color:#173326;background:#fff;border:1.5px solid #173326;border-radius:99px;padding:5px 12px;transform:rotate(-1.5deg)}
+.dhero h1{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,4.2vw,46px);line-height:1.15;color:#173326;margin-top:14px;max-width:16ch}
+.dh-mark{position:relative;white-space:nowrap;color:#12A06B}
+.dh-mark::after{content:"";position:absolute;left:-4px;right:-4px;bottom:-.18em;height:.42em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C 40 4, 80 4, 110 10 S 170 16, 197 6' fill='none' stroke='%23FF7A1A' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%}
+.dhero p{color:#3d4f48;font-size:16px;margin-top:12px;max-width:44ch}
+.dhero .hh-pill{border:2px solid #173326;box-shadow:4px 4px 0 #173326}
+.dh-art{position:relative}
+.dh-art img{width:100%;height:auto;display:block}
+.dh-deco{position:absolute;inset:-6% -4%;width:108%;height:112%;pointer-events:none}
+.dhero + #layanan + .svc{margin-top:-58px}
+.svc,.pcard{border:2px solid #173326;box-shadow:4px 4px 0 rgba(23,51,38,.85)}
+.pc-art img{height:100%;width:auto;max-width:100%;object-fit:contain}
+@media (max-width:760px){
+  .dhero{grid-template-columns:1fr;padding-top:22px;padding-bottom:70px;gap:6px}
+  .dh-art{order:-1;max-width:300px;margin:0 auto}
+  .dhero h1{font-size:27px}
+  .dhero p{font-size:14px}
+}
+.tka-hero{position:relative;overflow:hidden}.tka-hero>*{position:relative}
+.tka-doodle{position:absolute !important;right:-10px;bottom:-14px;width:min(320px,44%);opacity:.95;pointer-events:none;filter:drop-shadow(0 0 0 #fff)}
+@media (max-width:760px){.tka-doodle{display:none}}
+.tka-hero{background:#fbf7ee;color:#173326;border:2px solid #173326;box-shadow:4px 4px 0 #173326}
+.tka-hero h1{color:#173326}.tka-hero p{opacity:1;color:#3d4f48}
+.tka-hero .pill{background:#fff !important;color:#173326 !important;border:1.5px solid #173326 !important}
+.tka-count>div:not(.tc-note){background:#fff;border:1.5px solid #173326}.tka-count b{color:#12A06B}
+.tka-hero .btn{border-color:#173326 !important}
 /* format table */
 table.t{width:100%;border-collapse:collapse;font-size:14px}
 table.t th,table.t td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line)}
@@ -840,170 +872,14 @@ const ART={
   rank:`<svg viewBox="0 0 160 120" aria-hidden="true"><ellipse cx="80" cy="114" rx="66" ry="6" fill="rgba(0,0,0,.08)"/><rect x="58" y="58" width="44" height="52" rx="6" fill="#ffb02e"/><rect x="16" y="76" width="42" height="34" rx="6" fill="#9fdcbf"/><rect x="102" y="86" width="42" height="24" rx="6" fill="#f2a36b"/><g font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="18" fill="#fff" text-anchor="middle"><text x="80" y="90">1</text><text x="37" y="100">2</text><text x="123" y="104">3</text></g><path d="M64 14h32v14a16 16 0 0 1-32 0z" fill="#f6c02b"/><path d="M64 18H54a10 10 0 0 0 12 12M96 18h10a10 10 0 0 1-12 12" fill="none" stroke="#f6c02b" stroke-width="4"/><rect x="76" y="42" width="8" height="8" fill="#e0a21a"/><rect x="68" y="49" width="24" height="6" rx="3" fill="#e0a21a"/><path d="M80 18l2 4.4 4.8.6-3.5 3.3.9 4.7L80 28.6 75.8 31l.9-4.7-3.5-3.3 4.8-.6z" fill="#fff"/><path d="M134 30l2.4 5.6L142 38l-5.6 2.4L134 46l-2.4-5.6L126 38l5.6-2.4z" fill="#4a4ee6"/></svg>`,
   sticker:`<svg viewBox="0 0 130 150" aria-hidden="true"><path d="M10 8h110l-6 60 8 74H6l6-70z" fill="#fff4d6" stroke="#1d2a3a" stroke-width="3"/><text x="65" y="32" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="20" fill="#e2352b" stroke="#1d2a3a" stroke-width=".8">GRATIS</text><text x="65" y="72" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="34" fill="#1d2a3a">AYO</text><text x="65" y="108" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="800" font-size="27" fill="#1d2a3a">JUARA</text><rect x="22" y="118" width="86" height="18" rx="9" fill="#12A06B"/><text x="65" y="131" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="11" fill="#fff">TRYOUT 2027</text><circle cx="114" cy="54" r="11" fill="#12A06B"/><text x="114" y="59" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-weight="800" font-size="13" fill="#fff">%</text></svg>`
 };
-const LANDING=(()=>{ const c=window.SIAPTKA_CONFIG||{}; return {img:String(c.landingImage||"").trim(),focus:c.landingFocus||"50% 60%",light:c.landingText==="light",credit:String(c.landingCredit||"").trim()}; })();
-const SCENE=`<svg class="scene-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs>
- <linearGradient id="sgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd3cf"/><stop offset=".3" stop-color="#bfe3dc"/><stop offset=".55" stop-color="#dcefe6"/><stop offset=".7" stop-color="#eef3e3"/></linearGradient>
- <radialGradient id="sgSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8e2" stop-opacity=".95"/><stop offset=".4" stop-color="#fbeac0" stop-opacity=".45"/><stop offset="1" stop-color="#f6e3b5" stop-opacity="0"/></radialGradient>
- <linearGradient id="sgM1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#93b2a6"/><stop offset=".55" stop-color="#a9c2a2"/><stop offset="1" stop-color="#c6cf9c"/></linearGradient>
- <linearGradient id="sgM2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6c8b6c"/><stop offset=".5" stop-color="#93ad6d"/><stop offset="1" stop-color="#c3c46a"/></linearGradient>
- <linearGradient id="sgM3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#506f52"/><stop offset=".45" stop-color="#7d9a55"/><stop offset="1" stop-color="#b3b552"/></linearGradient>
- <linearGradient id="sgFg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f3d2f"/><stop offset=".45" stop-color="#1f2922"/><stop offset="1" stop-color="#101512"/></linearGradient>
- <linearGradient id="sgHaze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3e3" stop-opacity=".0"/><stop offset="1" stop-color="#eef3e3" stop-opacity=".55"/></linearGradient>
- <radialGradient id="sgVig" cx=".55" cy=".4" r=".8"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0d1512" stop-opacity=".22"/></radialGradient>
- <filter id="sgCloud" x="-25%" y="-40%" width="150%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="4" seed="9"/><feDisplacementMap in="SourceGraphic" scale="30"/><feGaussianBlur stdDeviation="1.4"/></filter>
- <filter id="sgHl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
- <filter id="sgCloudSoft" x="-25%" y="-40%" width="150%" height="180%"><feTurbulence type="fractalNoise" baseFrequency=".02" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="34"/><feGaussianBlur stdDeviation="6"/></filter>
- <filter id="sgBrush" x="-5%" y="-15%" width="110%" height="130%"><feTurbulence type="fractalNoise" baseFrequency=".006 .035" numOctaves="3" seed="17"/><feDisplacementMap in="SourceGraphic" scale="12"/></filter>
- <filter id="sgWool" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
- <filter id="sgGrain"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3  0 0 0 0 .3  0 0 0 0 .25  0 0 0 .6 0"/></filter>
- <!-- domba: titik (0,0) di kaki depan, menghadap kanan -->
- <g id="sgSheep">
-  <path d="M-30 0 v-9 M-20 0 v-9 M6 0 v-9 M14 0 v-9" stroke="#2a2723" stroke-width="2.6" stroke-linecap="round"/>
-  <g filter="url(#sgWool)">
-   <ellipse cx="-8" cy="-17" rx="27" ry="13" fill="#b9ae96"/>
-   <circle cx="-24" cy="-22" r="10" fill="#e8dfca"/><circle cx="-12" cy="-27" r="12" fill="#ece4d0"/><circle cx="2" cy="-25" r="11" fill="#ebe2cc"/><circle cx="12" cy="-19" r="9" fill="#e4dac3"/>
-   <ellipse cx="-6" cy="-17" rx="24" ry="9" fill="#d8ceb6"/>
-  </g>
-  <path d="M-1 -36 Q12 -36 20 -26" fill="none" stroke="#ffe7ad" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>
-  <path d="M14 -30 Q19 -22 18 -12" fill="none" stroke="#ffe0a0" stroke-width="2" stroke-linecap="round" opacity=".7"/>
- </g>
- <g id="sgHeadUp"><ellipse cx="23" cy="-25" rx="7.5" ry="5.8" fill="#3f3b35" transform="rotate(-15 23 -25)"/><ellipse cx="17" cy="-29" rx="3.5" ry="1.8" fill="#3f3b35"/><path d="M26 -30 Q30 -28 29 -23" stroke="#ffd98f" stroke-width="1.4" fill="none" opacity=".8"/></g>
- <g id="sgHeadDown"><ellipse cx="22" cy="-10" rx="6.5" ry="5.5" fill="#3f3b35" transform="rotate(35 22 -10)"/><ellipse cx="16" cy="-17" rx="3.2" ry="1.7" fill="#3f3b35"/></g>
-</defs>
-<rect width="1600" height="900" fill="url(#sgSky)"/>
-<g class="sg-l0"><circle cx="1480" cy="70" r="520" fill="url(#sgSun)"/>
- <circle cx="960" cy="470" r="230" fill="url(#sgSun)"/>
- <circle cx="960" cy="470" r="58" fill="#fff4d8" opacity=".5"/><circle cx="960" cy="470" r="36" fill="#fffaeb"/>
- <g class="sg-rays" filter="url(#sgHl)" fill="#fff6dc">
-  <path d="M954 482 L600 900 L720 900Z" opacity=".22"/>
-  <path d="M958 486 L780 900 L860 900Z" opacity=".26"/>
-  <path d="M966 486 L960 900 L1030 900Z" opacity=".16"/>
-  <path d="M950 478 L260 900 L420 900Z" opacity=".14"/>
-  <path d="M972 482 L1260 900 L1380 900Z" opacity=".12"/>
- </g>
-</g>
-<g class="sg-clouds">
- <!-- awan besar kiri -->
- <g class="sg-c1">
-  <g filter="url(#sgCloudSoft)" fill="#c6d7dc" opacity=".8"><ellipse cx="360" cy="262" rx="300" ry="48"/></g>
-  <g filter="url(#sgCloud)">
-   <g fill="#f9fbf6"><circle cx="210" cy="215" r="62"/><circle cx="290" cy="170" r="84"/><circle cx="390" cy="150" r="96"/><circle cx="490" cy="185" r="74"/><circle cx="560" cy="225" r="52"/><ellipse cx="380" cy="238" rx="250" ry="44"/></g>
-   <g fill="#d3e1e3" opacity=".85"><ellipse cx="350" cy="258" rx="220" ry="26"/><circle cx="250" cy="240" r="40"/></g>
-   <g filter="url(#sgHl)" fill="#fff6dc" opacity=".55"><ellipse cx="440" cy="92" rx="60" ry="16" transform="rotate(12 440 92)"/><ellipse cx="530" cy="140" rx="34" ry="12" transform="rotate(40 530 140)"/></g>
-  </g>
- </g>
- <!-- awan besar kanan -->
- <g class="sg-c2">
-  <g filter="url(#sgCloudSoft)" fill="#c6d7dc" opacity=".75"><ellipse cx="1240" cy="330" rx="280" ry="40"/></g>
-  <g filter="url(#sgCloud)">
-   <g fill="#fafcf6"><circle cx="1080" cy="300" r="48"/><circle cx="1150" cy="255" r="74"/><circle cx="1250" cy="232" r="88"/><circle cx="1350" cy="262" r="66"/><circle cx="1420" cy="300" r="44"/><ellipse cx="1250" cy="310" rx="220" ry="36"/></g>
-   <g fill="#d1dfe2" opacity=".85"><ellipse cx="1220" cy="326" rx="190" ry="20"/></g>
-   <g filter="url(#sgHl)" fill="#fff4d6" opacity=".6"><ellipse cx="1300" cy="160" rx="64" ry="16" transform="rotate(14 1300 160)"/><ellipse cx="1385" cy="215" rx="34" ry="12" transform="rotate(45 1385 215)"/></g>
-  </g>
- </g>
- <!-- awan tipis -->
- <g class="sg-c3" filter="url(#sgCloudSoft)" opacity=".7" fill="#ffffff"><ellipse cx="760" cy="110" rx="200" ry="18"/><ellipse cx="860" cy="410" rx="230" ry="14"/><ellipse cx="160" cy="420" rx="160" ry="12"/><ellipse cx="1520" cy="440" rx="140" ry="12"/></g>
- <g class="sg-c1" filter="url(#sgCloud)" opacity=".9"><g fill="#fbfcf7"><circle cx="760" cy="300" r="26"/><circle cx="800" cy="286" r="36"/><circle cx="845" cy="300" r="24"/><ellipse cx="800" cy="312" rx="80" ry="14"/></g><g filter="url(#sgHl)" fill="#fff4d6" opacity=".5"><ellipse cx="822" cy="258" rx="24" ry="8"/></g></g>
-</g>
-<g class="sg-l1">
- <path d="M0 610 Q90 575 170 584 Q260 540 360 556 Q450 520 540 548 Q640 568 720 548 Q820 514 920 540 Q1020 566 1110 536 Q1220 498 1330 528 Q1440 556 1520 538 Q1570 530 1600 536 V900 H0Z" fill="url(#sgM1)" filter="url(#sgBrush)"/>
- <path d="M920 540 Q1020 566 1110 536 Q1220 498 1330 528 Q1440 556 1520 538 Q1570 530 1600 536" fill="none" stroke="#f3e3a6" stroke-width="3" opacity=".55" filter="url(#sgBrush)"/>
- <rect y="520" width="1600" height="140" fill="url(#sgHaze)"/>
-</g>
-<g class="sg-l1b">
- <path d="M0 668 Q120 632 250 640 Q380 600 500 628 Q600 650 700 630 Q800 600 900 618 Q1010 640 1120 604 Q1240 570 1360 600 Q1480 628 1600 606 V900 H0Z" fill="url(#sgM2)" filter="url(#sgBrush)"/>
- <path d="M900 618 Q1010 640 1120 604 Q1240 570 1360 600 Q1480 628 1600 606" fill="none" stroke="#f6e39a" stroke-width="3.5" opacity=".6" filter="url(#sgBrush)"/>
-</g>
-<g class="sg-l2">
- <path d="M0 724 Q150 690 300 700 Q460 676 600 700 Q720 716 820 696 Q960 670 1100 684 Q1260 660 1420 680 Q1520 692 1600 684 V900 H0Z" fill="url(#sgM3)" filter="url(#sgBrush)"/>
- <path d="M820 696 Q960 670 1100 684 Q1260 660 1420 680 Q1520 692 1600 684" fill="none" stroke="#f1dc86" stroke-width="3" opacity=".55" filter="url(#sgBrush)"/>
-</g>
-<g class="sg-l4">
- <path d="M0 772 Q140 752 300 760 Q460 770 600 758 Q700 748 760 742 Q800 736 840 742 Q920 752 1040 760 Q1200 770 1340 758 Q1480 748 1600 760 V900 H0Z" fill="url(#sgFg)" filter="url(#sgBrush)"/>
- <path d="M760 742 Q800 736 840 742 Q920 752 1040 760 Q1200 770 1340 758 Q1480 748 1600 760" fill="none" stroke="#d9c27a" stroke-width="2.2" opacity=".45" filter="url(#sgBrush)"/>
- <!-- domba di belakang gembala -->
- <g class="sg-sheep">
-  <g transform="translate(640 772) scale(.75)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze"/></g>
-  <g transform="translate(905 768) scale(.72)"><use href="#sgSheep"/><use href="#sgHeadUp"/></g>
-  <g transform="translate(1180 790) scale(.82)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze g2"/></g>
-  <g transform="translate(420 788) scale(.8) scale(-1 1)"><use href="#sgSheep"/><use href="#sgHeadUp"/></g>
- </g>
- <!-- gembala -->
- <g class="sg-kid" transform="translate(800 744)">
-  <ellipse cx="2" cy="1" rx="26" ry="4" fill="#0f1511" opacity=".55"/>
-  <g class="sg-kidbody">
-   <!-- kaki -->
-   <path d="M-9 -34 L-9.5 -5" stroke="#c99470" stroke-width="7" stroke-linecap="round"/>
-   <path d="M7 -34 L7.5 -5" stroke="#d9a67e" stroke-width="7" stroke-linecap="round"/>
-   <path d="M-13 -7 h8 M3.5 -7 h8" stroke="#f1efe8" stroke-width="3.2" stroke-linecap="round"/>
-   <ellipse cx="-9.5" cy="-1.5" rx="6.5" ry="3.2" fill="#1b1b1a"/><ellipse cx="7.8" cy="-1.5" rx="6.5" ry="3.2" fill="#1b1b1a"/>
-   <path d="M10 -32 L10.6 -6" stroke="#f2c58e" stroke-width="1.4" opacity=".7"/>
-   <!-- celana merah -->
-   <path d="M-16 -60 Q-1 -63 15 -60 L17 -33 Q8 -31 1 -33 L-0.5 -40 L-2 -33 Q-9 -31 -18 -33Z" fill="#c23f36"/>
-   <path d="M-16 -60 Q-9 -61.5 -3 -61.6 L-4 -33 Q-10 -31.5 -18 -33Z" fill="#a8352e"/>
-   <path d="M14.6 -59 L16.6 -34" stroke="#f3b07c" stroke-width="1.6" opacity=".8"/>
-   <path d="M-16 -60 Q-1 -63 15 -60" stroke="#2a2522" stroke-width="2.2" fill="none"/>
-   <!-- seragam putih -->
-   <path d="M-17 -98 Q-1 -104 16 -98 Q19 -80 16 -60 Q-1 -63.5 -16 -60 Q-20 -80 -17 -98Z" fill="#f1efe7"/>
-   <path d="M-17 -98 Q-8 -101 -2 -101.5 Q-4 -80 -3 -62 Q-10 -61.5 -16 -60 Q-20 -80 -17 -98Z" fill="#cfd3cb"/>
-   <path d="M-1 -100 v38" stroke="#d8dad2" stroke-width="1"/>
-   <path d="M15.5 -97 Q18.6 -80 15.8 -61" stroke="#ffe2a8" stroke-width="1.8" fill="none" opacity=".9"/>
-   <!-- lengan: tangan masuk saku -->
-   <path d="M-17 -96 Q-24 -84 -22 -74 Q-20 -64 -12 -57" fill="none" stroke="#c99470" stroke-width="6.2" stroke-linecap="round"/>
-   <path d="M16 -96 Q23 -84 21 -74 Q19 -64 11 -57" fill="none" stroke="#d9a67e" stroke-width="6.2" stroke-linecap="round"/>
-   <path d="M-17.5 -97 Q-23 -90 -23 -84" stroke="#e6e4dc" stroke-width="8" stroke-linecap="round" fill="none"/>
-   <path d="M16.5 -97 Q22 -90 22 -84" stroke="#f3f1ea" stroke-width="8" stroke-linecap="round" fill="none"/>
-   <path d="M22.5 -82 Q22.5 -70 17 -62" stroke="#f6cd96" stroke-width="1.4" fill="none" opacity=".8"/>
-   <path d="M-14 -58.5 q2.5 -2 5 0 M8 -58.5 q2.5 -2 5 0" stroke="#7d2621" stroke-width="1.6" fill="none"/>
-   <!-- tali tas selempang -->
-   <path d="M13 -99 L-15 -66" stroke="#6b4426" stroke-width="3.4" stroke-linecap="round"/>
-   <path d="M14 -99 L-13 -67" stroke="#c48a52" stroke-width="1" opacity=".7"/>
-   <!-- leher & kepala dari belakang -->
-   <rect x="-4.8" y="-108" width="9.6" height="9" rx="3.5" fill="#c3906a"/>
-   <path d="M4.8 -107 v7" stroke="#e7b98a" stroke-width="1.4" opacity=".8"/>
-   <ellipse cx="-10.8" cy="-114" rx="2.6" ry="3.6" fill="#c3906a"/><ellipse cx="10.8" cy="-114" rx="2.6" ry="3.6" fill="#ddab82"/>
-   <path d="M-10.6 -118 Q-11 -107 -3 -104.5 Q0 -103.8 3 -104.5 Q11 -107 10.6 -118Z" fill="#4a3427"/>
-   <path d="M-6 -112 q2 4 0 7 M-1 -111 q1.5 4 0 7 M4 -112 q-1 4 0.5 7" stroke="#5e4433" stroke-width="1.3" fill="none"/>
-   <path d="M8.6 -117 Q10 -110 6 -105.5" stroke="#c89a6b" stroke-width="1.4" fill="none" opacity=".8"/>
-   <!-- topi merah-putih -->
-   <path d="M-13.2 -116 Q-13.6 -133 0 -134.5 Q13.6 -133 13.2 -116 Q0 -119.5 -13.2 -116Z" fill="#c63c33"/>
-   <path d="M-13.2 -116 Q-13.6 -133 0 -134.5 L-1 -118.4 Q-7 -117.8 -13.2 -116Z" fill="#a9322b"/>
-   <path d="M-13.2 -116 Q0 -119.5 13.2 -116 L13 -113.4 Q0 -116.9 -13 -113.4Z" fill="#f4f2ec"/>
-   <path d="M-3.6 -118 Q0 -121 3.6 -118" stroke="#8f2a24" stroke-width="1.5" fill="none"/>
-   <circle cx="0" cy="-134" r="1.7" fill="#a8322b"/>
-   <path d="M7 -132 Q13.4 -127 13.2 -117" stroke="#ffd79a" stroke-width="1.8" fill="none" opacity=".95"/>
-  </g>
-  <!-- tas selempang di pinggul kiri -->
-  <g class="sg-bag">
-   <path d="M-31 -74 Q-32 -77 -28 -77 L-12 -77 Q-9 -77 -9 -74 L-9 -56 Q-9 -52 -13 -52 L-28 -52 Q-32 -52 -32 -56Z" fill="#8a5a33"/>
-   <path d="M-31 -74 Q-32 -77 -28 -77 L-12 -77 Q-9 -77 -9 -74 L-9 -66 L-32 -66Z" fill="#6f4628"/>
-   <circle cx="-20.5" cy="-66" r="1.6" fill="#e0b46a"/>
-   <path d="M-9.4 -75 L-9.4 -55" stroke="#f0c48a" stroke-width="1.4" opacity=".75"/>
-  </g>
- </g>
- <!-- domba di depan -->
- <g class="sg-sheep">
-  <g transform="translate(560 818) scale(1.05)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze"/></g>
-  <g transform="translate(700 806) scale(.92) scale(-1 1)"><use href="#sgSheep"/><use href="#sgHeadUp"/></g>
-  <g transform="translate(980 812) scale(1)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze g2"/></g>
-  <g transform="translate(870 836) scale(1.15)"><use href="#sgSheep"/><use href="#sgHeadUp"/></g>
-  <g transform="translate(300 830) scale(1.1)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze g3"/></g>
-  <g transform="translate(1320 826) scale(1.12) scale(-1 1)"><use href="#sgSheep"/><use href="#sgHeadUp"/></g>
-  <g transform="translate(1090 852) scale(1.25)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze"/></g>
-  <g transform="translate(160 858) scale(1.2) scale(-1 1)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze g2"/></g>
-  <g transform="translate(1480 864) scale(1.3)"><use href="#sgSheep"/><use href="#sgHeadDown" class="sg-graze g3"/></g>
-  <g transform="translate(640 872) scale(1.35)"><use href="#sgSheep"/><use href="#sgHeadUp"/></g>
- </g>
-</g>
-<g class="sg-l5" fill="#0e1410">
- <path class="sg-grass" d="M0 900 V880 q8 -26 12 -2 q6 -34 12 0 q6 -22 10 4 q8 -30 14 0 V900Z"/>
- <path class="sg-grass sg-g2" d="M1540 900 V878 q8 -30 14 -2 q6 -24 12 2 q8 -34 14 0 q4 -20 10 4 V900Z"/>
- <rect y="890" width="1600" height="10"/>
-</g>
-<rect width="1600" height="900" fill="url(#sgVig)"/>
-<rect width="1600" height="900" filter="url(#sgGrain)" opacity=".14" style="mix-blend-mode:multiply"/>
+const DOODLE_DECO=`<svg class="dh-deco" viewBox="0 0 400 300" aria-hidden="true" fill="none" stroke="#173326" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M40 40l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FFD34D"/>
+  <path d="M350 60c10-14 30-6 22 8-6 10-22 6-18-4"/>
+  <path d="M330 250c8 0 8 10 16 10s8-10 16-10 8 10 16 10"/>
+  <circle cx="70" cy="240" r="7" fill="#FF7A1A" stroke="none"/>
+  <path d="M300 20l4 10M318 16l-2 10M290 34l10 2"/>
 </svg>`;
+const doodle=(n,alt)=>`<img src="doodles/${n}.svg" alt="${alt||""}" loading="lazy" width="1024" height="768">`;
 const SVC_IC={
   mega:'<svg viewBox="0 0 24 24" fill="none" stroke="#e2352b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 15.4 6.7 18.4l1.2-6L3.4 8.3l6-.7z" fill="#ffe1dc"/></svg>',
   belajar:'<svg viewBox="0 0 24 24" fill="none" stroke="#14968b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2zM22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z" fill="#d4f3ee"/></svg>',
@@ -1034,17 +910,17 @@ function homeTop(sc,tgl,hs,doneN,first){
     </div></article>`;
   };
   return `
-  <section class="scene ${LANDING.img?"scene-photo-on":""} ${LANDING.light?"scene-light":""}" aria-label="Selamat datang di Eduvara">
-    ${LANDING.img?`<div class="scene-art scene-photo"><img src="${esc(LANDING.img)}" alt="" fetchpriority="high" decoding="async" style="object-position:${esc(LANDING.focus)}"><div class="scene-mist"></div><div class="scene-shade"></div></div>`:`<div class="scene-art">${SCENE}</div>`}
-    <div class="scene-txt">
-      <p class="scene-kick">${first?`Halo, ${esc(first)}`:"Selamat datang"}</p>
-      <h1 class="scene-title">eduvara</h1>
-      <p class="scene-tag"><i></i>PERSIAPAN TKA SD<i></i></p>
-      <p class="scene-sub">Selangkah demi selangkah menuju SMP impianmu.</p>
-      <div class="scene-cta"><button class="scene-j" data-act="jenjang" aria-label="Ganti jenjang dan kelas">${esc(jenjangLabel())} ${IC.down}</button><button class="cta" data-act="scenego">Mulai Belajar ${IC.chev}</button></div>
+  <section class="dhero">
+    <div class="dh-txt">
+      <span class="dh-kick">${first?`Halo, ${esc(first)}! `:""}Persiapan TKA SD 2027</span>
+      <h1>Belajar santai, <span class="dh-mark">siap TKA</span> lebih percaya diri.</h1>
+      <p>Latihan soal baru setiap pagi, tryout CBT dengan timer, dan pembahasan yang mudah dipahami.</p>
+      <div class="hh-pill"><button class="jb" data-act="jenjang" aria-label="Ganti jenjang dan kelas"><span>${esc(jenjangLabel())}</span>${IC.down}</button><a class="cta" href="#tryout">Mulai Tryout ${IC.chev}</a></div>
     </div>
-    ${LANDING.img&&LANDING.credit?`<small class="scene-credit">${esc(LANDING.credit)}</small>`:""}
-    <button class="scene-down" data-act="scenedown" aria-label="Gulir ke bawah"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="dh-art">
+      ${DOODLE_DECO}
+      <img src="doodles/ReadingSideDoodle.svg" alt="Ilustrasi anak membaca buku dengan santai" width="1024" height="768" fetchpriority="high">
+    </div>
   </section>
   <span id="layanan"></span>
   <section class="svc">
@@ -1064,10 +940,10 @@ function homeTop(sc,tgl,hs,doneN,first){
   ${window.FX?FX.homeBlock():""}
   <div class="pop-h"><h2>${IC.star}Paket populer untuk</h2><button class="jsel" data-act="jenjang">${esc(jenjangLabel())} ${IC.down}</button></div>
   <section class="pgrid">
-    ${tryCard("mat","#5aa9f0","Format TKA 2026",IC.cal,"Tryout Matematika","Simulasi CBT Matematika & Numerasi lengkap dengan timer",ART.mat,"Analisis topik terlemah langsung muncul di rapor")}
-    ${tryCard("bind","#3cc3b4","Literasi",IC.book,"Tryout Bahasa Indonesia","Latihan membaca teks dan menjawab soal literasi",ART.bind,"Pembahasan per soal, bisa difilter yang salah")}
+    ${tryCard("mat","#5aa9f0","Format TKA 2026",IC.cal,"Tryout Matematika","Simulasi CBT Matematika & Numerasi lengkap dengan timer",doodle("SittingReadingDoodle"),"Analisis topik terlemah langsung muncul di rapor")}
+    ${tryCard("bind","#3cc3b4","Literasi",IC.book,"Tryout Bahasa Indonesia","Latihan membaca teks dan menjawab soal literasi",doodle("ReadingDoodle"),"Pembahasan per soal, bisa difilter yang salah")}
     <article class="pcard" style="--t:#d58ad0">
-      <div class="pc-top"><span class="pbadge">${IC.spark}Baru tiap pagi</span><span class="pc-kick">Latihan Harian</span><h3>${hs.length||20} soal baru setiap hari, langsung ada pembahasan</h3><div class="pc-art">${ART.harian}</div></div>
+      <div class="pc-top"><span class="pbadge">${IC.spark}Baru tiap pagi</span><span class="pc-kick">Latihan Harian</span><h3>${hs.length||20} soal baru setiap hari, langsung ada pembahasan</h3><div class="pc-art">${doodle("RunningDoodle")}</div></div>
       <div class="pc-body">
         <div><div class="pc-lbl">${tgl?esc(fmtTgl(tgl)):"Belum ada soal"}</div>
         <div class="pc-big">${doneN}<small>/${hs.length} dikerjakan</small></div></div>
@@ -1077,7 +953,7 @@ function homeTop(sc,tgl,hs,doneN,first){
         <a class="pc-more" href="#harian">Lihat Detail ${IC.chev}</a>
       </div></article>
     <article class="pcard" style="--t:#f2a36b">
-      <div class="pc-top"><span class="pbadge">${IC.thumb}Bersaing sehat</span><span class="pc-kick">Ranking & Rapor</span><h3>Bandingkan nilaimu dan pantau perkembanganmu</h3><div class="pc-art">${ART.rank}</div></div>
+      <div class="pc-top"><span class="pbadge">${IC.thumb}Bersaing sehat</span><span class="pc-kick">Ranking & Rapor</span><h3>Bandingkan nilaimu dan pantau perkembanganmu</h3><div class="pc-art">${doodle("JumpingDoodle")}</div></div>
       <div class="pc-body">
         <div><div class="pc-lbl">Posisimu saat ini</div>
         <div class="pc-big">${myIdx>=0?`#${myIdx+1}<small> dari ${lb.length}</small>`:`–<small> belum masuk</small>`}</div></div>

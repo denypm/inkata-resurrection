@@ -1,0 +1,5 @@
+Ilustrasi di folder ini berasal dari Open Doodles karya Pablo Stanley (https://www.opendoodles.com),
+dirilis di bawah lisensi CC0 1.0 Universal (domain publik): bebas dipakai, diubah, dan dipakai
+untuk keperluan komersial tanpa izin dan tanpa wajib mencantumkan kredit.
+File SVG dibuat dari paket npm react-open-doodles 1.0.5 (MIT, Copyright (c) 2020 Luna)
+dengan warna garis #173326 dan aksen #FF7A1A.
