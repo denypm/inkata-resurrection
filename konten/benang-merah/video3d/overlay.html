@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}#c{width:1080px;height:1920px;position:relative;color:#2A1A14;font-family:Jost}
+.a{position:absolute;left:0;right:0;text-align:center}.s{font-family:'Instrument Serif'}.r{color:#C8321E}
+.sh{text-shadow:0 2px 24px rgba(246,241,231,.9),0 0 6px rgba(246,241,231,.7)}</style></head><body><div id="c"></div>
+<script>
+const C={
+cap1:`<div class="a s sh" style="top:250px;font-size:96px;line-height:1">Setiap buku<br><i>dimulai…</i></div>`,
+cap2:`<div class="a s sh" style="top:250px;font-size:96px;line-height:1">dari seutas<br><i class="r">benang.</i></div>`,
+cap3:`<div class="a sh" style="top:230px;font-weight:600;font-size:30px;letter-spacing:10px">UTAS · SULAM · PAM</div><div class="a s sh" style="top:290px;font-size:84px;line-height:1">siap menemani<br><i>naskahmu.</i></div>`,
+end:`<div class="a" style="top:150px"><img src="../logo/logo-transparan.png" style="width:470px"></div><div class="a s sh" style="top:560px;font-size:58px"><i>terbitkan bukumu, <span class="r">seutas demi seutas.</span></i></div><div class="a sh" style="top:1760px;font-weight:600;font-size:30px;letter-spacing:7px">@PENERBITBENANGMERAH</div>`};
+document.getElementById('c').innerHTML=C[location.hash.slice(1)];
+</script></body></html>
