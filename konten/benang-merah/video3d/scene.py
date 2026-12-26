@@ -175,6 +175,7 @@ ee.shadow_cube_size = '2048'; ee.shadow_cascade_size = '2048'
 ee.use_bloom = False
 S.view_settings.view_transform = 'AgX'; S.view_settings.look = 'AgX - Medium High Contrast'; S.view_settings.exposure = -0.45
 R.image_settings.file_format = 'PNG'; R.image_settings.color_mode = 'RGB'
+R.use_overwrite = False; R.use_placeholder = True  # resume: skip frames already rendered
 out = os.path.join(HERE, 'frames' if MODE == 'render' else 'preview')
 os.makedirs(out, exist_ok=True)
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, 'diorama-benang-merah.blend'))
