@@ -1,6 +1,8 @@
 # "Nugas di Kafe" — diorama miniatur Utas & Sulam, dibangun selapis demi selapis.
 # blender -b -P cafe.py -- [preview|render] [frames]
 import bpy, bmesh, math, os, sys, random
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import chars3d
 from mathutils import Vector
 
 ARGV = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
@@ -153,12 +155,12 @@ for f in lgp.data.uv_layers.active.data: f.uv = ((f.uv[0] - .5) * .82 + .5, (f.u
 TZ = .74
 cyl('meja_atas', .46, .04, (0, .1, TZ), M['table'], 64); cyl('meja_kaki', .04, .7, (0, .1, .37), M['chair']); cyl('meja_alas', .22, .03, (0, .1, .03), M['chair'])
 for x in (-.36, .36):
-    box('kursi_dudukan', (.38, .38, .04), (x, .62, .46), M['chair']); box('kursi_sandaran', (.38, .04, .45), (x, .8, .7), M['chair'])
+    box('kursi_dudukan', (.4, .38, .04), (x, .84, .46), M['chair']); box('kursi_sandaran', (.4, .04, .5), (x, 1.02, .72), M['chair'])
     for dx in (-.16, .16):
-        for dy in (-.16, .16): box('kursi_kaki', (.03, .03, .45), (x + dx, .62 + dy, .225), M['chair'], bevel=0)
+        for dy in (-.16, .16): box('kursi_kaki', (.03, .03, .45), (x + dx, .84 + dy, .225), M['chair'], bevel=0)
 
 # laptop (Utas), angled
-lap = bpy.data.objects.new('laptop', None); S.collection.objects.link(lap); lap.location = (-.2, .05, TZ + .02); lap.rotation_euler = (0, 0, math.radians(-28))
+lap = bpy.data.objects.new('laptop', None); S.collection.objects.link(lap); lap.location = (-.32, .36, TZ + .02); lap.rotation_euler = (0, 0, math.radians(180 - 8))
 b1 = box('lap_base', (.34, .23, .012), (0, 0, .006), M['alu']); b1.parent = lap
 lid = bpy.data.objects.new('lap_lid', None); S.collection.objects.link(lid); lid.parent = lap; lid.location = (0, .115, .012); lid.rotation_euler = (math.radians(-12), 0, 0)
 b2 = box('lap_tutup', (.34, .008, .23), (0, 0, .115), M['alu']); b2.parent = lid
@@ -168,15 +170,15 @@ bt.inputs['Color1'].default_value = hexc('#EAF1F4'); bt.inputs['Color2'].default
 bt.inputs['Mortar Size'].default_value = .03; ns.links.new(bt.outputs['Color'], e2.inputs['Color'])
 ns.links.new(e2.outputs[0], ns.nodes['Material Output'].inputs['Surface'])
 keyv(e2.inputs['Strength'], [(1, 0), (T['praktis'], 0), (T['praktis'] + 6, 2.5)])
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, .0045, .118), rotation=(math.radians(90), 0, math.radians(180)))
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, -.0045, .118), rotation=(math.radians(90), 0, 0))
 sc = bpy.context.object; sc.scale = (.31, .2, 1); sc.parent = lid; sc.data.materials.append(scr)
-dot = cyl('logo_lid', .02, .002, (0, -.0045, .12), M['red'], 24); dot.rotation_euler = (math.radians(90), 0, 0); dot.parent = lid
+dot = cyl('logo_lid', .02, .002, (0, .0045, .12), M['red'], 24); dot.rotation_euler = (math.radians(90), 0, 0); dot.parent = lid
 
 # paper stack (Sulam) — falls in, sheet by sheet
 PAPERS = []
 for i in range(16):
     p = box('kertas%02d' % i, (.21, .297, .003), (0, 0, 0), M['paper'], bevel=0)
-    fx, fy, fz = .26 + random.uniform(-.012, .012), .02 + random.uniform(-.012, .012), TZ + .022 + i * .0042
+    fx, fy, fz = .2 + random.uniform(-.012, .012), .3 + random.uniform(-.012, .012), TZ + .022 + i * .0042
     rz = math.radians(random.uniform(-9, 9))
     st = T['kertas'] + i * 1.6
     key(p, 'location', [(1, (fx, fy, fz + .9)), (st, (fx, fy, fz + .9)), (st + 7, (fx, fy, fz))])
@@ -250,31 +252,38 @@ plant((-1.4, .6, 1.565), .05, .09, 140)
 
 # ---------------- characters (busts behind table, billboard to camera) ----------------
 cd = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cd); S.collection.objects.link(cam); S.camera = cam
-def bust(name, path, loc, h, show):
-    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; pb = nt.nodes['Principled BSDF']
-    t = nt.nodes.new('ShaderNodeTexImage'); t.image = bpy.data.images.load(path); t.interpolation = 'Cubic'
-    nt.links.new(t.outputs['Color'], pb.inputs['Base Color']); nt.links.new(t.outputs['Alpha'], pb.inputs['Alpha']); pb.inputs['Roughness'].default_value = .8
-    m.blend_method = 'HASHED'; m.shadow_method = 'HASHED'
-    w = h * t.image.size[0] / t.image.size[1]
-    me = bpy.data.meshes.new(name); me.from_pydata([(-w/2, 0, 0), (w/2, 0, 0), (w/2, 0, h), (-w/2, 0, h)], [], [(0, 1, 2, 3)])
-    me.uv_layers.new(); uv = me.uv_layers.active.data
-    for i, c in enumerate([(0, 0), (1, 0), (1, 1), (0, 1)]): uv[i].uv = c
-    o = bpy.data.objects.new(name, me); S.collection.objects.link(o); me.materials.append(m); o.location = loc
-    lt = o.constraints.new('LOCKED_TRACK'); lt.target = cam; lt.track_axis = 'TRACK_NEGATIVE_Y'; lt.lock_axis = 'LOCK_Z'
-    k0 = T['karakter'] + (0 if 'utas' in name else 6)
-    key(o, 'scale', [(1, (0, 0, 0)), (k0, (0, 0, 0)), (k0 + 8, (1.12, 1.12, 1.12)), (k0 + 13, (.96, .96, .96)), (k0 + 17, (1, 1, 1))])
-    a, b = show
-    key(o, 'hide_render', [(1, a), (T['senyum'] - 1, a), (T['senyum'], b)], interp='CONSTANT')
-    return o
-for nm, ex1, ex2, x in [('utas', 'fokus', 'senang', -.36), ('sulam', 'membaca', 'tertawa', .37)]:
-    bust(nm + '_1', A('bust-%s-%s.png' % (nm, ex1)), (x, .5, .5), 1.02, (False, True))
-    bust(nm + '_2', A('bust-%s-%s.png' % (nm, ex2)), (x, .5, .5), 1.02, (True, False))
-for ob in bpy.data.objects:
-    if ob.animation_data and ob.animation_data.action:
-        for fc in ob.animation_data.action.fcurves:
-            if fc.data_path == 'hide_render':
-                for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
-
+V = Vector
+def vis(objs, pairs):
+    for o in objs:
+        for fr, v in pairs:
+            o.hide_render = v; o.keyframe_insert('hide_render', frame=fr)
+        for fc in o.animation_data.action.fcurves:
+            for k in fc.keyframe_points: k.interpolation = 'CONSTANT'
+def char(who, pose, x, name, show):
+    before = set(bpy.data.objects)
+    root = chars3d.build(who, pose, (x, .8, 0), 0, name)
+    objs = [o for o in bpy.data.objects if o not in before and o.type != 'EMPTY']
+    vis(objs, [(1, show[0]), (T['senyum'] - 1, show[0]), (T['senyum'], show[1])])
+    k0 = T['karakter'] + (0 if who == 'utas' else 6)
+    key(root, 'scale', [(1, (.001,) * 3), (k0, (.001,) * 3), (k0 + 8, (1.08,) * 3), (k0 + 13, (.97,) * 3), (k0 + 17, (1, 1, 1))])
+    return root
+seat = dict(pelvis=V((0, -.02, .5)), foot_L=V((-.11, -.42, .04)), foot_R=V((.11, -.38, .04)), knee_L=V((0, -1, .6)), knee_R=V((0, -1, .6)))
+u1 = char('utas', dict(seat, lean=.22, expr='fokus', hand_L=V((-.08, -.42, .79)), hand_R=V((.08, -.42, .79)), elbow_L=V((-1, .4, -.5)), elbow_R=V((1, .4, -.5)),
+                       curl_L=.45, curl_R=.45, head_pitch=.28), -.34, 'utas_a', (False, True))
+u2 = char('utas', dict(seat, lean=-.04, expr='senang', hand_L=V((-.06, -.42, .79)), hand_R=V((.26, -.12, 1.3)), elbow_R=V((1, .2, -.3)), elbow_L=V((-1, .4, -.5)),
+                       grip_R=True, head_pitch=-.08, head_yaw=.15), -.34, 'utas_b', (True, False))
+s1 = char('sulam', dict(seat, lean=.15, expr='membaca', no_bag=True, hand_L=V((-.16, -.46, .8)), hand_R=V((.05, -.42, .86)), elbow_L=V((-1, .3, -.5)), elbow_R=V((1, .2, -.6)),
+                        head_pitch=.3, head_yaw=.12), .36, 'sulam_a', (False, True))
+s2 = char('sulam', dict(seat, lean=0, expr='tertawa', no_bag=True, hand_L=V((-.16, -.46, .8)), hand_R=V((.1, -.22, 1.0)), elbow_R=V((.6, 0, -1)), elbow_L=V((-1, .3, -.5)),
+                        curl_R=.7, head_pitch=-.1, head_yaw=-.15), .36, 'sulam_b', (True, False))
+# held sheet for Sulam (reading)
+held = box('kertas_dipegang', (.21, .003, .297), (.36 + .03, .8 - .43, .9), M['paper'], (math.radians(-55), 0, math.radians(-8)), bevel=0)
+vis([held], [(1, True), (T['karakter'] + 6, True), (T['karakter'] + 18, False), (T['senyum'], True)])
+# subtle life: Utas head bob while typing, Sulam head reads left->right
+hu = bpy.data.objects['utas_a_kepala']; hs = bpy.data.objects['sulam_a_kepala']
+for f in range(T['karakter'] + 18, T['senyum'], 12):
+    hu.rotation_euler[0] = .22 + .05 * math.sin(f * .7); hu.keyframe_insert('rotation_euler', index=0, frame=f)
+    hs.rotation_euler[2] = .12 + .12 * math.sin(f * .09); hs.keyframe_insert('rotation_euler', index=2, frame=f)
 # ---------------- lights ----------------
 def light(name, kind, loc, rot, col, pairs, size=None):
     L = bpy.data.lights.new(name, kind); L.color = col[:3]
@@ -284,7 +293,7 @@ def light(name, kind, loc, rot, col, pairs, size=None):
     return L
 light('softbox', 'AREA', (-1.6, -2.2, 2.6), (55, 0, -35), hexc('#FFF1DE'), [(1, 0)] + ramp('softbox', 0, 260) + [(T['sore'], 260), (T['sore'] + RAMP, 90)], size=2.2)
 light('lampu', 'POINT', (0, .1, 1.78), (0, 0, 0), hexc('#FFC877'), [(1, 0), (T['praktis'], 0), (T['praktis'] + 6, 55)], size=.05).shadow_soft_size = .05
-lt = light('layar_glow', 'AREA', (-.2, .02, TZ + .18), (-75, 0, -28 + 180), hexc('#CFE6F2'), [(1, 0), (T['praktis'], 0), (T['praktis'] + 6, 6)], size=.3)
+lt = light('layar_glow', 'AREA', (-.32, .27, TZ + .16), (-80, 0, -8), hexc('#CFE6F2'), [(1, 0), (T['praktis'], 0), (T['praktis'] + 6, 6)], size=.3)
 light('matahari', 'SUN', (0, 3, 3), (-62, 0, 165), hexc('#FFB067'), [(1, 0), (T['sore'], 0), (T['sore'] + RAMP, 4.5)]).angle = math.radians(3)
 wd = bpy.data.worlds.new('w'); S.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes['Background']
 bg.inputs['Color'].default_value = hexc('#1C2B2E')
@@ -296,7 +305,7 @@ tgt = bpy.data.objects.new('fokus', None); S.collection.objects.link(tgt); tgt.l
 tc_ = cam.constraints.new('TRACK_TO'); tc_.target = tgt; tc_.track_axis = 'TRACK_NEGATIVE_Z'; tc_.up_axis = 'UP_Y'
 cd.lens = 38; cd.dof.use_dof = True; cd.dof.focus_object = tgt
 key(cam, 'location', [(1, (1.35, -3.05, 1.6)), (400, (-.85, -3.0, 1.4)), (480, (-.45, -2.1, 1.25))])
-key(tgt, 'location', [(1, (0, .3, 1.25)), (400, (0, .25, 1.18)), (480, (0, .22, 1.1))])
+key(tgt, 'location', [(1, (0, .45, 1.2)), (400, (0, .45, 1.1)), (480, (0, .5, 1.02))])
 key(cd.dof, 'aperture_fstop', [(1, 64), (T['dof'], 64), (T['dof'] + RAMP, 1.1), (END, 1.1)])
 # ---------------- bump layer ----------------
 for sock, v in BUMPS: keyv(sock, [(1, 0), (T['bump'], 0), (T['bump'] + RAMP, v)])
