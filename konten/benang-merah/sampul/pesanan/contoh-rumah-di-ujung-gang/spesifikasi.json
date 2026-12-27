@@ -1,0 +1,21 @@
+{
+ "gaya": "klasik",
+ "ukuran": "A5",
+ "trim": [
+  148,
+  210
+ ],
+ "halaman": 136,
+ "kertas": "bookpaper",
+ "punggung_mm": 7.5,
+ "bleed_mm": 3,
+ "total_mm": [
+  309.5,
+  216
+ ],
+ "px": [
+  3095,
+  2160
+ ],
+ "blurb_px": 34
+}
