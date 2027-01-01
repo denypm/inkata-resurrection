@@ -1,0 +1,21 @@
+{
+ "gaya": "ilustrasi",
+ "ukuran": "14x20",
+ "trim": [
+  140,
+  200
+ ],
+ "halaman": 212,
+ "kertas": "bookpaper",
+ "punggung_mm": 11.5,
+ "bleed_mm": 3,
+ "total_mm": [
+  297.5,
+  206
+ ],
+ "px": [
+  2975,
+  2060
+ ],
+ "blurb_px": 34
+}

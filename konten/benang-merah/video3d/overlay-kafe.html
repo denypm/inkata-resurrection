@@ -1,0 +1,20 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}#c{width:1080px;height:1920px;position:relative;font-family:Jost}
+.lb{position:absolute;left:70px;bottom:150px;display:flex;align-items:center;gap:22px;background:rgba(246,241,231,.92);padding:18px 34px 18px 18px;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.n{width:74px;height:74px;background:#C8321E;color:#fff;font-weight:700;font-size:40px;display:flex;align-items:center;justify-content:center;border-radius:8px}
+.t{font-weight:600;font-size:44px;color:#2A1A14;letter-spacing:.5px}.t small{display:block;font-weight:400;font-size:26px;color:#6B5A4E;letter-spacing:0;margin-top:2px}
+.a{position:absolute;left:0;right:0;text-align:center}.s{font-family:'Instrument Serif'}
+.sh{text-shadow:0 3px 26px rgba(0,0,0,.55)}</style></head><body><div id="c"></div>
+<script>
+const L={
+l0:['0','bentuk dasar','balok-balok abu, belum ada apa-apa'],l1:['1','tekstur prosedural','kayu, tegel & bata dari kode'],
+l2:['2','lampu softbox','bayangan jadi lembut'],l3:['3','bump & kekasaran','permukaan terasa nyata'],
+l4:['4','Utas & Sulam datang','teman nugas kita'],l5:['5','setumpuk kertas','naskah yang menunggu'],
+l6:['6','lampu praktis','lampu gantung & layar laptop'],l7:['7','uap kopi volumetrik','hangatnya kelihatan'],
+l8:['8','cahaya sore','matahari lewat jendela'],l9:['9','depth of field','fokus bikin terasa mungil'],l10:['10','bloom + color grade','sentuhan akhir']};
+const k=location.hash.slice(1);const c=document.getElementById('c');
+if(L[k]){const [n,t,s]=L[k];c.innerHTML=`<div class="lb"><div class="n">${n}</div><div class="t">${t}<small>${s}</small></div></div>`}
+else if(k==='hook')c.innerHTML=`<div class="a s sh" style="top:200px;font-size:78px;line-height:1.05;color:#fff">Kafe ini dibangun dari kode,<br><i>selapis demi selapis.</i></div>`;
+else if(k==='judul')c.innerHTML=`<div class="a s sh" style="top:60px;font-size:104px;line-height:1;color:#fff">Nugas bareng<br><i style="color:#FFD08A">Utas & Sulam</i> ☕</div><div class="a sh" style="bottom:120px;font-weight:600;font-size:32px;letter-spacing:7px;color:#fff">@PENERBITBENANGMERAH</div>`;
+</script></body></html>

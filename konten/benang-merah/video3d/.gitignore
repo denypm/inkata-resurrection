@@ -1,0 +1,8 @@
+frames/
+preview/
+*.blend1
+render_all.log*
+frames-kafe/
+preview-kafe/
+frames-cerita/
+preview-cerita/

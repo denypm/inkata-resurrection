@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8">
+<!-- TEMPLATE SAMPUL PENERBIT BENANG MERAH
+     Dipanggil: sampul.html?data=<path data.json relatif ke file ini>[&gaya=klasik|ilustrasi|tipografi][&bagian=depan]
+     Skala 10 px = 1 mm. Render 1.2x (deviceScaleFactor) = ±305 dpi. -->
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Jost:wght@300;400;500;600;700&display=block" rel="stylesheet">
+<script src="../../feed/lib.js"></script><script src="../../feed/aset.js"></script><script src="../../feed/aset2.js"></script><script src="../../feed/aset3.js"></script>
+<style>html,body{margin:0;background:#888}#c{position:relative;overflow:hidden;font-family:Jost}svg{position:absolute;inset:0}.a{position:absolute}
+#guides div{position:absolute;pointer-events:none}</style></head><body>
+<div id="c"><svg id="s"></svg><div id="ov"></div><div id="guides"></div></div>
+<script>
+/* ---------- spesifikasi cetak ---------- */
+const UKURAN={A5:[148,210],'14x20':[140,200],'13x19':[130,190],B5:[176,250],A6:[105,148]};
+// tebal per LEMBAR (2 halaman), mm — angka aman umum; konfirmasi ke percetakan sebelum naik cetak
+const KERTAS={bookpaper:0.105,hvs70:0.095,hvs80:0.105,artpaper:0.09};
+const BLEED=3, SAFE=5, PX=10;
+const PALET={
+ merah:{bg:'#F3EEE4',bg2:['#EAE2D3','#F7F2EA'],aksen:'#C8321E',aksen2:'#A82814',tinta:'#1E1E1E',lembut:'#444'},
+ teal:{bg:'#1E4640',bg2:['#183B37','#24534B'],aksen:'#D9A441',aksen2:'#C9922F',tinta:'#F7F2EA',lembut:'#CFE0D8'},
+ sage:{bg:'#DDE3D3',bg2:['#D2DAC6','#E6EADF'],aksen:'#6F8064',aksen2:'#5F7A58',tinta:'#22301F',lembut:'#45503F'},
+ senja:{bg:'#F6D9B8',bg2:['#F3C99B','#F9E6CF'],aksen:'#C8321E',aksen2:'#9E3A22',tinta:'#3B1F14',lembut:'#6B4232'},
+ malam:{bg:'#152A3A',bg2:['#10212E','#1C3546'],aksen:'#F7C65A',aksen2:'#E4B356',tinta:'#F7F2EA',lembut:'#BFD0DC'},
+};
+const Q=new URLSearchParams(location.search);
+window.ready=false;
+(async()=>{
+const D=await (await fetch(Q.get('data'))).json();
+const gaya=Q.get('gaya')||D.gaya||'klasik', bagian=Q.get('bagian')||'lengkap';
+const [TW,TH]=UKURAN[D.ukuran||'A5'];
+const lembar=Math.ceil((D.halaman||100)/2);
+const SPINE=Math.max(2,Math.round((lembar*(KERTAS[D.kertas||'bookpaper'])+0.5)*2)/2);  // dibulatkan 0,5 mm
+const W=(2*TW+SPINE+2*BLEED)*PX, H=(TH+2*BLEED)*PX;
+const BX=BLEED*PX, SX=(BLEED+TW)*PX, FX=(BLEED+TW+SPINE)*PX, FW=TW*PX, SW=SPINE*PX;   // belakang / punggung / depan
+window.SPEC={ukuran:D.ukuran||'A5',trim:[TW,TH],halaman:D.halaman,kertas:D.kertas||'bookpaper',punggung_mm:SPINE,bleed_mm:BLEED,total_mm:[2*TW+SPINE+2*BLEED,TH+2*BLEED],px:[W,H]};
+const C=PALET[D.palet||'merah'];
+const c=document.getElementById('c');c.style.width=W+'px';c.style.height=H+'px';
+const s=document.getElementById('s');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('width',W);s.setAttribute('height',H);
+s.innerHTML=DEFS+`<g id="bg" filter="url(#rough)"></g><g id="art" filter="url(#wob)"></g><rect width="${W}" height="${H}" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".26"/><rect width="${W}" height="${H}" filter="url(#speck)" opacity=".13"/>`;
+const BG=document.getElementById('bg'),ART=document.getElementById('art'),OVL=document.getElementById('ov');
+const add=h=>OVL.insertAdjacentHTML('beforeend',h);
+const ALL=[].concat(ALAM,RUANG,BENDA,HEWAN,BUMI2,LANGIT2,BENDA2,HEWAN2,BANGUN,KENDARAAN,MAKAN);
+const asetFn=n=>{const a=ALL.find(x=>x[0]===n);if(!a)console.warn('aset tidak ada:',n);return a&&a[1]};
+const put=(n,x,y,k,r=0)=>{const fn=typeof n==='function'?n:asetFn(n);if(!fn)return;const g=el('g',{transform:`translate(${x} ${y}) rotate(${r}) scale(${k})`},ART);const kp=P;P=g;seed=Math.round(x*3+y);fn();P=kp};
+const rect=(x,y,w,h,base,tones,n=200,ang=0)=>{P=BG;paint(`M${x} ${y}h${w}v${h}h${-w}Z`,base,tones,n,[14,40],[80,220],ang);P=ART};
+const esc=t=>(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const IL=(D.ilustrasi&&D.ilustrasi.length?D.ilustrasi:['gulungan benang','buku terbuka','daun gugur']);
+seed=7;
+/* latar dasar seluruh kertas */
+rect(-30,-30,W+60,H+60,C.bg,C.bg2,Math.round(W*H/9000),0.05);
+const fs=(t,max)=>{const n=(t||'').length;return Math.min(max,Math.max(max*0.42,max*Math.sqrt(9/Math.max(n,9))))};
+const L=FX+SAFE*PX+70, R=FX+FW-SAFE*PX-70, IW=R-L;   // area aman teks depan
+/* ================= DEPAN ================= */
+const brand=(x,y,col,sz=40)=>`<div class="a" style="left:${x}px;top:${y}px;display:flex;align-items:center;gap:${sz/2}px"><div style="width:${sz}px;height:${sz}px;background:${C.aksen}"></div><div style="font:400 ${sz}px/1 'Instrument Serif';color:${col}">Penerbit <i>Benang Merah</i></div></div>`;
+if(gaya==='klasik'){
+  const ts=fs(D.judul,330);
+  add(`<div class="a" style="left:${L}px;top:${(SAFE+12)*PX}px;font-weight:600;font-size:34px;letter-spacing:10px;color:${C.tinta}">${esc(D.genre).toUpperCase()}</div>
+  <div class="a fit" data-max="${ts}" style="left:${L-8}px;top:${(SAFE+18)*PX}px;width:${IW}px;font:400 ${ts}px/0.92 'Instrument Serif';letter-spacing:-.02em;color:${C.tinta}">${esc(D.judul)}<span style="color:${C.aksen}">.</span></div>
+  <div class="a sub" style="left:${L}px;width:${IW*0.8}px;font:400 italic 52px/1.15 'Instrument Serif';color:${C.lembut}">${esc(D.subjudul)}</div>
+  <div class="a" style="left:${L}px;top:${H-BX-(SAFE+28)*PX}px;font:500 44px Jost;letter-spacing:4px;color:${C.tinta}">${esc(D.penulis)}</div>`);
+  add(brand(L,H-BX-(SAFE+14)*PX,C.tinta));
+  // ilustrasi utama + benang
+  const cx=FX+FW*0.52, cy=H*0.6;
+  ln(`M${FX+FW*0.15} ${H*0.42}C${FX+FW*0.9} ${H*0.38} ${FX+FW*0.2} ${H*0.7} ${cx} ${cy}S${FX+FW*0.95} ${H*0.85} ${FX+FW*0.7} ${H*0.95}`,C.aksen,7);
+  put(IL[0],cx,cy,FW/380);
+  if(IL[1])put(IL[1],FX+FW*0.84,H*0.83,FW/950,-8);
+  if(IL[2])put(IL[2],FX+FW*0.86,H*0.4,FW/1050,12);
+  star(FX+FW*0.85,H*0.73,14,C.aksen2);star(FX+FW*0.25,H*0.55,10,C.aksen2);
+}
+if(gaya==='ilustrasi'){
+  // panel ilustrasi penuh di 2/3 atas, label judul di bawah
+  const PH=H*0.64;
+  rect(FX-10,-30,FW+BX+40,PH+30,C.aksen,[C.aksen2,C.aksen],400,1.57);
+  put(IL[0],FX+FW*0.5,PH*0.55,FW/330);
+  (IL.slice(1)).forEach((n,i)=>put(n,FX+FW*([0.16,0.85,0.15,0.86][i%4]),PH*([0.16,0.16,0.86,0.86][i%4]),FW/1100,i%2?14:-10));
+  [[.12,.1],[.9,.14],[.3,.88],[.75,.9]].forEach(([a,b])=>star(FX+FW*a,PH*b,12,'#F7F2EA'));
+  ln(`M${FX-20} ${PH+6}C${FX+FW*0.3} ${PH-26} ${FX+FW*0.7} ${PH+30} ${FX+FW+BX+20} ${PH-4}`,'#F7F2EA',6);
+  const ts=fs(D.judul,230);
+  add(`<div class="a fit" data-max="${ts}" style="left:${L-6}px;top:${PH+40}px;width:${IW}px;font:400 ${ts}px/0.95 'Instrument Serif';color:${C.tinta}">${esc(D.judul)}</div>
+  <div class="a sub" style="left:${L}px;width:${IW}px;font:400 italic 46px/1.2 'Instrument Serif';color:${C.lembut}">${esc(D.subjudul)}</div>
+  <div class="a" style="left:${L}px;top:${H-BX-(SAFE+22)*PX}px;font:600 30px Jost;letter-spacing:8px;color:${C.aksen}">${esc(D.genre).toUpperCase()}</div>
+  <div class="a" style="right:${W-R}px;top:${H-BX-(SAFE+22)*PX}px;font:500 40px Jost;letter-spacing:3px;color:${C.tinta};text-align:right">${esc(D.penulis)}</div>`);
+  add(brand(L,H-BX-(SAFE+11)*PX,C.tinta,34));
+}
+if(gaya==='tipografi'){
+  rect(FX-10,-30,FW+BX+40,H*0.7+30,C.aksen,[C.aksen2,C.aksen],420,0);
+  for(let i=0;i<9;i++)ln(`M${FX-20} ${H*0.7-40-i*46}C${FX+FW*0.3} ${H*0.7-60-i*46} ${FX+FW*0.6} ${H*0.7-20-i*46} ${FX+FW+BX+20} ${H*0.7-44-i*46}`,'#F7F2EA',2.2,{opacity:.22});
+  const ts=fs(D.judul,380);
+  add(`<div class="a" style="left:${L}px;top:${(SAFE+12)*PX}px;font-weight:600;font-size:32px;letter-spacing:10px;color:#F7F2EA;opacity:.9">${esc(D.genre).toUpperCase()}</div>
+  <div class="a fit" data-max="${ts}" data-bawah="${H*0.7-80}" style="left:${L-10}px;top:${(SAFE+20)*PX}px;width:${IW}px;font:400 ${ts}px/0.88 'Instrument Serif';letter-spacing:-.025em;color:#F7F2EA">${esc(D.judul)}</div>
+  <div class="a" style="left:${L}px;top:${H*0.7+60}px;width:${IW*0.85}px;font:400 italic 50px/1.2 'Instrument Serif';color:${C.lembut}">${esc(D.subjudul)}</div>
+  <div class="a" style="left:${L}px;top:${H-BX-(SAFE+28)*PX}px;font:500 44px Jost;letter-spacing:4px;color:${C.tinta}">${esc(D.penulis)}</div>`);
+  add(brand(L,H-BX-(SAFE+14)*PX,C.tinta));
+  put(IL[0],R-FW*0.1,H*0.8,FW/900,10);
+}
+/* ================= PUNGGUNG ================= */
+rect(SX-2,-30,SW+4,H+60,gaya==='klasik'?C.aksen:C.aksen,[C.aksen2],60,1.57);
+if(SPINE>=5){
+  const fz=Math.min(34,SW*0.5);
+  add(`<div class="a" style="left:${SX}px;top:${BX+SAFE*PX}px;width:${SW}px;height:${H-2*(BX+SAFE*PX)}px;display:flex;align-items:center;justify-content:center">
+  <div style="transform:rotate(90deg);white-space:nowrap;color:#F7F2EA;font:500 ${fz}px Jost;letter-spacing:${fz/4}px">${esc(D.judul).toUpperCase()} · ${esc(D.penulis).toUpperCase()}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;BENANG MERAH</div></div>`);
+}
+/* ================= BELAKANG ================= */
+const BL=BX+SAFE*PX+70, BW=TW*PX-2*(SAFE*PX+70);
+if(D.kutipan)add(`<div class="a" id="kutip" style="left:${BL}px;top:${BX+(SAFE+12)*PX}px;width:${BW}px;font:400 italic 60px/1.3 'Instrument Serif';color:${C.tinta}">“${esc(D.kutipan)}”</div>`);
+add(`<div class="a" id="blurb" style="left:${BL}px;top:${BX+(SAFE+(D.kutipan?62:14))*PX}px;width:${BW}px;font:300 34px/1.65 Jost;color:${C.tinta};opacity:.92">${esc(D.sinopsis).replace(/\n/g,'<br>')}
+${D.tentang_penulis?`<div style="margin-top:46px;font-weight:600;font-size:24px;letter-spacing:6px;color:${C.aksen}">TENTANG PENULIS</div><div style="margin-top:10px;font-size:30px;line-height:1.6">${esc(D.tentang_penulis)}</div>`:''}</div>`);
+add(`<div class="a" style="left:${BL}px;top:${H-BX-(SAFE+30)*PX}px;font:300 28px Jost;color:${C.lembut}">${esc(D.genre)} · ${(TW/10).toLocaleString('id')} × ${(TH/10).toLocaleString('id')} cm · ${D.halaman} hlm</div>`);
+add(`<img class="a" src="../../logo/logo-transparan.png" style="left:${BL-12}px;top:${H-BX-(SAFE+24)*PX}px;width:230px">`);
+if(D.isbn){ // hanya bila penulis/penerbit SUDAH memegang nomor ISBN resmi — tidak pernah dijanjikan
+  add(`<div class="a" style="left:${BX+TW*PX-SAFE*PX-70-420}px;top:${H-BX-(SAFE+26)*PX}px;width:420px;height:220px;background:#fff;display:flex;align-items:flex-end;justify-content:center;font:400 26px Jost;color:#000;padding-bottom:10px;box-sizing:border-box">ISBN ${esc(D.isbn)}<br>(barcode dari percetakan)</div>`);
+}
+if(IL[1]&&gaya!=='tipografi')put(IL[1],BX+TW*PX*0.8,H-BX-(SAFE+20)*PX,TW*PX/1300,-6);
+/* ---------- fit judul: perkecil sampai ≤3 baris & tidak meluber ---------- */
+await document.fonts.ready;
+document.querySelectorAll('.fit').forEach(e=>{let z=+e.dataset.max;const lh=parseFloat(getComputedStyle(e).lineHeight)/z;
+  while(z>60&&(e.scrollWidth>e.clientWidth+2||e.offsetHeight>z*lh*3.05)){z-=6;e.style.fontSize=z+'px'}
+  if(e.dataset.bawah)e.style.top=(+e.dataset.bawah-e.offsetHeight)+'px';
+  const sub=e.parentNode.querySelector('.sub');if(sub&&!sub.style.top)sub.style.top=(e.offsetTop+e.offsetHeight+36)+'px'});
+const bl=document.getElementById('blurb');const kt=document.getElementById('kutip');if(kt)bl.style.top=(kt.offsetTop+kt.offsetHeight+70)+'px';let bz=34;while(bz>22&&bl.offsetTop+bl.offsetHeight>H-BX-(SAFE+34)*PX){bz-=1;bl.style.fontSize=bz+'px'}
+window.SPEC.blurb_px=bz;
+/* ---------- panduan (hanya mode ?panduan=1) ---------- */
+if(Q.get('panduan')){const g=document.getElementById('guides');const box=(x,y,w,h,col)=>g.insertAdjacentHTML('beforeend',`<div style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;border:3px dashed ${col}"></div>`);
+  box(BX,BX,W-2*BX,H-2*BX,'#00A');box(SX,BX,SW,H-2*BX,'#0A0');box(BX+SAFE*PX,BX+SAFE*PX,TW*PX-2*SAFE*PX,H-2*BX-2*SAFE*PX,'#A0A');box(FX+SAFE*PX,BX+SAFE*PX,FW-2*SAFE*PX,H-2*BX-2*SAFE*PX,'#A0A')}
+if(bagian==='depan'){c.style.marginLeft=(-FX+BX*0)+'px';document.body.style.width=(FW+BX)+'px';document.body.style.overflow='hidden'}
+window.ready=true;
+})();
+</script></body></html>

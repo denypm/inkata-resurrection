@@ -1,0 +1,105 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Gochi+Hand&family=Jost:wght@300;400;500;600;700&display=block" rel="stylesheet">
+<script src="../feed/lib.js"></script><script src="../feed/fullbody.js"></script><script src="../feed/pam.js"></script>
+<style>html,body{margin:0}#post{width:1080px;height:1920px;position:relative;overflow:hidden;background:#F6F1E7;color:#1E1E1E;font-family:Jost}
+svg{position:absolute;inset:0}.x{position:absolute;opacity:0;will-change:transform}
+.gh{font-family:'Gochi Hand'}.is{font-family:'Instrument Serif'}
+.big{left:70px;right:70px;text-align:center;font-family:'Gochi Hand';font-size:92px;line-height:1.02}
+.ttl{left:0;right:0;text-align:center;font-weight:600;font-size:64px;letter-spacing:9px}
+.card{left:110px;width:860px;height:236px;border:2px solid #1E1E1E;background:#F6F1E7;box-sizing:border-box;padding:30px 40px;display:flex;justify-content:space-between;align-items:center}
+.card h3{margin:0;font:400 78px/1 'Instrument Serif'}.card .tg{font-weight:500;font-size:26px;color:#555;margin-top:10px}
+.card .pr{font-weight:700;font-size:64px;letter-spacing:-2px;white-space:nowrap}.card .pr small{font-size:28px;font-weight:600;margin-right:6px}
+.card.hot{background:#1E1E1E;color:#F6F1E7}.card.hot .tg{color:#C9BFAE}
+.badge{position:absolute;top:-22px;right:30px;background:#C8321E;color:#fff;font-weight:600;font-size:20px;letter-spacing:4px;padding:9px 16px}
+.row{left:110px;width:860px;display:flex;align-items:baseline;gap:16px;font-size:40px;padding:14px 0;border-bottom:2px solid #DDD3C2}
+.row .nm{font-weight:500}.row .dot{flex:1;border-bottom:3px dotted #A9A08F;transform:translateY(-10px)}.row .pc{font-weight:700;white-space:nowrap}.row .pc small{font-weight:400;font-size:26px;color:#555}
+.bub{background:#fff;border:3px solid #1E1E1E;border-radius:36px;padding:18px 30px;font-family:'Gochi Hand';font-size:46px;line-height:1.05;white-space:nowrap}
+.red{color:#C8321E}
+</style></head><body><div id="post"><svg id="s" viewBox="0 0 1080 1920" width="1080" height="1920"></svg><div id="ov"></div></div>
+<script>
+const LEN=15;const cl=x=>Math.max(0,Math.min(1,x));
+const eo=x=>1-Math.pow(1-cl(x),3);                       // ease out
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // overshoot pop
+const win=(t,a,b,f=.3)=>cl(Math.min((t-a)/f,(b-t)/f));   // fade window
+
+const SV=document.getElementById('s');
+SV.innerHTML=DEFS+`<g id="deco"></g><g id="chars"></g>
+<rect width="1080" height="1920" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".22"/>`;
+P=document.getElementById('deco');
+const thread=el('path',{d:'M-40 370C200 320 380 400 560 360S900 320 1120 372',stroke:'#C8321E','stroke-width':6,fill:'none','stroke-linecap':'round'});
+const thread2=el('path',{d:'M-40 1830C220 1790 420 1870 640 1820S960 1790 1120 1830',stroke:'#C8321E','stroke-width':6,fill:'none','stroke-linecap':'round'});
+[thread,thread2].forEach(p=>{const n=p.getTotalLength();p.dataset.n=n;p.setAttribute('stroke-dasharray',n)});
+const sq=el('rect',{x:930,y:120,width:56,height:56,fill:'#C8321E'});const sq2=el('rect',{x:94,y:1780,width:40,height:40,fill:'#8A9A7E'});
+// stars
+const stars=[[150,600],[930,700],[880,1180],[180,1300]].map(([x,y])=>{const g=el('g',{transform:`translate(${x} ${y})`});el('path',{d:'M0 -26L7 -7 26 0 7 7 0 26 -7 7 -26 0 -7 -7Z',fill:'#F2C14E'},g);return g});
+
+// characters: drawn once, animated by transform
+const CH={};
+const mk=(id,fn,e)=>{const o=el('g',{opacity:0},document.getElementById('chars'));const i=el('g',{transform:'translate(-170 -250)',filter:'url(#wob)'},o);seed=9;fn(i,e);CH[id]=o};
+mk('utasB',utas2,'bingung');mk('utasI',utas2,'ide');mk('utasS',utas2,'senang');
+mk('sulW',sulam,'mengedip');mk('sulT',sulam,'tenang');mk('pamS',pam,'semangat');mk('pamH',pam,'senang');
+const put=(id,x,y,k,r=0,o=1)=>{const g=CH[id];g.setAttribute('transform',`translate(${x} ${y}) rotate(${r}) scale(${k})`);g.setAttribute('opacity',o)};
+
+// html layers
+const ov=document.getElementById('ov');const HX=(id,cls,style,html)=>ov.insertAdjacentHTML('beforeend',`<div id="${id}" class="x ${cls}" style="${style}">${html}</div>`);
+HX('t1','big','top:520px','Naskahmu masih<br>tersimpan di <span class="red">laptop?</span>');
+HX('t2','big','top:520px','Saatnya jadi<br><span class="red">buku sungguhan!</span>');
+HX('p0','ttl','top:190px','PAKET TERBIT');
+const PK=[['Pemula','maks. 100 hlm · 1 eks + PDF','350rb',''],['Penulis','maks. 150 hlm · 3 eks','750rb','hot'],['Pujangga','maks. 200 hlm · 5 eks','1,25jt','']];
+PK.forEach(([n,d,p,h],i)=>HX('pk'+i,'card '+h,`top:${410+i*270}px`,`${h?'<div class="badge">REKOMENDASI</div>':''}<div><h3>${n}<span class="red">.</span></h3><div class="tg">${d}</div></div><div class="pr"><small>Rp</small>${p}</div>`));
+HX('b1','bub','left:150px;top:1300px','Penulis paling<br>seimbang! 😉');
+HX('s0','ttl','top:190px','LAYANAN SATUAN');
+HX('s0b','gh','left:0;right:0;top:280px;text-align:center;font-size:48px;color:#555','tak perlu paket lengkap');
+const RW=[['Proofread','Rp 500','/hlm'],['Editing','Rp 1.000','/hlm'],['Layout isi','Rp 1.500','/hlm'],['Sampul','mulai Rp 50rb',''],['Cetak satuan','mulai Rp 50rb','/eks']];
+RW.forEach(([n,p,u],i)=>HX('rw'+i,'row',`top:${420+i*104}px`,`<span class="nm">${n}</span><span class="dot"></span><span class="pc">${p}${u?` <small>${u}</small>`:''}</span>`));
+HX('b2','bub','left:120px;top:1290px','Ambil yang<br>kamu butuhkan.');
+HX('m0','ttl','top:240px','PROMO PEMBUKA');
+HX('m1','','left:240px;top:400px;width:600px;height:600px;border-radius:50%;background:#C8321E;color:#F6F1E7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:10px double #F6F1E7;box-shadow:0 0 0 6px #C8321E',
+ '<div style="font-weight:700;font-size:110px;letter-spacing:6px;line-height:1">BONUS</div><div style="font-family:Gochi Hand;font-size:52px;line-height:1.05;margin-top:16px">1 eksemplar<br>atau upgrade sampul</div>');
+HX('m2','gh','left:0;right:0;top:1060px;text-align:center;font-size:64px','untuk <span class="red">10 penulis pertama!</span>');
+HX('e0','','left:290px;top:170px;width:500px','<img src="../logo/logo-transparan.png" style="width:500px">');
+HX('e1','','left:0;right:0;top:1340px;text-align:center','<div style="font-weight:500;font-size:40px;color:#555;letter-spacing:2px">Chat Kak Deny</div><div style="font-weight:700;font-size:84px;letter-spacing:1px;margin-top:6px">WA 0857-9573-2319</div><div style="font-family:Instrument Serif;font-style:italic;font-size:56px;color:#C8321E;margin-top:14px">terbitkan bukumu, seutas demi seutas.</div><div style="font-weight:600;font-size:30px;letter-spacing:5px;margin-top:40px">@PENERBITBENANGMERAH</div>');
+const X=id=>document.getElementById(id);
+const show=(id,o,dy=0,sc=1,r=0)=>{const e=X(id);e.style.opacity=o;e.style.transform=`translateY(${dy}px) scale(${sc}) rotate(${r}deg)`};
+
+window.render=function(t){
+ // decoration
+ const dr=(p,a,b)=>p.setAttribute('stroke-dashoffset',p.dataset.n*(1-eo((t-a)/(b-a))));
+ dr(thread,.1,1.4);dr(thread2,13.0,14.2);
+ thread.setAttribute('opacity',win(t,-1,12.8,.4));thread2.setAttribute('opacity',win(t,12.9,99));
+ sq.setAttribute('transform',`rotate(${t*12} 958 148)`);
+ stars.forEach((g,i)=>{const [x,y]=g.getAttribute('transform').match(/-?[\d.]+/g).map(Number);g.setAttribute('transform',`translate(${x} ${y}) rotate(${t*40+i*30}) scale(${.8+.25*Math.sin(t*4+i)})`)});
+ Object.keys(CH).forEach(k=>CH[k].setAttribute('opacity',0));
+ const bob=(f=1,ph=0)=>Math.sin(t*Math.PI*2*f+ph)*12;
+
+ // S1 hook 0-3
+ show('t1',win(t,.25,1.8,.25),(1-eo((t-.25)/.4))*40);
+ show('t2',win(t,1.85,2.95,.2),0,back((t-1.85)/.35));
+ if(t<3.1){const k=1.55*back((t-.05)/.5),o=win(t,0,3.0,.15);
+  if(t<1.85)put('utasB',540,1260+bob(1.2),k,Math.sin(t*6)*4,o);
+  else put('utasI',540,1240-Math.abs(Math.sin((t-1.85)*6))*40,1.55,0,o);}
+
+ // S2 paket 3-7.5
+ const a2=win(t,3,7.5,.3);show('p0',a2,(1-eo((t-3)/.4))*-30);
+ PK.forEach((_,i)=>{const st=3.25+i*.3;const pulse=i==1&&t>5.4?1+.035*Math.sin((t-5.4)*9)*Math.exp(-(t-5.4)*.8):1;show('pk'+i,a2*cl((t-st)/.2),(1-eo((t-st)/.45))*260,pulse)});
+ show('b1',win(t,5.4,7.4,.2),0,back((t-5.4)/.3));
+ if(t>3.4&&t<7.6)put('sulW',820,1560+260*(1-eo((t-3.6)/.5))+bob(.9)*.8,1.05,Math.sin(t*3)*3,a2);
+
+ // S3 satuan 7.5-11
+ const a3=win(t,7.5,11,.3);show('s0',a3,(1-eo((t-7.5)/.4))*-30);show('s0b',a3*cl((t-7.8)/.3));
+ RW.forEach((_,i)=>{const st=7.9+i*.32;show('rw'+i,a3*cl((t-st)/.2),0,1,0);X('rw'+i).style.transform=`translateX(${(1-eo((t-st)/.4))*-140}px)`});
+ show('b2',win(t,9.3,10.9,.2),0,back((t-9.3)/.3));
+ if(t>7.6&&t<11.1)put('pamS',820,1560+260*(1-eo((t-7.8)/.5))+bob(1.1)*.8,1.05,Math.sin(t*2.5)*3,a3);
+
+ // S4 promo 11-13
+ const a4=win(t,11,13,.25);show('m0',a4,(1-eo((t-11)/.4))*-30);
+ show('m1',a4*cl((t-11.15)/.15),0,back((t-11.15)/.45),-12*(1-eo((t-11.15)/.6))+Math.sin(t*3)*2);
+ show('m2',a4*cl((t-11.6)/.25),(1-eo((t-11.6)/.4))*40);
+ if(t>11&&t<13.1)put('utasS',540,1480-Math.abs(Math.sin((t-11)*5.5))*70,1.2,0,a4);
+
+ // S5 CTA 13-15
+ const a5=cl((t-13)/.3);show('e0',a5,0,back((t-13)/.45));show('e1',a5*cl((t-13.5)/.3),(1-eo((t-13.5)/.4))*40);
+ if(t>13){[['utasS',250,0],['sulT',540,.6],['pamH',830,1.2]].forEach(([id,x,ph],i)=>{const st=13.15+i*.15;put(id,x,1000+bob(1.3,ph)*.7,.78*back((t-st)/.4),0,cl((t-st)/.15))});}
+};
+render(0);
+</script></body></html>

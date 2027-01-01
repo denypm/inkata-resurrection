@@ -1,0 +1,113 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;700;800&display=block" rel="stylesheet">
+<script src="lib.js"></script><script src="fullbody.js"></script><script src="aset.js"></script><script src="aset2.js"></script><script src="aset3.js"></script>
+<style>html,body{margin:0}#post{position:relative;width:1080px;height:1350px;overflow:hidden;background:#F3EEE4;color:#2A1A14}svg{position:absolute;inset:0}#ov>*{position:absolute}
+.n{font:400 26px/1 'Gochi Hand';text-align:center;width:300px}.no{font:700 12px Inter;letter-spacing:3px;color:#C8321E;text-align:center;width:300px}
+.t{left:60px;top:84px;font:400 92px/0.95 'Instrument Serif';letter-spacing:-3px}.t i,.T i{color:#C8321E}
+.bab{left:64px;top:56px;font:800 15px Inter;letter-spacing:5px;color:#C8321E}.st{font:700 15px Inter;letter-spacing:4px}
+.bub{font:400 25px/1.15 'Gochi Hand';background:#FBF7EE;border:2.5px solid #3B2A20;border-radius:26px;padding:14px 20px;width:230px}
+.bub:after{content:'';position:absolute;right:-16px;top:34px;border:9px solid transparent;border-left:16px solid #3B2A20}
+.foot{left:0;right:0;bottom:34px;text-align:center;font:700 13px Inter;letter-spacing:3px}
+.p{font:400 31px/1.42 'Instrument Serif'}.sec{font:400 italic 44px 'Instrument Serif';color:#C8321E}</style></head><body>
+<div id="post"><svg id="s" viewBox="0 0 1080 1350" width="1080" height="1350"></svg><div id="ov"></div></div>
+<script>
+const s=document.getElementById('s');
+s.innerHTML=DEFS+`<g id="bg" filter="url(#rough)"></g><g id="art"></g><rect width="1080" height="1350" filter="url(#paper)" style="mix-blend-mode:multiply" opacity=".3"/><rect width="1080" height="1350" filter="url(#speck)" opacity=".18"/>`;
+seed=4;P=document.getElementById('bg');paint('M-30 -30H1110V1380H-30Z','#F3EEE4',['#EAE2D3','#F7F2EA'],160,[10,30],[60,160],0.05);
+const ART=document.getElementById('art');const ovl=document.getElementById('ov');const add=h=>ovl.insertAdjacentHTML('beforeend',h);
+const W=el('g',{filter:'url(#wob)'},ART);
+/* ---------- helpers ---------- */
+let NUM=0;
+function item(fn,label,cx,cy,sc,ly,no){seed=11+Math.round(cx+cy);const g=el('g',{transform:`translate(${cx} ${cy}) scale(${sc})`},W);P=g;
+  el('ellipse',{cx:0,cy:118,rx:100,ry:9,fill:'#2A1A14',opacity:.07,filter:'url(#blur)'});fn();P=W;
+  add(`<div class="n" style="left:${cx-150}px;top:${ly}px">${label}</div><div class="no" style="left:${cx-150}px;top:${ly+32}px">NO. ${String(no).padStart(3,'0')}</div>`)}
+function head(fn,e,x,y,sc){const g=el('g',{transform:`translate(${x} ${y}) scale(${sc})`,filter:'url(#wob)'},ART);seed=9;fn(g,e);return g}
+function headerChap(n,title,say){add(`<div class="bab">BAB ${String(n).padStart(2,'0')}</div><div class="t">${title}</div>`);
+  P=ART;ln('M64 200C240 190 420 210 600 196S820 190 880 200',K.red,2.6);
+  head(utas2,'senang',900,40,.4);add(`<div class="bub" style="left:620px;top:52px">${say}</div>`)}
+function footer(pg){add(`<div class="foot">ENSIKLOPEDIA BENANG MERAH · ${pg}</div>`)}
+function recolor(G,map){G.querySelectorAll('*').forEach(e=>{for(const a of ['fill','stroke']){const v=(e.getAttribute(a)||'').toUpperCase();if(map[v])e.setAttribute(a,map[v])}})}
+function fam(base,list,nb){const h=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const b=h(base),n=h(nb);const o={};
+  for(const c of list){const v=h(c);o[c.toUpperCase()]='#'+v.map((x,i)=>Math.max(0,Math.min(255,Math.round(n[i]*(x+8)/(b[i]+8))))).map(x=>x.toString(16).padStart(2,'0')).join('')}return o}
+const COAT=['#1E4640','#24534B','#183B37','#2A5C52','#0F2826'],SCARF=['#D9A441','#C9922F','#E4B356'],SWT=['#8A9A7E','#7D8E72','#99A88C','#6F8064'],TRS=['#A9C6CC','#9AB8BE','#B8D2D6','#C6DDE0'];
+/* ---------- content ---------- */
+const pick=(arr,names)=>arr.filter(a=>names.includes(a[0]));const omit=(arr,names)=>arr.filter(a=>!names.includes(a[0]));
+const CH=[
+ {t:'Raut <i>Wajah.</i>',say:'Ini ekspresi kami berdua!',kind:'faces',n:12},
+ {t:'Gaya <i>Pakaian.</i>',say:'Lemari baju kami, dong.',kind:'outfit',n:8},
+ {t:'Aksesoris <i>Karakter.</i>',say:'Barang yang selalu kami bawa.',kind:'acc',n:12},
+ {t:'Bumi &amp; <i>Alam.</i>',say:'Yuk jalan-jalan keluar!',items:[...omit(ALAM,['awan','matahari']),...BUMI2]},
+ {t:'Langit &amp; <i>Cuaca.</i>',say:'Coba lihat ke atas…',items:[...pick(ALAM,['matahari','awan']),...LANGIT2]},
+ {t:'Ruangan &amp; <i>Kantor.</i>',say:'Selamat datang di redaksi!',items:RUANG},
+ {t:'Benda-<i>benda.</i>',say:'Barang kecil, cerita besar.',items:[...BENDA,...BENDA2]},
+ {t:'Teman <i>Hewan.</i>',say:'Kenalan sama teman-temanku!',items:[...HEWAN,...HEWAN2]},
+ {t:'Bangunan &amp; <i>Kota.</i>',say:'Tempat cerita bertemu.',items:BANGUN},
+ {t:'<i>Kendaraan.</i>',say:'Naik apa kita hari ini?',items:KENDARAAN},
+ {t:'Makan &amp; <i>Minum.</i>',say:'Menulis butuh camilan!',items:MAKAN},
+ {t:'Latar &amp; <i>Pola.</i>',say:'Alas untuk setiap cerita.',items:[...LATAR,...POLA]},
+ {t:'Elemen <i>Poster.</i>',say:'Biar postingan makin rapi!',items:POSTER}];
+/* split pages */
+const PAGES=[{k:'cover'},{k:'intro'},{k:'palet'},{k:'toc'}];let no=1;
+CH.forEach((c,i)=>{c.no=i+1;c.page=PAGES.length+1;
+  if(c.kind=='faces'){PAGES.push({k:'faces',c,no});no+=12}
+  else if(c.kind=='outfit'){PAGES.push({k:'outfit',c,who:'utas',no});no+=4;PAGES.push({k:'outfit',c,who:'sulam',no});no+=4}
+  else if(c.kind=='acc'){PAGES.push({k:'acc',c,no});no+=12}
+  else{const L=c.items,np=Math.ceil(L.length/12),per=Math.ceil(L.length/np);for(let p=0;p<np;p++){const sl=L.slice(p*per,(p+1)*per);PAGES.push({k:'grid',c,items:sl,no,part:np>1?p+1:0});no+=sl.length}}});
+PAGES.push({k:'end'});const TOTAL=no-1;window.NP=PAGES.length;
+/* ---------- renderers ---------- */
+const RD={
+ grid(pg){const c=pg.c;headerChap(c.no,c.t+(pg.part>1?' <span style="font-size:40px;color:#9A8A72">(lanjutan)</span>':''),c.say);
+   const L=pg.items,rows=Math.ceil(L.length/3),top=250,H=1000,rh=H/Math.max(rows,3),sc=rows>3?.7:.86;
+   const y0=top+(H-rh*rows)/2;
+   L.forEach(([n,f],i)=>{const r=Math.floor(i/3),col=i%3;const cx=200+col*340,cy=y0+rh*r+rh*.40;item(f,n,cx,cy,sc,cy+rh*.33,pg.no+i)})},
+ acc(pg){headerChap(pg.c.no,pg.c.t,pg.c.say);let k=pg.no;
+   const row=(list,y0)=>list.forEach(([n,f],i)=>{const r=Math.floor(i/3),c=i%3;const cx=200+c*340,cy=y0+r*228;item(f,n,cx,cy,.66,cy+86,k++)});
+   add(`<div class="sec" style="left:64px;top:218px">Utas</div>`);row(ACC.utas,350);add(`<div class="sec" style="left:64px;top:720px">Sulam</div>`);row(ACC.sulam,850)},
+ faces(pg){headerChap(pg.c.no,pg.c.t,pg.c.say);let k=pg.no;
+   const U=[['senang','senang'],['ide','dapat ide'],['bingung','bingung'],['kaget','kaget'],['lelah','lelah'],['fokus','fokus']];
+   const S=[['tenang','tenang'],['tertawa','tertawa'],['terkesan','terkesan'],['mengedip','mengedip'],['mengernyit','mengernyit'],['menangis','sedih']];
+   add(`<div class="sec" style="left:64px;top:218px">Utas</div><div class="sec" style="left:64px;top:742px">Sulam</div>`);
+   const put=(fn,list,y0)=>list.forEach(([e,n],i)=>{const r=Math.floor(i/3),c=i%3,cx=200+c*340,y=y0+r*250;
+     const g=head(fn,e,cx-170*.5,y,.5);add(`<div class="n" style="left:${cx-150}px;top:${y+222}px">${n}</div>`);k++});
+   put(utas2,U,265);put(sulam,S,790);
+   P=ART;add(`<div class="no" style="left:780px;top:1290px;width:260px;text-align:right">NO. ${String(pg.no).padStart(3,'0')}–${String(pg.no+11).padStart(3,'0')}</div>`)},
+ outfit(pg){headerChap(pg.c.no,pg.c.t+(pg.who=='sulam'?' <span style="font-size:40px;color:#9A8A72">(lanjutan)</span>':''),pg.c.say);
+   const O=pg.who=='utas'?[['gaya pedoman',{}],['sweater kunyit',{...fam('#8A9A7E',SWT,'#D9A441'),...fam('#A9C6CC',TRS,'#3E4E66')}],
+       ['rapi ke redaksi',{...fam('#8A9A7E',SWT,'#1E4640'),...fam('#A9C6CC',TRS,'#C9B48E')}],['akhir pekan',{...fam('#8A9A7E',SWT,'#B5462A'),...fam('#A9C6CC',TRS,'#E8DCC4')}]]
+     :[['gaya pedoman',{}],['hari hujan',{...fam('#1E4640',COAT,'#D9A441'),...fam('#D9A441',SCARF,'#1E4640')}],
+       ['ke kantor',{...fam('#1E4640',COAT,'#6B2A26'),...fam('#D9A441',SCARF,'#E8DCC4')}],['jalan sore',{...fam('#1E4640',COAT,'#B08A62'),...fam('#D9A441',SCARF,'#8A9A7E')}]];
+   add(`<div class="sec" style="left:64px;top:218px">${pg.who=='utas'?'Utas':'Sulam'}</div>`);
+   O.forEach(([n,map],i)=>{const cx=170+i*248,gy=1170,sc=.56;const g=el('g',{transform:`translate(${cx} ${gy-1192*sc}) scale(${sc})`},ART);
+     (pg.who=='utas'?utasFull:sulamFull)(g,pg.who=='utas'?'senang':'tenang');recolor(g,map);
+     add(`<div class="n" style="left:${cx-150}px;top:${gy+16}px">${n}</div><div class="no" style="left:${cx-150}px;top:${gy+48}px">NO. ${String(pg.no+i).padStart(3,'0')}</div>`)});
+   P=ART;ln('M60 1172C300 1166 700 1178 1020 1170',INK,2,{opacity:.4})},
+ cover(){add(`<div class="T" style="left:0;right:0;top:96px;text-align:center;font:400 150px/0.86 'Instrument Serif';letter-spacing:-5px">Ensiklopedia<br><i>Benang Merah.</i></div>
+   <div class="st" style="left:0;right:0;top:400px;text-align:center;font-size:17px">PANDUAN BERGAMBAR BERSAMA UTAS · ${TOTAL} ASET</div>`);
+   P=ART;thread('M-20 640C120 560 220 720 330 660S520 520 640 600S860 760 1100 640',3);
+   const sm=[[ALAM[0][1],140,1070,.62],[HEWAN[0][1],940,1090,.6],[LANGIT2[0][1],900,560,.5],[RUANG[9][1],140,560,.5],[BENDA[3][1],960,820,.5],[BUMI2[5][1],120,820,.5]];
+   sm.forEach(([f,x,y,k])=>{seed=x+y;const g=el('g',{transform:`translate(${x} ${y}) scale(${k})`},W);P=g;f()});
+   const g=el('g',{transform:`translate(540 ${1230-1192*.66}) scale(.66)`},ART);utasFull(g,'senang');P=ART;ln('M200 1232C400 1226 700 1236 880 1230',INK,2,{opacity:.4});
+   add(`<div class="foot" style="bottom:46px;font-size:15px">PENERBIT BENANG MERAH · GRESIK</div>`)},
+ intro(){add(`<div class="bab">PENGANTAR</div><div class="t">Halo, aku <i>Utas!</i></div>`);P=ART;ln('M64 200C240 190 420 210 600 196S900 186 1016 200',K.red,2.6);
+   add(`<div class="p" style="left:64px;top:250px;width:600px">Buku kecil ini adalah kamus gambar <b>Penerbit Benang Merah</b>: tempat semua yang kami gambar dikumpulkan. Mulai dari raut wajahku dan Sulam, pakaian kami, sampai pohon, bulan, kucing, dan becak.<br><br>
+   Setiap gambar dibuat dengan gaya yang sama: sapuan cat yang kasar tapi hangat, garis tipis yang sedikit goyang, warna-warna dari palet kami, dan seutas <i style="color:#C8321E">benang merah</i> yang menyambungkan semuanya.<br><br>
+   Pakai buku ini sebagai rujukan setiap kali membuat postingan, poster, atau video. Kalau gambarnya serasi dengan halaman-halaman ini, berarti ia sudah <i>satu benang</i> dengan kami.<br><br>Selamat menjelajah!</div>
+   <div class="n" style="left:64px;top:1180px;text-align:left;width:400px;font-size:34px">— Utas, si penulis ✍️</div>`);
+   const g=el('g',{transform:`translate(850 ${1240-1192*.62}) scale(.62)`},ART);utasFull(g,'ide');footer(2)},
+ palet(){add(`<div class="bab">CARA PAKAI</div><div class="t">Palet &amp; <i>Aturan.</i></div>`);P=ART;ln('M64 200C240 190 420 210 600 196S900 186 1016 200',K.red,2.6);
+   const PAL=[['#C8321E','merah benang'],['#1E4640','hijau mantel'],['#D9A441','kunyit'],['#8A9A7E','sage'],['#B5462A','karat'],['#9E3A22','bata'],['#6E4130','cokelat'],['#A9C6D6','biru langit'],['#F1E6D2','krem'],['#1C1A1A','hitam rambut'],['#F0D2B4','kulit'],['#F3EEE4','kertas']];
+   PAL.forEach(([c,n],i)=>{const x=80+(i%6)*160,y=250+Math.floor(i/6)*220;P=ART;paint(`M${x} ${y}h120v120h-120Z`,c,[c],10,[6,12],[30,80],0);el('rect',{x,y,width:120,height:120,fill:'none',stroke:'#C9B89A','stroke-width':2});
+     add(`<div class="no" style="left:${x-40}px;top:${y+132}px;width:200px;color:#2A1A14">${c}</div><div class="n" style="left:${x-90}px;top:${y+152}px;width:300px;font-size:22px">${n}</div>`)});
+   const rules=['<b>Latar kertas krem.</b> Selalu mulai dari warna kertas, jangan putih bersih.','<b>Sapuan cat kasar.</b> Isi bidang dengan goresan kuas, bukan warna rata.','<b>Garis tipis yang goyang.</b> Kontur cokelat tua, tipis, tidak sempurna.','<b>Ambil warna dari palet.</b> Maksimal 3–4 warna utama dalam satu gambar.','<b>Selipkan benang merah.</b> Setiap komposisi punya seutas benang merah yang menyambung.'];
+   add(`<div style="left:80px;top:720px;width:920px">${rules.map((r,i)=>`<div class="p" style="position:relative;font-size:30px;margin-bottom:22px;padding-left:64px"><span style="position:absolute;left:0;font:400 italic 44px/1 'Instrument Serif';color:#C8321E">${i+1}</span>${r}</div>`).join('')}</div>`);footer(3)},
+ toc(){add(`<div class="bab">ISI BUKU</div><div class="t">Daftar <i>Isi.</i></div>`);P=ART;ln('M64 200C240 190 420 210 600 196S900 186 1016 200',K.red,2.6);
+   add(`<div style="left:80px;top:250px;width:920px">${CH.map(c=>`<div style="display:flex;align-items:baseline;gap:16px;margin-bottom:12px"><span style="font:800 14px Inter;letter-spacing:3px;color:#C8321E;width:70px">BAB ${String(c.no).padStart(2,'0')}</span><span style="font:400 44px/1.15 'Instrument Serif'">${c.t.replace(/<\/?i>/g,'')}</span><span style="flex:1;border-bottom:2px dotted #9A8A72;transform:translateY(-8px)"></span><span style="font:400 40px 'Instrument Serif'">${c.page}</span></div>`).join('')}</div>`);footer(4)},
+ end(){add(`<div class="bab">PENUTUP</div><div class="t">Sampai jumpa di <i>cerita berikutnya.</i></div>`);P=ART;ln('M64 300C240 290 420 310 600 296S900 286 1016 300',K.red,2.6);
+   const a=el('g',{transform:`translate(300 ${1000-1192*.5}) scale(.5)`},ART);utasFull(a,'senang');const b=el('g',{transform:`translate(560 ${1000-1192*.5}) scale(.5)`},ART);sulamFull(b,'mengedip');
+   P=ART;ln('M140 1002C400 996 700 1006 960 1000',INK,2,{opacity:.4});
+   add(`<div style="left:690px;top:400px;width:340px;font:500 21px/1.7 Inter"><div style="font:800 15px Inter;letter-spacing:3px;color:#C8321E;margin-bottom:10px">📞 NARAHUBUNG</div>
+   ✶ Kak Deny<br>✶ WA 0857-9573-2319<br>✶ benangmerah@gmail.com<br>✶ Senin–Sabtu, 08.00–17.00 WIB<br>✶ Gresik, Jawa Timur<br><br>
+   <div style="font:800 15px Inter;letter-spacing:3px;color:#C8321E;margin-bottom:10px">🛍 TERSEDIA DI</div>Shopee · Tokopedia · TikTok Shop<br>Instagram · Website</div>
+   <div class="p" style="left:80px;top:1060px;width:920px;text-align:center;font-size:30px">Semua gambar di buku ini adalah milik <b>Penerbit Benang Merah</b>.<br>Gunakan untuk konten resmi kami, dan jaga gayanya tetap satu benang.</div>`);footer(PAGES.length)}};
+const pgi=+(location.hash.slice(1)||0);const pg=PAGES[pgi];RD[pg.k](pg);if(!['cover','intro','palet','toc','end'].includes(pg.k))footer(pgi+1);
+</script></body></html>

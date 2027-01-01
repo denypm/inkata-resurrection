@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<script src="../feed/lib.js"></script><script src="../feed/pam.js"></script>
+<style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<svg id="s" viewBox="0 0 340 440" width="340" height="440"></svg>
+<script>
+const [who,ex]=location.hash.slice(1).split('-');
+const SV=document.getElementById('s');SV.innerHTML=DEFS+'<g id="art"></g><g id="fig" filter="url(#wob)"></g>';P=document.getElementById('art');
+const FN={utas:utas2,sulam:sulam,pam:pam};seed=9;FN[who](document.getElementById('fig'),ex);
+</script></body></html>
